@@ -26,7 +26,7 @@ on:
       live_url:
         description: 'بلاگر یا ایپ کا لائیو لنک'
         required: false
-        default: 'https://afumawaterbottle.blogspot.com/'
+        default: 'https://afumawater.blogspot.com/'
         type: string
 
 jobs:
@@ -72,7 +72,7 @@ jobs:
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
           PKG_PATH=$(echo "$PKG_NAME" | tr '.' '/')
           LIVE_URL="${{ github.event.inputs.live_url }}"
-          TARGET_URL="${LIVE_URL:-https://afumawaterbottle.blogspot.com/}"
+          TARGET_URL="${LIVE_URL:-https://afumawater.blogspot.com/}"
 
           cat << EOF > "app/src/main/java/$PKG_PATH/MainActivity.java"
           package $PKG_NAME;
@@ -144,7 +144,8 @@ jobs:
                           }
                           if (url.contains("maps.google.com") || url.startsWith("geo:")) {
                               try {
-                                  startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+                                  Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+                                  startActivity(intent);
                                   return true;
                               } catch (Exception e) {
                                   Toast.makeText(MainActivity.this, "گوگل میپس ایپ نہیں ملی!", Toast.LENGTH_SHORT).show();
