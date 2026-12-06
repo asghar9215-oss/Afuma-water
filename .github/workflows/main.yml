@@ -24,9 +24,9 @@ on:
         required: true
         default: '1.0.1'
       live_url:
-        description: 'لائیو لنک (خالی چھوڑیں تاکہ ایپ کے اندر موجود index.html چلے)'
+        description: 'بلاگر یا ایپ کا لائیو لنک'
         required: false
-        default: ''
+        default: 'https://afumawaterbottle.blogspot.com/'
         type: string
 
 jobs:
@@ -46,9 +46,8 @@ jobs:
       - name: Install Tools
         run: sudo apt-get update && sudo apt-get install -y imagemagick curl
 
-      - name: Prepare Project & Web Assets
+      - name: Prepare Project & Icons
         run: |
-          APP_NAME="${{ github.event.inputs.app_name || 'Afuma Water Atm' }}"
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
           PKG_PATH=$(echo "$PKG_NAME" | tr '.' '/')
 
@@ -58,15 +57,7 @@ jobs:
                    app/src/main/res/mipmap-xhdpi \
                    app/src/main/res/mipmap-xxhdpi \
                    app/src/main/res/mipmap-xxxhdpi \
-                   app/src/main/assets \
                    "app/src/main/java/$PKG_PATH"
-
-          FOUND_HTML=$(find . -maxdepth 3 -not -path '*/.*' -not -path './app/*' -iname "index.html" | head -n 1)
-          if [ -n "$FOUND_HTML" ]; then
-            cp "$FOUND_HTML" app/src/main/assets/index.html
-          else
-            printf '<!DOCTYPE html><html lang="ur" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Afuma Water Atm</title></head><body style="font-family:sans-serif;text-align:center;padding:30px;"><h2>Afuma Water Atm</h2><p>براہِ کرم ریپوزٹری میں index.html اپلوڈ کریں۔</p></body></html>' > app/src/main/assets/index.html
-          fi
 
           curl -s -L "https://i.ibb.co/Qj77DTbD/136711.jpg" -o raw_logo.jpg
           convert raw_logo.jpg -resize 512x512\! app/src/main/res/drawable/ic_launcher.png
@@ -81,7 +72,7 @@ jobs:
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
           PKG_PATH=$(echo "$PKG_NAME" | tr '.' '/')
           LIVE_URL="${{ github.event.inputs.live_url }}"
-          TARGET_URL="${LIVE_URL:-file:///android_asset/index.html}"
+          TARGET_URL="${LIVE_URL:-https://afumawaterbottle.blogspot.com/}"
 
           cat << EOF > "app/src/main/java/$PKG_PATH/MainActivity.java"
           package $PKG_NAME;
@@ -125,8 +116,6 @@ jobs:
                   webSettings.setJavaScriptEnabled(true);
                   webSettings.setDomStorageEnabled(true);
                   webSettings.setAllowFileAccess(true);
-                  webSettings.setAllowFileAccessFromFileURLs(true);
-                  webSettings.setAllowUniversalAccessFromFileURLs(true);
                   webSettings.setGeolocationEnabled(true);
                   webSettings.setDatabaseEnabled(true);
                   webSettings.setAllowContentAccess(true);
