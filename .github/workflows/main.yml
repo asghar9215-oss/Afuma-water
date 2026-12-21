@@ -630,7 +630,6 @@ jobs:
 
                   myWebView.addJavascriptInterface(new UsbBridge(), "UsbAtm");
 
-                  // اگر USB کیبل لگی ہوئی ہے تو سیدھا USB ATM اسکرین کھولیں ورنہ کسٹمر پورٹل کھولیں
                   List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager);
                   if (!drivers.isEmpty() || UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(getIntent().getAction())) {
                       myWebView.loadUrl("file:///android_asset/usb_atm.html");
@@ -903,6 +902,7 @@ jobs:
           }
           EOF
           echo "org.gradle.jvmargs=-Xmx2048m" > gradle.properties
+          echo "android.useAndroidX=true" >> gradle.properties
 
           export GRADLE_USER_HOME=$HOME/.gradle_clean
           gradle wrapper --gradle-version 8.5
