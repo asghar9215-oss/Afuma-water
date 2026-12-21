@@ -18,11 +18,11 @@ on:
       version_code:
         description: 'ورژن کوڈ لکھیں'
         required: true
-        default: '10005'
+        default: '10007'
       version_name:
         description: 'ورژن کا نام لکھیں'
         required: true
-        default: '1.0.5'
+        default: '1.0.7'
       live_url:
         description: 'بلاگر یا ایپ کا لائیو لنک'
         required: false
@@ -99,33 +99,29 @@ jobs:
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
           <title>Afuma Water ATM</title>
           <style>
-            * { box-sizing: border-box; user-select: none; }
+            * { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
             html, body {
-              height: 100%;
               margin: 0;
               padding: 0;
+              min-height: 100%;
             }
             body {
               font-family: 'Segoe UI', Tahoma, sans-serif;
-              background: linear-gradient(160deg, #023e8a 0%, #0077b6 55%, #0096c7 100%);
-              padding: 16px 12px 18px 12px;
-              min-height: 100vh;
+              background: linear-gradient(165deg, #023e8a 0%, #0077b6 55%, #0096c7 100%);
+              padding: 28px 12px 24px 12px;
               display: flex;
               flex-direction: column;
+              align-items: center;
               color: #0f172a;
             }
             .card {
               width: 100%;
-              max-width: 450px;
-              margin: 0 auto;
-              flex: 1;
-              display: flex;
-              flex-direction: column;
-              justify-content: space-between;
+              max-width: 430px;
               background: #ffffff;
-              border-radius: 22px;
+              border-radius: 24px;
               padding: 16px 15px 18px 15px;
-              box-shadow: 0 14px 34px rgba(2, 62, 138, 0.35);
+              box-shadow: 0 14px 34px rgba(2, 48, 71, 0.34);
+              border: 1px solid rgba(255, 255, 255, 0.75);
             }
             .top-switches {
               display: flex;
@@ -137,61 +133,64 @@ jobs:
             .btn-lang {
               flex: 1;
               padding: 8px;
-              border-radius: 10px;
+              border-radius: 11px;
               border: 1.5px solid #0284c7;
               background: #f0f9ff;
-              color: #023e8a;
-              font-weight: 900;
+              color: #0369a1;
+              font-weight: 800;
               font-size: 14px;
               cursor: pointer;
+              transition: 0.15s;
             }
             .btn-lang.active {
               background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
               color: #ffffff;
+              box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
             }
 
-            /* واضح مشین کنکشن پٹی */
             .usb-connect-bar {
               width: 100%;
               padding: 10px 12px;
               border-radius: 12px;
               border: none;
-              font-size: 14.5px;
-              font-weight: 900;
+              font-size: 14px;
+              font-weight: 800;
+              letter-spacing: 0.2px;
               cursor: pointer;
-              margin-bottom: 10px;
+              margin-bottom: 11px;
               display: flex;
               align-items: center;
               justify-content: center;
-              gap: 8px;
-              box-shadow: 0 3px 8px rgba(0,0,0,0.14);
+              gap: 7px;
+              box-shadow: 0 3px 10px rgba(0,0,0,0.12);
             }
             .btn-connect-no {
-              background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+              background: linear-gradient(135deg, #e56b6f 0%, #d9534f 100%);
               color: #ffffff;
+              text-shadow: 0 1px 2px rgba(0,0,0,0.18);
             }
             .btn-connect-ok {
-              background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+              background: linear-gradient(135deg, #2a9d8f 0%, #21867a 100%);
               color: #ffffff;
+              text-shadow: 0 1px 2px rgba(0,0,0,0.15);
             }
 
-            /* لوگو اور نام کسٹمر ایپ کے سائز کے مطابق */
             .brand-center-box {
               text-align: center;
-              margin-bottom: 10px;
+              margin-bottom: 11px;
             }
             .brand-center-box img {
-              width: 78px;
-              height: 78px;
+              width: 74px;
+              height: 74px;
               border-radius: 50%;
               border: 3px solid #0284c7;
-              box-shadow: 0 5px 14px rgba(2, 132, 199, 0.25);
+              box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
               display: block;
               margin: 0 auto 6px auto;
             }
             .brand-center-box h1 {
               margin: 0;
-              font-size: 24px;
+              font-size: 23px;
               font-weight: 900;
               color: #023e8a;
             }
@@ -199,10 +198,10 @@ jobs:
               display: inline-block;
               background: #e0f2fe;
               color: #0369a1;
-              padding: 4px 16px;
+              padding: 4px 15px;
               border-radius: 999px;
-              font-weight: 900;
-              font-size: 13.5px;
+              font-weight: 800;
+              font-size: 13px;
               margin-top: 4px;
             }
 
@@ -211,95 +210,98 @@ jobs:
               justify-content: space-between;
               align-items: center;
               gap: 6px;
-              margin-bottom: 12px;
-              font-size: 13px;
-              font-weight: 900;
+              margin-bottom: 11px;
+              font-size: 12.5px;
+              font-weight: 800;
             }
-            .pill-online { background: #16a34a; color: #fff; padding: 7px 12px; border-radius: 999px; }
-            .pill-offline { background: #dc2626; color: #fff; padding: 7px 12px; border-radius: 999px; }
-            .pill-sync { background: #0284c7; color: #fff; border: none; padding: 7px 14px; border-radius: 999px; font-weight: 900; font-size: 13px; cursor: pointer; }
-            .pill-rate { background: #f8fafc; border: 1.5px solid #cbd5e1; padding: 7px 12px; border-radius: 999px; direction: ltr; }
+            .pill-online { background: #2a9d8f; color: #fff; padding: 6px 12px; border-radius: 999px; }
+            .pill-offline { background: #e56b6f; color: #fff; padding: 6px 12px; border-radius: 999px; }
+            .pill-sync { background: #0284c7; color: #fff; border: none; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+            .pill-rate { background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 6px 11px; border-radius: 999px; direction: ltr; }
 
             .last-card {
-              border: 2px solid #38bdf8;
-              background: #f0f9ff;
-              border-radius: 15px;
-              padding: 12px;
+              border: 1.5px solid #7dd3fc;
+              background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+              border-radius: 16px;
+              padding: 10px 12px;
               text-align: center;
-              margin-bottom: 12px;
+              margin-bottom: 11px;
             }
             .last-vals {
               display: flex;
               justify-content: space-around;
               background: #ffffff;
               border-radius: 11px;
-              padding: 9px;
-              margin: 6px 0;
-              font-size: 21px;
+              padding: 8px;
+              margin: 5px 0;
+              font-size: 20px;
               font-weight: 900;
-              color: #15803d;
+              color: #1e7e5a;
               direction: ltr;
+              box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
             }
             .panel {
               background: #f8fafc;
               border: 1.5px solid #cbd5e1;
               border-radius: 16px;
-              padding: 14px 12px;
+              padding: 13px 12px;
               text-align: center;
-              margin-bottom: 12px;
+              margin-bottom: 11px;
             }
             .step-badge {
               display: inline-block;
               background: #0369a1;
-              color: #fff;
-              padding: 5px 16px;
+              color: #ffffff;
+              padding: 4px 15px;
               border-radius: 999px;
-              font-size: 14px;
-              font-weight: 900;
-              margin-bottom: 10px;
+              font-size: 13.5px;
+              font-weight: 800;
+              margin-bottom: 9px;
             }
             input {
               width: 100%;
-              padding: 13px;
+              padding: 12px;
               border: 2px solid #94a3b8;
               border-radius: 12px;
-              font-size: 20px;
-              font-weight: 900;
+              font-size: 19px;
+              font-weight: 800;
               text-align: center;
               margin-bottom: 8px;
               background: #ffffff;
               direction: ltr;
+              color: #0f172a;
             }
-            input:focus { outline: none; border-color: #0284c7; }
+            input:focus { outline: none; border-color: #0284c7; background: #f0f9ff; }
             .btn-full {
               width: 100%;
-              padding: 14px;
+              padding: 13px;
               border: none;
               border-radius: 13px;
-              font-size: 16.5px;
-              font-weight: 900;
+              font-size: 15.5px;
+              font-weight: 800;
               color: #ffffff;
               cursor: pointer;
               margin-top: 6px;
+              text-shadow: 0 1px 2px rgba(0,0,0,0.16);
             }
-            .btn-green { background: linear-gradient(135deg, #16a34a, #15803d); }
-            .btn-amber { background: linear-gradient(135deg, #d97706, #b45309); }
-            .btn-red { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+            .btn-green { background: linear-gradient(135deg, #2a9d8f, #21867a); }
+            .btn-amber { background: linear-gradient(135deg, #e9963a, #d97706); }
+            .btn-red { background: linear-gradient(135deg, #e56b6f, #d9534f); }
 
             .meter-grid {
               display: grid;
               grid-template-columns: 1fr 1fr;
-              gap: 9px;
-              margin: 10px 0;
+              gap: 8px;
+              margin: 8px 0;
             }
             .meter-box {
               background: #ffffff;
-              border: 2px solid #0284c7;
+              border: 1.5px solid #38bdf8;
               border-radius: 12px;
-              padding: 10px;
+              padding: 8px;
             }
             .meter-val {
-              font-size: 23px;
+              font-size: 21px;
               font-weight: 900;
               color: #023e8a;
               direction: ltr;
@@ -307,120 +309,115 @@ jobs:
 
             .bottle-bar {
               width: 100%;
-              padding: 15px;
-              border-radius: 14px;
+              padding: 13px;
+              border-radius: 13px;
               text-align: center;
-              font-size: 18px;
-              font-weight: 900;
+              font-size: 16.5px;
+              font-weight: 800;
               color: #ffffff;
-              box-shadow: 0 5px 14px rgba(0,0,0,0.22);
+              text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+              box-shadow: 0 4px 12px rgba(0,0,0,0.14);
               margin-bottom: 10px;
             }
-            .bottle-no { background: linear-gradient(135deg, #dc2626, #b91c1c); }
-            .bottle-yes { background: linear-gradient(135deg, #16a34a, #15803d); }
+            .bottle-no { background: linear-gradient(135deg, #e56b6f, #d9534f); }
+            .bottle-yes { background: linear-gradient(135deg, #2a9d8f, #21867a); }
             .hidden { display: none !important; }
-            .msg { font-size: 14px; font-weight: 800; margin-top: 5px; min-height: 18px; }
+            .msg { font-size: 13.5px; font-weight: 800; margin-top: 4px; min-height: 18px; }
           </style>
           </head>
           <body>
           <div class="card">
-            <div>
-              <div class="top-switches">
-                <button id="btnUr" class="btn-lang active" onclick="setLang('ur')">اردو</button>
-                <button id="btnEn" class="btn-lang" onclick="setLang('en')">English</button>
-              </div>
-
-              <!-- واضح مشین کنیکٹ بٹن (Portal بٹن مکمل ختم) -->
-              <button id="btnUsbConnect" class="usb-connect-bar btn-connect-no" onclick="connectUsbNow()">
-                🔌 مشین کنیکٹ کریں (USB Connect)
-              </button>
-
-              <div class="brand-center-box">
-                <img src="file:///android_res/drawable/ic_launcher.png" alt="Logo">
-                <h1>Afuma Water</h1>
-                <div class="machine-pill" id="machineBadge">🏢 مشین نمبر: 1</div>
-              </div>
-
-              <div class="stats-row">
-                <span id="netBadge" class="pill-offline">آف لائن (0)</span>
-                <button class="pill-sync" onclick="sendCmd({cmd:'SYNC_NOW'})">Sync 🔄</button>
-                <span id="rateBadge" class="pill-rate">Rs. 10 / L</span>
-              </div>
-
-              <div class="last-card">
-                <div style="font-weight:900;color:#0369a1;font-size:14px;" id="lblLast">💧 آخری بار لیا گیا پانی</div>
-                <div class="last-vals">
-                  <span id="lastAmt">Rs. 0.00</span>
-                  <span id="lastLit">0.00 L</span>
-                </div>
-                <div style="font-size:13px;font-weight:800;color:#475569;" id="lastDt">📅 ریکارڈ دستیاب</div>
-              </div>
-
-              <!-- مرحلہ 1: صرف موبائل نمبر (11 ہندسے مکمل ہوتے ہی خود اگلے صفحے پر جائے گا، بیلنس شو نہیں ہوگا) -->
-              <div id="step1" class="panel">
-                <div class="step-badge" id="lblS1">مرحلہ 1: موبائل نمبر درج کریں</div>
-                <input type="tel" id="inpPhone" maxlength="11" placeholder="03001234567" oninput="onPhoneInput()">
-                <div id="custPreview" style="font-weight:900;color:#15803d;font-size:16px;"></div>
-                <div id="msg1" class="msg" style="color:#dc2626;"></div>
-              </div>
-
-              <!-- مرحلہ 2: پاسورڈ اور پن کوڈ (درست لکھتے ہی خود اگلے صفحے پر جائے گا) -->
-              <div id="step2" class="panel hidden">
-                <div class="step-badge" id="lblS2">مرحلہ 2: پاسورڈ اور پن کوڈ</div>
-                <div id="s2UserTitle" style="font-weight:900;color:#023e8a;margin-bottom:8px;font-size:16px;"></div>
-                <input type="password" id="inpPass" placeholder="پاسورڈ درج کریں" oninput="onAuthInput()">
-                <input type="password" id="inpPin" inputmode="numeric" maxlength="4" placeholder="4 ہندسوں کا PIN" oninput="onAuthInput()">
-                <button class="btn-full" style="background:#64748b;padding:10px;font-size:14px;" onclick="resetToStep1()">⬅ نمبر تبدیل کریں</button>
-                <div id="msg2" class="msg" style="color:#dc2626;"></div>
-              </div>
-
-              <!-- مرحلہ 3: لیٹر درج کریں (یہاں کسٹمر کا بیلنس شو ہوگا) -->
-              <div id="step3" class="panel hidden">
-                <div class="step-badge" id="lblS3">مرحلہ 3: پانی کی مقدار (لیٹر)</div>
-                <div id="s3BalInfo" style="font-weight:900;color:#15803d;font-size:18px;margin-bottom:8px;"></div>
-                <input type="number" step="0.1" id="inpLiters" placeholder="1 یا 5">
-                <div style="font-size:13px;font-weight:800;color:#475569;margin-bottom:6px;">
-                  لیٹر لکھیں (خالی چھوڑنے پر پورے بیلنس کا پانی آئے گا)
-                </div>
-                <button class="btn-full btn-green" id="btnStartWater" onclick="startDispensing()">🚰 پانی اسٹارٹ کریں</button>
-                <button class="btn-full" style="background:#64748b;padding:10px;font-size:14px;" onclick="resetToStep1()">⬅ منسوخ کریں</button>
-                <div id="msg3" class="msg" style="color:#dc2626;"></div>
-              </div>
-
-              <!-- مرحلہ 4: لائیو پانی جاری ہے -->
-              <div id="step4" class="panel hidden">
-                <div class="step-badge" style="background:#16a34a;" id="lblS4">🚰 پانی جاری ہے</div>
-                <div id="liveCustName" style="font-weight:900;font-size:18px;color:#023e8a;"></div>
-                <div class="meter-grid">
-                  <div class="meter-box">
-                    <div style="font-size:13px;font-weight:800;">لیٹر (Liters)</div>
-                    <div class="meter-val" id="liveLiters">0.00 L</div>
-                  </div>
-                  <div class="meter-box">
-                    <div style="font-size:13px;font-weight:800;">رقم (Cost)</div>
-                    <div class="meter-val" id="liveCost">Rs. 0.00</div>
-                  </div>
-                  <div class="meter-box" style="grid-column:1/-1;">
-                    <div style="font-size:13px;font-weight:800;">بقایا بیلنس (Remaining Balance)</div>
-                    <div class="meter-val" style="color:#15803d;" id="liveRemBal">Rs. 0.00</div>
-                  </div>
-                </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                  <button class="btn-full btn-amber" onclick="sendCmd({cmd:'STOP'})">⏸ وقفہ (Stop)</button>
-                  <button class="btn-full btn-green" onclick="sendCmd({cmd:'RESUME'})">▶ دوبارہ چلائیں</button>
-                </div>
-                <button class="btn-full btn-red" onclick="sendCmd({cmd:'LOGOUT'})">🛑 پانی بند کریں (Finish)</button>
-              </div>
+            <div class="top-switches">
+              <button id="btnUr" class="btn-lang active" onclick="setLang('ur')">اردو</button>
+              <button id="btnEn" class="btn-lang" onclick="setLang('en')">English</button>
             </div>
 
-            <div>
-              <!-- بوتل سینسر اسٹیٹس پٹی -->
-              <div id="bottleBar" class="bottle-bar bottle-no">⚠️ پہلے بوتل رکھیں!</div>
+            <button id="btnUsbConnect" class="usb-connect-bar btn-connect-no" onclick="connectUsbNow()">
+              🔌 مشین کنیکٹ کریں (USB Connect)
+            </button>
 
-              <button class="btn-full btn-green" style="margin-top:0;padding:13px;font-size:15px;" onclick="openPortalApp()">
-                📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں
-              </button>
+            <div class="brand-center-box">
+              <img src="file:///android_res/drawable/ic_launcher.png" alt="Logo">
+              <h1>Afuma Water</h1>
+              <div class="machine-pill" id="machineBadge">🏢 مشین نمبر: 1</div>
             </div>
+
+            <div class="stats-row">
+              <span id="netBadge" class="pill-offline">آف لائن (0)</span>
+              <button class="pill-sync" id="btnSync" onclick="sendCmd({cmd:'SYNC_NOW'})">Sync 🔄</button>
+              <span id="rateBadge" class="pill-rate">Rs. 10 / L</span>
+            </div>
+
+            <div class="last-card">
+              <div style="font-weight:800;color:#0369a1;font-size:13.5px;" id="lblLast">💧 آخری بار لیا گیا پانی</div>
+              <div class="last-vals">
+                <span id="lastAmt">Rs. 0.00</span>
+                <span id="lastLit">0.00 L</span>
+              </div>
+              <div style="font-size:12.5px;font-weight:800;color:#475569;" id="lastDt">🕒 تازہ ترین ریکارڈ</div>
+            </div>
+
+            <!-- مرحلہ 1: موبائل نمبر -->
+            <div id="step1" class="panel">
+              <div class="step-badge" id="lblS1">مرحلہ 1: موبائل نمبر درج کریں</div>
+              <input type="tel" id="inpPhone" maxlength="11" placeholder="03001234567" oninput="onPhoneInput()">
+              <div id="custPreview" style="font-weight:900;color:#21867a;font-size:16px;"></div>
+              <div id="msg1" class="msg" style="color:#d9534f;"></div>
+            </div>
+
+            <!-- مرحلہ 2: پاسورڈ اور پن کوڈ -->
+            <div id="step2" class="panel hidden">
+              <div class="step-badge" id="lblS2">مرحلہ 2: پاسورڈ اور پن کوڈ</div>
+              <div id="s2UserTitle" style="font-weight:900;color:#023e8a;margin-bottom:8px;font-size:15.5px;"></div>
+              <input type="password" id="inpPass" placeholder="پاسورڈ درج کریں" oninput="onAuthInput()">
+              <input type="password" id="inpPin" inputmode="numeric" maxlength="4" placeholder="4 ہندسوں کا PIN" oninput="onAuthInput()">
+              <button class="btn-full" id="btnChangeNum" style="background:#64748b;padding:10px;font-size:13.5px;" onclick="resetToStep1()">⬅ نمبر تبدیل کریں</button>
+              <div id="msg2" class="msg" style="color:#d9534f;"></div>
+            </div>
+
+            <!-- مرحلہ 3: لیٹر درج کریں -->
+            <div id="step3" class="panel hidden">
+              <div class="step-badge" id="lblS3">مرحلہ 3: پانی کی مقدار (لیٹر)</div>
+              <div id="s3BalInfo" style="font-weight:900;color:#21867a;font-size:17px;margin-bottom:8px;"></div>
+              <input type="number" step="0.1" id="inpLiters" placeholder="1 یا 5">
+              <div id="lblLitHint" style="font-size:12.5px;font-weight:800;color:#475569;margin-bottom:6px;">
+                لیٹر لکھیں (خالی چھوڑنے پر پورے بیلنس کا پانی آئے گا)
+              </div>
+              <button class="btn-full btn-green" id="btnStartWater" onclick="startDispensing()">🚰 پانی اسٹارٹ کریں</button>
+              <button class="btn-full" id="btnCancelStep3" style="background:#64748b;padding:10px;font-size:13.5px;" onclick="resetToStep1()">⬅ منسوخ کریں</button>
+              <div id="msg3" class="msg" style="color:#d9534f;"></div>
+            </div>
+
+            <!-- مرحلہ 4: لائیو پانی جاری ہے -->
+            <div id="step4" class="panel hidden">
+              <div class="step-badge" style="background:#2a9d8f;" id="lblS4">🚰 پانی جاری ہے</div>
+              <div id="liveCustName" style="font-weight:900;font-size:17px;color:#023e8a;margin-bottom:4px;"></div>
+              <div class="meter-grid">
+                <div class="meter-box">
+                  <div style="font-size:12.5px;font-weight:800;" id="lblLiveLit">لیٹر (Liters)</div>
+                  <div class="meter-val" id="liveLiters">0.00 L</div>
+                </div>
+                <div class="meter-box">
+                  <div style="font-size:12.5px;font-weight:800;" id="lblLiveCost">رقم (Cost)</div>
+                  <div class="meter-val" id="liveCost">Rs. 0.00</div>
+                </div>
+                <div class="meter-box" style="grid-column:1/-1;">
+                  <div style="font-size:12.5px;font-weight:800;" id="lblLiveRem">بقایا بیلنس (Remaining Balance)</div>
+                  <div class="meter-val" style="color:#21867a;" id="liveRemBal">Rs. 0.00</div>
+                </div>
+              </div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+                <button class="btn-full btn-amber" id="btnPause" onclick="sendCmd({cmd:'STOP'})">⏸ وقفہ (Stop)</button>
+                <button class="btn-full btn-green" id="btnResume" onclick="sendCmd({cmd:'RESUME'})">▶ دوبارہ چلائیں</button>
+              </div>
+              <button class="btn-full btn-red" id="btnFinish" onclick="sendCmd({cmd:'LOGOUT'})">🛑 پانی بند کریں (Finish)</button>
+            </div>
+
+            <div id="bottleBar" class="bottle-bar bottle-no">⚠️ پہلے بوتل رکھیں!</div>
+
+            <button class="btn-full btn-green" id="btnOpenPortal" style="margin-top:0;padding:12px;font-size:14.5px;" onclick="openPortalApp()">
+              📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں
+            </button>
           </div>
 
           <script>
@@ -432,18 +429,122 @@ jobs:
             let activeToken = '';
             let autoVerifyTimer = null;
             let isVerifyingNow = false;
+            let isUsbConnectedState = false;
+            let isBottlePlacedState = false;
+            let currentMachineNum = '1';
+            let isOnlineState = false;
+            let currentCustCount = 0;
+
+            const I18N = {
+              ur: {
+                usbConn: '✅ مشین جڑی ہوئی ہے (USB Connected)',
+                usbDisc: '🔌 مشین کنیکٹ کریں (USB Connect)',
+                machine: '🏢 مشین نمبر: ',
+                online: 'آن لائن',
+                offline: 'آف لائن',
+                lastWater: '💧 آخری بار لیا گیا پانی',
+                recentRec: '🕒 تازہ ترین ریکارڈ',
+                s1: 'مرحلہ 1: موبائل نمبر درج کریں',
+                s2: 'مرحلہ 2: پاسورڈ اور پن کوڈ',
+                passPh: 'پاسورڈ درج کریں',
+                pinPh: '4 ہندسوں کا PIN',
+                changeNum: '⬅ نمبر تبدیل کریں',
+                s3: 'مرحلہ 3: پانی کی مقدار (لیٹر)',
+                balLabel: 'بیلنس',
+                litPh: '1 یا 5',
+                litHint: 'لیٹر لکھیں (خالی چھوڑنے پر پورے بیلنس کا پانی آئے گا)',
+                startBtn: '🚰 پانی اسٹارٹ کریں',
+                cancelBtn: '⬅ منسوخ کریں',
+                s4: '🚰 پانی جاری ہے',
+                liveLit: 'لیٹر (Liters)',
+                liveCost: 'رقم (Cost)',
+                liveRem: 'بقایا بیلنس (Remaining Balance)',
+                pauseBtn: '⏸ وقفہ (Stop)',
+                resumeBtn: '▶ دوبارہ چلائیں',
+                finishBtn: '🛑 پانی بند کریں (Finish)',
+                bottleYes: '✅ بوتل رکھی ہوئی ہے (Ready)',
+                bottleNo: '⚠️ پہلے بوتل رکھیں!',
+                portalBtn: '📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں',
+                errNotFound: '❌ یہ موبائل نمبر رجسٹرڈ نہیں ہے',
+                errAuth: '❌ پاسورڈ یا پن کوڈ غلط ہے!',
+                errStart: 'پہلے بوتل رکھیں یا بیلنس چیک کریں'
+              },
+              en: {
+                usbConn: '✅ Machine Connected (USB)',
+                usbDisc: '🔌 Connect Machine (USB)',
+                machine: '🏢 Machine #: ',
+                online: 'Online',
+                offline: 'Offline',
+                lastWater: '💧 Last Water Dispensed',
+                recentRec: '🕒 Latest Record',
+                s1: 'Step 1: Enter Mobile Number',
+                s2: 'Step 2: Password & PIN',
+                passPh: 'Enter Password',
+                pinPh: 'Enter 4-Digit PIN',
+                changeNum: '⬅ Change Number',
+                s3: 'Step 3: Water Quantity (Liters)',
+                balLabel: 'Balance',
+                litPh: 'e.g. 1 or 5',
+                litHint: 'Enter liters (Leave empty for full balance)',
+                startBtn: '🚰 Start Water',
+                cancelBtn: '⬅ Cancel',
+                s4: '🚰 Dispensing Water',
+                liveLit: 'Liters',
+                liveCost: 'Cost',
+                liveRem: 'Remaining Balance',
+                pauseBtn: '⏸ Pause (Stop)',
+                resumeBtn: '▶ Resume',
+                finishBtn: '🛑 Stop & Finish',
+                bottleYes: '✅ Bottle Placed (Ready)',
+                bottleNo: '⚠️ Place Bottle First!',
+                portalBtn: '📱 Check Balance & Create Account',
+                errNotFound: '❌ Mobile number not registered',
+                errAuth: '❌ Invalid Password or PIN!',
+                errStart: 'Place bottle first or check balance'
+              }
+            };
+
+            function applyLanguageTexts() {
+              const t = I18N[lang];
+              document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+              document.getElementById('btnUr').classList.toggle('active', lang === 'ur');
+              document.getElementById('btnEn').classList.toggle('active', lang === 'en');
+
+              document.getElementById('btnUsbConnect').innerText = isUsbConnectedState ? t.usbConn : t.usbDisc;
+              document.getElementById('machineBadge').innerText = t.machine + currentMachineNum;
+              document.getElementById('netBadge').innerText = (isOnlineState ? t.online : t.offline) + ' (' + currentCustCount + ')';
+              document.getElementById('lblLast').innerText = t.lastWater;
+              document.getElementById('lblS1').innerText = t.s1;
+              document.getElementById('lblS2').innerText = t.s2;
+              document.getElementById('inpPass').placeholder = t.passPh;
+              document.getElementById('inpPin').placeholder = t.pinPh;
+              document.getElementById('btnChangeNum').innerText = t.changeNum;
+              document.getElementById('lblS3').innerText = t.s3;
+              if (verifiedName) {
+                document.getElementById('s3BalInfo').innerText = '👤 ' + verifiedName + ' | ' + t.balLabel + ': Rs. ' + Number(verifiedBal).toFixed(2);
+              }
+              document.getElementById('inpLiters').placeholder = t.litPh;
+              document.getElementById('lblLitHint').innerText = t.litHint;
+              document.getElementById('btnStartWater').innerText = t.startBtn;
+              document.getElementById('btnCancelStep3').innerText = t.cancelBtn;
+              document.getElementById('lblS4').innerText = t.s4;
+              document.getElementById('lblLiveLit').innerText = t.liveLit;
+              document.getElementById('lblLiveCost').innerText = t.liveCost;
+              document.getElementById('lblLiveRem').innerText = t.liveRem;
+              document.getElementById('btnPause').innerText = t.pauseBtn;
+              document.getElementById('btnResume').innerText = t.resumeBtn;
+              document.getElementById('btnFinish').innerText = t.finishBtn;
+              document.getElementById('bottleBar').innerText = isBottlePlacedState ? t.bottleYes : t.bottleNo;
+              document.getElementById('btnOpenPortal').innerText = t.portalBtn;
+            }
 
             function setLang(l) {
               lang = l;
-              document.documentElement.dir = l === 'en' ? 'ltr' : 'rtl';
-              document.getElementById('btnUr').classList.toggle('active', l === 'ur');
-              document.getElementById('btnEn').classList.toggle('active', l === 'en');
+              applyLanguageTexts();
             }
 
             function connectUsbNow() {
-              if (window.UsbAtm) {
-                window.UsbAtm.connectUsb();
-              }
+              if (window.UsbAtm) window.UsbAtm.connectUsb();
             }
 
             function openPortalApp() {
@@ -455,9 +556,7 @@ jobs:
             }
 
             function sendCmd(obj) {
-              if (window.UsbAtm) {
-                window.UsbAtm.sendCommand(JSON.stringify(obj));
-              }
+              if (window.UsbAtm) window.UsbAtm.sendCommand(JSON.stringify(obj));
             }
 
             function onPhoneInput() {
@@ -524,21 +623,17 @@ jobs:
               const d = String(dStr || '').trim();
               const t = String(tStr || '').trim();
               if (!d || d.includes('--') || d.includes('?')) {
-                return '🕒 تازہ ترین ریکارڈ';
+                return I18N[lang].recentRec;
               }
               return '📅 ' + d + (t && !t.includes('--') ? ' | 🕒 ' + t : '');
             }
 
             window.onUsbConnectionChanged = function(connected, msg) {
+              isUsbConnectedState = !!connected;
               const btn = document.getElementById('btnUsbConnect');
-              if (connected) {
-                btn.className = 'usb-connect-bar btn-connect-ok';
-                btn.innerText = '✅ مشین جڑی ہوئی ہے (USB Connected)';
-                sendCmd({ cmd: 'STATUS' });
-              } else {
-                btn.className = 'usb-connect-bar btn-connect-no';
-                btn.innerText = '🔌 مشین کنیکٹ کریں (USB Connect)';
-              }
+              btn.className = 'usb-connect-bar ' + (connected ? 'btn-connect-ok' : 'btn-connect-no');
+              btn.innerText = connected ? I18N[lang].usbConn : I18N[lang].usbDisc;
+              if (connected) sendCmd({ cmd: 'STATUS' });
             };
 
             window.onEsp32Message = function(rawLine) {
@@ -557,19 +652,19 @@ jobs:
                   } else {
                     verifiedName = '';
                     document.getElementById('custPreview').innerText = '';
-                    document.getElementById('msg1').innerText = '❌ یہ موبائل نمبر رجسٹرڈ نہیں ہے';
+                    document.getElementById('msg1').innerText = I18N[lang].errNotFound;
                   }
                 } else if (d.type === 'verify_pin') {
                   isVerifyingNow = false;
                   if (d.success) {
                     verifiedName = d.name;
                     verifiedBal = d.balance;
-                    document.getElementById('s3BalInfo').innerText = '👤 ' + d.name + ' | بیلنس: Rs. ' + Number(d.balance).toFixed(2);
+                    document.getElementById('s3BalInfo').innerText = '👤 ' + d.name + ' | ' + I18N[lang].balLabel + ': Rs. ' + Number(d.balance).toFixed(2);
                     document.getElementById('step2').classList.add('hidden');
                     document.getElementById('step3').classList.remove('hidden');
                     document.getElementById('inpLiters').focus();
                   } else {
-                    document.getElementById('msg2').innerText = '❌ پاسورڈ یا پن کوڈ غلط ہے!';
+                    document.getElementById('msg2').innerText = I18N[lang].errAuth;
                   }
                 } else if (d.type === 'login') {
                   if (d.success) {
@@ -577,28 +672,28 @@ jobs:
                     document.getElementById('step3').classList.add('hidden');
                     document.getElementById('step4').classList.remove('hidden');
                   } else {
-                    document.getElementById('msg3').innerText = d.messageUr || 'پہلے بوتل رکھیں یا بیلنس چیک کریں';
+                    document.getElementById('msg3').innerText = (lang === 'en' ? d.messageEn : d.messageUr) || I18N[lang].errStart;
                   }
                 } else if (d.type === 'status') {
                   currentRate = d.rate || 10;
-                  document.getElementById('machineBadge').innerText = '🏢 مشین نمبر: ' + (d.machineNumber || '1');
+                  currentMachineNum = d.machineNumber || '1';
+                  isOnlineState = !!d.online;
+                  currentCustCount = d.custCount || 0;
+                  isBottlePlacedState = !!d.bottlePlaced;
+
+                  document.getElementById('machineBadge').innerText = I18N[lang].machine + currentMachineNum;
                   document.getElementById('rateBadge').innerText = 'Rs. ' + currentRate + ' / L';
                   const nb = document.getElementById('netBadge');
-                  nb.className = d.online ? 'pill-online' : 'pill-offline';
-                  nb.innerText = (d.online ? 'آن لائن' : 'آف لائن') + ' (' + (d.custCount || 0) + ')';
+                  nb.className = isOnlineState ? 'pill-online' : 'pill-offline';
+                  nb.innerText = (isOnlineState ? I18N[lang].online : I18N[lang].offline) + ' (' + currentCustCount + ')';
 
                   document.getElementById('lastAmt').innerText = 'Rs. ' + Number(d.lastAmount || 0).toFixed(2);
                   document.getElementById('lastLit').innerText = Number(d.lastLiters || 0).toFixed(2) + ' L';
                   document.getElementById('lastDt').innerText = cleanDateTimeLabel(d.lastDate, d.lastTime);
 
                   const bb = document.getElementById('bottleBar');
-                  if (d.bottlePlaced) {
-                    bb.className = 'bottle-bar bottle-yes';
-                    bb.innerText = '✅ بوتل رکھی ہوئی ہے (Ready)';
-                  } else {
-                    bb.className = 'bottle-bar bottle-no';
-                    bb.innerText = '⚠️ پہلے بوتل رکھیں!';
-                  }
+                  bb.className = 'bottle-bar ' + (isBottlePlacedState ? 'bottle-yes' : 'bottle-no');
+                  bb.innerText = isBottlePlacedState ? I18N[lang].bottleYes : I18N[lang].bottleNo;
 
                   if (d.active) {
                     document.getElementById('step1').classList.add('hidden');
@@ -616,6 +711,7 @@ jobs:
               } catch (e) {}
             };
 
+            applyLanguageTexts();
             setInterval(() => sendCmd({ cmd: 'STATUS', token: activeToken }), 900);
           </script>
           </body>
@@ -1067,8 +1163,8 @@ jobs:
       - name: Generate Gradle Files & Build AAB + APK
         run: |
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
-          V_CODE="${{ github.event.inputs.version_code || '10005' }}"
-          V_NAME="${{ github.event.inputs.version_name || '1.0.5' }}"
+          V_CODE="${{ github.event.inputs.version_code || '10007' }}"
+          V_NAME="${{ github.event.inputs.version_name || '1.0.7' }}"
           K_ALIAS="${{ secrets.KEY_ALIAS || 'afuma_water_alias' }}"
           K_STORE_PASS="${{ secrets.KEYSTORE_PASSWORD || 'AfumaWaterAtm123' }}"
           K_PASS="${{ secrets.KEY_PASSWORD || 'AfumaWaterAtm123' }}"
