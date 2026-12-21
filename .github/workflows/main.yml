@@ -18,11 +18,11 @@ on:
       version_code:
         description: 'ورژن کوڈ لکھیں'
         required: true
-        default: '10007'
+        default: '10009'
       version_name:
         description: 'ورژن کا نام لکھیں'
         required: true
-        default: '1.0.7'
+        default: '1.0.9'
       live_url:
         description: 'بلاگر یا ایپ کا لائیو لنک'
         required: false
@@ -89,11 +89,11 @@ jobs:
           </resources>
           EOF
 
-      - name: Generate Built-in USB ATM Control UI
+      - name: Generate Built-in USB ATM Control UI (Vibrant & Tactile)
         run: |
           cat << 'EOF' > app/src/main/assets/usb_atm.html
           <!DOCTYPE html>
-          <html lang="ur" dir="rtl">
+          <html lang="ur" dir="rtl" id="htmlRoot">
           <head>
           <meta charset="UTF-8">
           <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
@@ -107,7 +107,7 @@ jobs:
             }
             body {
               font-family: 'Segoe UI', Tahoma, sans-serif;
-              background: linear-gradient(165deg, #023e8a 0%, #0077b6 55%, #0096c7 100%);
+              background: linear-gradient(160deg, #003566 0%, #006494 50%, #0096c7 100%);
               padding: 28px 12px 24px 12px;
               display: flex;
               flex-direction: column;
@@ -120,9 +120,23 @@ jobs:
               background: #ffffff;
               border-radius: 24px;
               padding: 16px 15px 18px 15px;
-              box-shadow: 0 14px 34px rgba(2, 48, 71, 0.34);
-              border: 1px solid rgba(255, 255, 255, 0.75);
+              box-shadow: 0 18px 40px rgba(0, 29, 61, 0.45);
+              border: 2px solid rgba(255, 255, 255, 0.9);
             }
+
+            /* تمام بٹنوں کے لیے واضح کلک ایفیکٹ (Tactile Press Feedback) */
+            button, .tactile-btn {
+              position: relative;
+              overflow: hidden;
+              transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s ease, filter 0.1s ease;
+              cursor: pointer;
+            }
+            button:active, .tactile-btn:active, button.is-pressed {
+              transform: translateY(3px) scale(0.96) !important;
+              box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28) !important;
+              filter: brightness(0.88);
+            }
+
             .top-switches {
               display: flex;
               justify-content: space-between;
@@ -132,47 +146,43 @@ jobs:
             }
             .btn-lang {
               flex: 1;
-              padding: 8px;
-              border-radius: 11px;
-              border: 1.5px solid #0284c7;
-              background: #f0f9ff;
-              color: #0369a1;
-              font-weight: 800;
-              font-size: 14px;
-              cursor: pointer;
-              transition: 0.15s;
+              padding: 9px;
+              border-radius: 12px;
+              border: 2px solid #0077b6;
+              background: #e0f2fe;
+              color: #00509d;
+              font-weight: 900;
+              font-size: 14.5px;
+              box-shadow: 0 3px 0 #90e0ef;
             }
             .btn-lang.active {
-              background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+              background: linear-gradient(135deg, #0077b6 0%, #00509d 100%);
               color: #ffffff;
-              box-shadow: 0 3px 8px rgba(2, 132, 199, 0.28);
+              border-color: #003566;
+              box-shadow: 0 3px 0 #003566, 0 5px 12px rgba(0, 119, 182, 0.35);
             }
 
             .usb-connect-bar {
               width: 100%;
-              padding: 10px 12px;
-              border-radius: 12px;
+              padding: 11px 12px;
+              border-radius: 13px;
               border: none;
-              font-size: 14px;
-              font-weight: 800;
-              letter-spacing: 0.2px;
-              cursor: pointer;
+              font-size: 14.5px;
+              font-weight: 900;
               margin-bottom: 11px;
               display: flex;
               align-items: center;
               justify-content: center;
               gap: 7px;
-              box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+              color: #ffffff;
             }
             .btn-connect-no {
-              background: linear-gradient(135deg, #e56b6f 0%, #d9534f 100%);
-              color: #ffffff;
-              text-shadow: 0 1px 2px rgba(0,0,0,0.18);
+              background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
+              box-shadow: 0 4px 0 #9b001c, 0 6px 14px rgba(217, 4, 41, 0.35);
             }
             .btn-connect-ok {
-              background: linear-gradient(135deg, #2a9d8f 0%, #21867a 100%);
-              color: #ffffff;
-              text-shadow: 0 1px 2px rgba(0,0,0,0.15);
+              background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+              box-shadow: 0 4px 0 #14532d, 0 6px 14px rgba(22, 163, 74, 0.35);
             }
 
             .brand-center-box {
@@ -183,24 +193,25 @@ jobs:
               width: 74px;
               height: 74px;
               border-radius: 50%;
-              border: 3px solid #0284c7;
-              box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22);
+              border: 3.5px solid #0077b6;
+              box-shadow: 0 5px 14px rgba(0, 119, 182, 0.3);
               display: block;
               margin: 0 auto 6px auto;
             }
             .brand-center-box h1 {
               margin: 0;
-              font-size: 23px;
+              font-size: 24px;
               font-weight: 900;
-              color: #023e8a;
+              color: #003566;
             }
             .machine-pill {
               display: inline-block;
-              background: #e0f2fe;
-              color: #0369a1;
-              padding: 4px 15px;
+              background: #caf0f8;
+              border: 1.5px solid #48cae4;
+              color: #00509d;
+              padding: 4px 16px;
               border-radius: 999px;
-              font-weight: 800;
+              font-weight: 900;
               font-size: 13px;
               margin-top: 4px;
             }
@@ -212,37 +223,69 @@ jobs:
               gap: 6px;
               margin-bottom: 11px;
               font-size: 12.5px;
-              font-weight: 800;
+              font-weight: 900;
             }
-            .pill-online { background: #2a9d8f; color: #fff; padding: 6px 12px; border-radius: 999px; }
-            .pill-offline { background: #e56b6f; color: #fff; padding: 6px 12px; border-radius: 999px; }
-            .pill-sync { background: #0284c7; color: #fff; border: none; padding: 6px 14px; border-radius: 999px; font-weight: 800; font-size: 12.5px; cursor: pointer; }
-            .pill-rate { background: #f8fafc; border: 1.5px solid #cbd5e1; color: #0f172a; padding: 6px 11px; border-radius: 999px; direction: ltr; }
+            .pill-online {
+              background: linear-gradient(135deg, #16a34a, #15803d);
+              color: #fff;
+              padding: 7px 13px;
+              border-radius: 999px;
+              box-shadow: 0 3px 8px rgba(22, 163, 74, 0.35);
+            }
+            .pill-offline {
+              background: linear-gradient(135deg, #ef233c, #d90429);
+              color: #fff;
+              padding: 7px 13px;
+              border-radius: 999px;
+              box-shadow: 0 3px 8px rgba(217, 4, 41, 0.35);
+            }
+            .pill-sync {
+              background: linear-gradient(135deg, #0096c7, #0077b6);
+              color: #fff;
+              border: none;
+              padding: 7px 16px;
+              border-radius: 999px;
+              font-weight: 900;
+              font-size: 13px;
+              box-shadow: 0 3px 0 #003566, 0 5px 10px rgba(0, 119, 182, 0.35);
+            }
+            .pill-sync.sync-active {
+              background: linear-gradient(135deg, #f59e0b, #d97706);
+              box-shadow: 0 3px 0 #92400e;
+            }
+            .pill-rate {
+              background: #f1f5f9;
+              border: 2px solid #94a3b8;
+              color: #0f172a;
+              padding: 6px 11px;
+              border-radius: 999px;
+              direction: ltr;
+            }
 
             .last-card {
-              border: 1.5px solid #7dd3fc;
-              background: linear-gradient(180deg, #f0f9ff 0%, #e0f2fe 100%);
+              border: 2px solid #0096c7;
+              background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
               border-radius: 16px;
               padding: 10px 12px;
               text-align: center;
               margin-bottom: 11px;
+              box-shadow: 0 4px 12px rgba(0, 119, 182, 0.14);
             }
             .last-vals {
               display: flex;
               justify-content: space-around;
               background: #ffffff;
+              border: 1.5px solid #7dd3fc;
               border-radius: 11px;
               padding: 8px;
               margin: 5px 0;
-              font-size: 20px;
+              font-size: 21px;
               font-weight: 900;
-              color: #1e7e5a;
               direction: ltr;
-              box-shadow: 0 2px 6px rgba(2, 132, 199, 0.08);
             }
             .panel {
-              background: #f8fafc;
-              border: 1.5px solid #cbd5e1;
+              background: #f0f9ff;
+              border: 2px solid #7dd3fc;
               border-radius: 16px;
               padding: 13px 12px;
               text-align: center;
@@ -250,43 +293,77 @@ jobs:
             }
             .step-badge {
               display: inline-block;
-              background: #0369a1;
+              background: linear-gradient(135deg, #00509d, #0077b6);
               color: #ffffff;
-              padding: 4px 15px;
+              padding: 5px 16px;
               border-radius: 999px;
               font-size: 13.5px;
-              font-weight: 800;
+              font-weight: 900;
               margin-bottom: 9px;
+              box-shadow: 0 3px 8px rgba(0, 80, 157, 0.25);
             }
             input {
               width: 100%;
               padding: 12px;
-              border: 2px solid #94a3b8;
+              border: 2px solid #64748b;
               border-radius: 12px;
-              font-size: 19px;
-              font-weight: 800;
+              font-size: 18px;
+              font-weight: 900;
               text-align: center;
               margin-bottom: 8px;
               background: #ffffff;
               direction: ltr;
               color: #0f172a;
             }
-            input:focus { outline: none; border-color: #0284c7; background: #f0f9ff; }
+            input:focus {
+              outline: none;
+              border-color: #0077b6;
+              background: #ffffff;
+              box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.25);
+            }
+
+            /* مرحلہ 3 کے دائیں بائیں چھوٹے بٹن */
+            .dual-action-row {
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              gap: 9px;
+              margin-top: 6px;
+            }
+            .btn-dual {
+              padding: 12px 8px;
+              border: none;
+              border-radius: 13px;
+              font-size: 14.5px;
+              font-weight: 900;
+              color: #ffffff;
+            }
+
             .btn-full {
               width: 100%;
               padding: 13px;
               border: none;
               border-radius: 13px;
               font-size: 15.5px;
-              font-weight: 800;
+              font-weight: 900;
               color: #ffffff;
-              cursor: pointer;
               margin-top: 6px;
-              text-shadow: 0 1px 2px rgba(0,0,0,0.16);
             }
-            .btn-green { background: linear-gradient(135deg, #2a9d8f, #21867a); }
-            .btn-amber { background: linear-gradient(135deg, #e9963a, #d97706); }
-            .btn-red { background: linear-gradient(135deg, #e56b6f, #d9534f); }
+            .btn-green {
+              background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+              box-shadow: 0 4px 0 #14532d, 0 6px 14px rgba(22, 163, 74, 0.35);
+            }
+            .btn-amber {
+              background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+              box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.35);
+            }
+            .btn-red {
+              background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
+              box-shadow: 0 4px 0 #9b001c, 0 6px 14px rgba(217, 4, 41, 0.35);
+            }
+            .btn-slate {
+              background: linear-gradient(135deg, #475569 0%, #334155 100%);
+              box-shadow: 0 4px 0 #1e293b, 0 5px 12px rgba(51, 65, 85, 0.32);
+            }
 
             .meter-grid {
               display: grid;
@@ -296,14 +373,14 @@ jobs:
             }
             .meter-box {
               background: #ffffff;
-              border: 1.5px solid #38bdf8;
+              border: 2px solid #0096c7;
               border-radius: 12px;
               padding: 8px;
             }
             .meter-val {
               font-size: 21px;
               font-weight: 900;
-              color: #023e8a;
+              color: #003566;
               direction: ltr;
             }
 
@@ -312,27 +389,32 @@ jobs:
               padding: 13px;
               border-radius: 13px;
               text-align: center;
-              font-size: 16.5px;
-              font-weight: 800;
+              font-size: 16px;
+              font-weight: 900;
               color: #ffffff;
-              text-shadow: 0 1px 2px rgba(0,0,0,0.18);
-              box-shadow: 0 4px 12px rgba(0,0,0,0.14);
               margin-bottom: 10px;
+              border: none;
             }
-            .bottle-no { background: linear-gradient(135deg, #e56b6f, #d9534f); }
-            .bottle-yes { background: linear-gradient(135deg, #2a9d8f, #21867a); }
+            .bottle-no {
+              background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
+              box-shadow: 0 4px 0 #9b001c, 0 6px 14px rgba(217, 4, 41, 0.35);
+            }
+            .bottle-yes {
+              background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+              box-shadow: 0 4px 0 #14532d, 0 6px 14px rgba(22, 163, 74, 0.35);
+            }
             .hidden { display: none !important; }
-            .msg { font-size: 13.5px; font-weight: 800; margin-top: 4px; min-height: 18px; }
+            .msg { font-size: 13.5px; font-weight: 900; margin-top: 5px; min-height: 18px; }
           </style>
           </head>
           <body>
           <div class="card">
             <div class="top-switches">
-              <button id="btnUr" class="btn-lang active" onclick="setLang('ur')">اردو</button>
-              <button id="btnEn" class="btn-lang" onclick="setLang('en')">English</button>
+              <button id="btnUr" class="btn-lang active" onclick="pressEffect(this); setLang('ur')">اردو</button>
+              <button id="btnEn" class="btn-lang" onclick="pressEffect(this); setLang('en')">English</button>
             </div>
 
-            <button id="btnUsbConnect" class="usb-connect-bar btn-connect-no" onclick="connectUsbNow()">
+            <button id="btnUsbConnect" class="usb-connect-bar btn-connect-no" onclick="pressEffect(this); connectUsbNow()">
               🔌 مشین کنیکٹ کریں (USB Connect)
             </button>
 
@@ -344,78 +426,81 @@ jobs:
 
             <div class="stats-row">
               <span id="netBadge" class="pill-offline">آف لائن (0)</span>
-              <button class="pill-sync" id="btnSync" onclick="sendCmd({cmd:'SYNC_NOW'})">Sync 🔄</button>
-              <span id="rateBadge" class="pill-rate">Rs. 10 / L</span>
+              <button class="pill-sync" id="btnSync" onclick="pressEffect(this); triggerManualSync()">Sync 🔄</button>
+              <span id="rateBadge" class="pill-rate">Rs. 10 / Liter</span>
             </div>
 
             <div class="last-card">
-              <div style="font-weight:800;color:#0369a1;font-size:13.5px;" id="lblLast">💧 آخری بار لیا گیا پانی</div>
+              <div style="font-weight:900;color:#00509d;font-size:13.5px;" id="lblLast">💧 آخری بار لیا گیا پانی</div>
               <div class="last-vals">
-                <span id="lastAmt">Rs. 0.00</span>
-                <span id="lastLit">0.00 L</span>
+                <span style="color:#15803d;" id="lastAmt">Rs. 0.00</span>
+                <span style="color:#003566;" id="lastLit">0.00 Liter</span>
               </div>
-              <div style="font-size:12.5px;font-weight:800;color:#475569;" id="lastDt">🕒 تازہ ترین ریکارڈ</div>
+              <div style="font-size:12.5px;font-weight:900;color:#334155;" id="lastDt">🕒 تازہ ترین ریکارڈ</div>
             </div>
 
             <!-- مرحلہ 1: موبائل نمبر -->
             <div id="step1" class="panel">
               <div class="step-badge" id="lblS1">مرحلہ 1: موبائل نمبر درج کریں</div>
               <input type="tel" id="inpPhone" maxlength="11" placeholder="03001234567" oninput="onPhoneInput()">
-              <div id="custPreview" style="font-weight:900;color:#21867a;font-size:16px;"></div>
-              <div id="msg1" class="msg" style="color:#d9534f;"></div>
+              <div id="custPreview" style="font-weight:900;color:#15803d;font-size:16px;"></div>
+              <div id="msg1" class="msg" style="color:#d90429;"></div>
             </div>
 
-            <!-- مرحلہ 2: پاسورڈ اور پن کوڈ -->
+            <!-- مرحلہ 2: پاسورڈ اور پن کوڈ (نمبر تبدیل کریں بٹن ختم کر دیا گیا ہے) -->
             <div id="step2" class="panel hidden">
               <div class="step-badge" id="lblS2">مرحلہ 2: پاسورڈ اور پن کوڈ</div>
-              <div id="s2UserTitle" style="font-weight:900;color:#023e8a;margin-bottom:8px;font-size:15.5px;"></div>
+              <div id="s2UserTitle" style="font-weight:900;color:#003566;margin-bottom:8px;font-size:15.5px;"></div>
               <input type="password" id="inpPass" placeholder="پاسورڈ درج کریں" oninput="onAuthInput()">
               <input type="password" id="inpPin" inputmode="numeric" maxlength="4" placeholder="4 ہندسوں کا PIN" oninput="onAuthInput()">
-              <button class="btn-full" id="btnChangeNum" style="background:#64748b;padding:10px;font-size:13.5px;" onclick="resetToStep1()">⬅ نمبر تبدیل کریں</button>
-              <div id="msg2" class="msg" style="color:#d9534f;"></div>
+              <div id="msg2" class="msg" style="color:#d90429;"></div>
             </div>
 
-            <!-- مرحلہ 3: لیٹر درج کریں -->
+            <!-- مرحلہ 3: لیٹر درج کریں (دائیں طرف پانی اسٹارٹ کریں اور بائیں طرف منسوخ کریں) -->
             <div id="step3" class="panel hidden">
               <div class="step-badge" id="lblS3">مرحلہ 3: پانی کی مقدار (لیٹر)</div>
-              <div id="s3BalInfo" style="font-weight:900;color:#21867a;font-size:17px;margin-bottom:8px;"></div>
-              <input type="number" step="0.1" id="inpLiters" placeholder="1 یا 5">
-              <div id="lblLitHint" style="font-size:12.5px;font-weight:800;color:#475569;margin-bottom:6px;">
+              <div id="s3BalInfo" style="font-weight:900;color:#15803d;font-size:17px;margin-bottom:8px;"></div>
+              <input type="number" step="0.1" id="inpLiters" placeholder="1 لیٹر یا 5 لیٹر">
+              <div id="lblLitHint" style="font-size:12.5px;font-weight:900;color:#334155;margin-bottom:6px;">
                 لیٹر لکھیں (خالی چھوڑنے پر پورے بیلنس کا پانی آئے گا)
               </div>
-              <button class="btn-full btn-green" id="btnStartWater" onclick="startDispensing()">🚰 پانی اسٹارٹ کریں</button>
-              <button class="btn-full" id="btnCancelStep3" style="background:#64748b;padding:10px;font-size:13.5px;" onclick="resetToStep1()">⬅ منسوخ کریں</button>
-              <div id="msg3" class="msg" style="color:#d9534f;"></div>
+              <div class="dual-action-row">
+                <button class="btn-dual btn-green" id="btnStartWater" onclick="pressEffect(this); startDispensing()">💧 پانی اسٹارٹ کریں</button>
+                <button class="btn-dual btn-slate" id="btnCancelStep3" onclick="pressEffect(this); resetToStep1()">⬅ منسوخ کریں</button>
+              </div>
+              <div id="msg3" class="msg" style="color:#d90429;"></div>
             </div>
 
             <!-- مرحلہ 4: لائیو پانی جاری ہے -->
             <div id="step4" class="panel hidden">
-              <div class="step-badge" style="background:#2a9d8f;" id="lblS4">🚰 پانی جاری ہے</div>
-              <div id="liveCustName" style="font-weight:900;font-size:17px;color:#023e8a;margin-bottom:4px;"></div>
+              <div class="step-badge" style="background:linear-gradient(135deg,#16a34a,#15803d);" id="lblS4">🚰 پانی جاری ہے</div>
+              <div id="liveCustName" style="font-weight:900;font-size:17px;color:#003566;margin-bottom:4px;"></div>
               <div class="meter-grid">
                 <div class="meter-box">
-                  <div style="font-size:12.5px;font-weight:800;" id="lblLiveLit">لیٹر (Liters)</div>
-                  <div class="meter-val" id="liveLiters">0.00 L</div>
+                  <div style="font-size:12.5px;font-weight:900;" id="lblLiveLit">لیٹر (Liter)</div>
+                  <div class="meter-val" id="liveLiters">0.00 Liter</div>
                 </div>
                 <div class="meter-box">
-                  <div style="font-size:12.5px;font-weight:800;" id="lblLiveCost">رقم (Cost)</div>
+                  <div style="font-size:12.5px;font-weight:900;" id="lblLiveCost">رقم (Cost)</div>
                   <div class="meter-val" id="liveCost">Rs. 0.00</div>
                 </div>
                 <div class="meter-box" style="grid-column:1/-1;">
-                  <div style="font-size:12.5px;font-weight:800;" id="lblLiveRem">بقایا بیلنس (Remaining Balance)</div>
-                  <div class="meter-val" style="color:#21867a;" id="liveRemBal">Rs. 0.00</div>
+                  <div style="font-size:12.5px;font-weight:900;" id="lblLiveRem">بقایا بیلنس (Remaining Balance)</div>
+                  <div class="meter-val" style="color:#15803d;" id="liveRemBal">Rs. 0.00</div>
                 </div>
               </div>
-              <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-                <button class="btn-full btn-amber" id="btnPause" onclick="sendCmd({cmd:'STOP'})">⏸ وقفہ (Stop)</button>
-                <button class="btn-full btn-green" id="btnResume" onclick="sendCmd({cmd:'RESUME'})">▶ دوبارہ چلائیں</button>
+              <div class="dual-action-row">
+                <button class="btn-dual btn-amber" id="btnPause" onclick="pressEffect(this); sendCmd({cmd:'STOP'})">⏸ وقفہ (Stop)</button>
+                <button class="btn-dual btn-green" id="btnResume" onclick="pressEffect(this); sendCmd({cmd:'RESUME'})">▶ دوبارہ چلائیں</button>
               </div>
-              <button class="btn-full btn-red" id="btnFinish" onclick="sendCmd({cmd:'LOGOUT'})">🛑 پانی بند کریں (Finish)</button>
+              <button class="btn-full btn-red" id="btnFinish" onclick="pressEffect(this); sendCmd({cmd:'LOGOUT'})">🛑 پانی بند کریں (Finish)</button>
             </div>
 
-            <div id="bottleBar" class="bottle-bar bottle-no">⚠️ پہلے بوتل رکھیں!</div>
+            <!-- بوتل اسٹیٹس پٹی (منسوخ بٹن کے بالکل نیچے) -->
+            <button type="button" id="bottleBar" class="bottle-bar bottle-no" onclick="pressEffect(this); sendCmd({cmd:'STATUS', token:activeToken})">⚠️ پہلے بوتل رکھیں!</button>
 
-            <button class="btn-full btn-green" id="btnOpenPortal" style="margin-top:0;padding:12px;font-size:14.5px;" onclick="openPortalApp()">
+            <!-- بیلنس اور اکاؤنٹ بٹن (سب سے نیچے) -->
+            <button class="btn-full btn-green" id="btnOpenPortal" style="margin-top:0;padding:13px;font-size:15px;" onclick="pressEffect(this); openPortalApp()">
               📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں
             </button>
           </div>
@@ -434,6 +519,13 @@ jobs:
             let currentMachineNum = '1';
             let isOnlineState = false;
             let currentCustCount = 0;
+            let syncFeedbackTimer = null;
+
+            function pressEffect(el) {
+              if (!el) return;
+              el.classList.add('is-pressed');
+              setTimeout(() => el.classList.remove('is-pressed'), 160);
+            }
 
             const I18N = {
               ur: {
@@ -442,21 +534,23 @@ jobs:
                 machine: '🏢 مشین نمبر: ',
                 online: 'آن لائن',
                 offline: 'آف لائن',
+                syncNormal: 'Sync 🔄',
+                syncBusy: '⏳ Syncing...',
+                syncDone: '✅ Synced!',
                 lastWater: '💧 آخری بار لیا گیا پانی',
                 recentRec: '🕒 تازہ ترین ریکارڈ',
                 s1: 'مرحلہ 1: موبائل نمبر درج کریں',
                 s2: 'مرحلہ 2: پاسورڈ اور پن کوڈ',
                 passPh: 'پاسورڈ درج کریں',
                 pinPh: '4 ہندسوں کا PIN',
-                changeNum: '⬅ نمبر تبدیل کریں',
                 s3: 'مرحلہ 3: پانی کی مقدار (لیٹر)',
                 balLabel: 'بیلنس',
-                litPh: '1 یا 5',
+                litPh: '1 لیٹر یا 5 لیٹر',
                 litHint: 'لیٹر لکھیں (خالی چھوڑنے پر پورے بیلنس کا پانی آئے گا)',
-                startBtn: '🚰 پانی اسٹارٹ کریں',
+                startBtn: '💧 پانی اسٹارٹ کریں',
                 cancelBtn: '⬅ منسوخ کریں',
                 s4: '🚰 پانی جاری ہے',
-                liveLit: 'لیٹر (Liters)',
+                liveLit: 'لیٹر (Liter)',
                 liveCost: 'رقم (Cost)',
                 liveRem: 'بقایا بیلنس (Remaining Balance)',
                 pauseBtn: '⏸ وقفہ (Stop)',
@@ -475,26 +569,28 @@ jobs:
                 machine: '🏢 Machine #: ',
                 online: 'Online',
                 offline: 'Offline',
+                syncNormal: 'Sync 🔄',
+                syncBusy: '⏳ Syncing...',
+                syncDone: '✅ Synced!',
                 lastWater: '💧 Last Water Dispensed',
                 recentRec: '🕒 Latest Record',
                 s1: 'Step 1: Enter Mobile Number',
                 s2: 'Step 2: Password & PIN',
                 passPh: 'Enter Password',
                 pinPh: 'Enter 4-Digit PIN',
-                changeNum: '⬅ Change Number',
-                s3: 'Step 3: Water Quantity (Liters)',
+                s3: 'Step 3: Water Quantity (Liter)',
                 balLabel: 'Balance',
-                litPh: 'e.g. 1 or 5',
-                litHint: 'Enter liters (Leave empty for full balance)',
-                startBtn: '🚰 Start Water',
+                litPh: '1 Liter or 5 Liter',
+                litHint: 'Enter Liter (Leave empty for full balance)',
+                startBtn: '💧 Start Water',
                 cancelBtn: '⬅ Cancel',
                 s4: '🚰 Dispensing Water',
-                liveLit: 'Liters',
+                liveLit: 'Liter',
                 liveCost: 'Cost',
                 liveRem: 'Remaining Balance',
-                pauseBtn: '⏸ Pause (Stop)',
+                pauseBtn: '⏸ Stop',
                 resumeBtn: '▶ Resume',
-                finishBtn: '🛑 Stop & Finish',
+                finishBtn: '🛑 Finish',
                 bottleYes: '✅ Bottle Placed (Ready)',
                 bottleNo: '⚠️ Place Bottle First!',
                 portalBtn: '📱 Check Balance & Create Account',
@@ -506,6 +602,7 @@ jobs:
 
             function applyLanguageTexts() {
               const t = I18N[lang];
+              document.documentElement.lang = lang;
               document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
               document.getElementById('btnUr').classList.toggle('active', lang === 'ur');
               document.getElementById('btnEn').classList.toggle('active', lang === 'en');
@@ -518,7 +615,6 @@ jobs:
               document.getElementById('lblS2').innerText = t.s2;
               document.getElementById('inpPass').placeholder = t.passPh;
               document.getElementById('inpPin').placeholder = t.pinPh;
-              document.getElementById('btnChangeNum').innerText = t.changeNum;
               document.getElementById('lblS3').innerText = t.s3;
               if (verifiedName) {
                 document.getElementById('s3BalInfo').innerText = '👤 ' + verifiedName + ' | ' + t.balLabel + ': Rs. ' + Number(verifiedBal).toFixed(2);
@@ -541,6 +637,22 @@ jobs:
             function setLang(l) {
               lang = l;
               applyLanguageTexts();
+            }
+
+            function triggerManualSync() {
+              const t = I18N[lang];
+              const sb = document.getElementById('btnSync');
+              sb.classList.add('sync-active');
+              sb.innerText = t.syncBusy;
+              sendCmd({ cmd: 'SYNC_NOW' });
+              if (syncFeedbackTimer) clearTimeout(syncFeedbackTimer);
+              syncFeedbackTimer = setTimeout(() => {
+                sb.innerText = t.syncDone;
+                setTimeout(() => {
+                  sb.classList.remove('sync-active');
+                  sb.innerText = t.syncNormal;
+                }, 1500);
+              }, 2200);
             }
 
             function connectUsbNow() {
@@ -682,13 +794,13 @@ jobs:
                   isBottlePlacedState = !!d.bottlePlaced;
 
                   document.getElementById('machineBadge').innerText = I18N[lang].machine + currentMachineNum;
-                  document.getElementById('rateBadge').innerText = 'Rs. ' + currentRate + ' / L';
+                  document.getElementById('rateBadge').innerText = 'Rs. ' + currentRate + ' / Liter';
                   const nb = document.getElementById('netBadge');
                   nb.className = isOnlineState ? 'pill-online' : 'pill-offline';
                   nb.innerText = (isOnlineState ? I18N[lang].online : I18N[lang].offline) + ' (' + currentCustCount + ')';
 
                   document.getElementById('lastAmt').innerText = 'Rs. ' + Number(d.lastAmount || 0).toFixed(2);
-                  document.getElementById('lastLit').innerText = Number(d.lastLiters || 0).toFixed(2) + ' L';
+                  document.getElementById('lastLit').innerText = Number(d.lastLiters || 0).toFixed(2) + ' Liter';
                   document.getElementById('lastDt').innerText = cleanDateTimeLabel(d.lastDate, d.lastTime);
 
                   const bb = document.getElementById('bottleBar');
@@ -701,7 +813,7 @@ jobs:
                     document.getElementById('step3').classList.add('hidden');
                     document.getElementById('step4').classList.remove('hidden');
                     document.getElementById('liveCustName').innerText = '👤 ' + (d.name || '');
-                    document.getElementById('liveLiters').innerText = Number(d.liters || 0).toFixed(2) + ' L';
+                    document.getElementById('liveLiters').innerText = Number(d.liters || 0).toFixed(2) + ' Liter';
                     document.getElementById('liveCost').innerText = 'Rs. ' + Number(d.cost || 0).toFixed(2);
                     document.getElementById('liveRemBal').innerText = 'Rs. ' + Number(d.balance || 0).toFixed(2);
                   } else if (!document.getElementById('step4').classList.contains('hidden')) {
@@ -1163,8 +1275,8 @@ jobs:
       - name: Generate Gradle Files & Build AAB + APK
         run: |
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
-          V_CODE="${{ github.event.inputs.version_code || '10007' }}"
-          V_NAME="${{ github.event.inputs.version_name || '1.0.7' }}"
+          V_CODE="${{ github.event.inputs.version_code || '10009' }}"
+          V_NAME="${{ github.event.inputs.version_name || '1.0.9' }}"
           K_ALIAS="${{ secrets.KEY_ALIAS || 'afuma_water_alias' }}"
           K_STORE_PASS="${{ secrets.KEYSTORE_PASSWORD || 'AfumaWaterAtm123' }}"
           K_PASS="${{ secrets.KEY_PASSWORD || 'AfumaWaterAtm123' }}"
