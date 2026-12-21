@@ -462,8 +462,8 @@ jobs:
           LIVE_URL="${{ github.event.inputs.live_url }}"
           TARGET_URL="${LIVE_URL:-https://afumawater.blogspot.com/}"
 
-          cat << EOF > "app/src/main/java/$PKG_PATH/MainActivity.java"
-          package $PKG_NAME;
+          cat << 'EOF' > "app/src/main/java/$PKG_PATH/MainActivity.java"
+          package __PKG_NAME__;
 
           import android.app.Activity;
           import android.app.PendingIntent;
@@ -479,6 +479,7 @@ jobs:
           import android.os.Bundle;
           import android.os.Environment;
           import android.app.DownloadManager;
+          import android.util.Base64;
           import android.view.WindowManager;
           import android.webkit.GeolocationPermissions;
           import android.webkit.JavascriptInterface;
@@ -503,7 +504,7 @@ jobs:
               private WebView myWebView;
               private ValueCallback<Uri[]> uploadMessage;
               private final static int FILECHOOSER_RESULTCODE = 1;
-              private static final String ACTION_USB_PERMISSION = "$PKG_NAME.USB_PERMISSION";
+              private static final String ACTION_USB_PERMISSION = "__PKG_NAME__.USB_PERMISSION";
 
               private UsbManager usbManager;
               private UsbSerialPort serialPort;
@@ -511,7 +512,7 @@ jobs:
               private final StringBuilder rxLineBuffer = new StringBuilder();
               private boolean usbConnected = false;
               private String usbDeviceLabel = "Disconnected";
-              private final String portalUrl = "$TARGET_URL";
+              private final String portalUrl = "__TARGET_URL__";
 
               private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
                   @Override
@@ -753,8 +754,8 @@ jobs:
                           String line = rxLineBuffer.substring(0, idx).trim();
                           rxLineBuffer.delete(0, idx + 1);
                           if (!line.isEmpty()) {
-                              final String escaped = line.replace("\\", "\\\\").replace("'", "\\'");
-                              runOnUiThread(() -> myWebView.evaluateJavascript("if(window.onEsp32Message) window.onEsp32Message('" + escaped + "');", null));
+                              final String b64 = Base64.encodeToString(line.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+                              runOnUiThread(() -> myWebView.evaluateJavascript("if(window.onEsp32Message) window.onEsp32Message(decodeURIComponent(escape(atob('" + b64 + "'))));", null));
                           }
                       }
                   }
@@ -766,9 +767,9 @@ jobs:
               }
 
               private void notifyWebUsbState() {
-                  final String escapedLabel = usbDeviceLabel.replace("'", "");
+                  final String b64Label = Base64.encodeToString(usbDeviceLabel.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
                   runOnUiThread(() -> myWebView.evaluateJavascript(
-                          "if(window.onUsbConnectionChanged) window.onUsbConnectionChanged(" + usbConnected + ", '" + escapedLabel + "');", null));
+                          "if(window.onUsbConnectionChanged) window.onUsbConnectionChanged(" + usbConnected + ", decodeURIComponent(escape(atob('" + b64Label + "'))));", null));
               }
 
               @Override
@@ -797,6 +798,8 @@ jobs:
               }
           }
           EOF
+          sed -i "s|__PKG_NAME__|$PKG_NAME|g" "app/src/main/java/$PKG_PATH/MainActivity.java"
+          sed -i "s|__TARGET_URL__|$TARGET_URL|g" "app/src/main/java/$PKG_PATH/MainActivity.java"
 
       - name: Generate Manifest & Keystore
         run: |
