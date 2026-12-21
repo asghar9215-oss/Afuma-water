@@ -18,11 +18,11 @@ on:
       version_code:
         description: 'ورژن کوڈ لکھیں'
         required: true
-        default: '10002'
+        default: '10003'
       version_name:
         description: 'ورژن کا نام لکھیں'
         required: true
-        default: '1.0.2'
+        default: '1.0.3'
       live_url:
         description: 'بلاگر یا ایپ کا لائیو لنک'
         required: false
@@ -190,7 +190,7 @@ jobs:
           <body>
           <div class="card">
             <div id="usbBanner" class="usb-banner usb-no">
-              <span id="usbStatusText">🔌 USB کیبل منقطع ہے</span>
+              <span id="usbStatusText">🔌 USB کیبل چیک ہو رہی ہے...</span>
               <div>
                 <button class="btn-mini" onclick="connectUsbNow()">🔌 Connect</button>
                 <button class="btn-mini" style="background:#0f172a;" onclick="openPortalApp()">🌐 Portal</button>
@@ -517,46 +517,51 @@ jobs:
               private final BroadcastReceiver usbReceiver = new BroadcastReceiver() {
                   @Override
                   public void onReceive(Context context, Intent intent) {
-                      String action = intent.getAction();
-                      if (ACTION_USB_PERMISSION.equals(action)) {
-                          synchronized (this) {
-                              UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
-                              if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false) && device != null) {
-                                  openUsbDriver();
+                      try {
+                          if (intent == null) return;
+                          String action = intent.getAction();
+                          if (ACTION_USB_PERMISSION.equals(action)) {
+                              synchronized (this) {
+                                  UsbDevice device = intent.getParcelableExtra(UsbManager.EXTRA_DEVICE);
+                                  if (intent.getBooleanExtra(UsbManager.EXTRA_PERMISSION_GRANTED, false) && device != null) {
+                                      openUsbDriver();
+                                  } else {
+                                      usbDeviceLabel = "Permission Denied";
+                                      notifyWebUsbState();
+                                  }
                               }
+                          } else if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(action)) {
+                              if (myWebView != null) {
+                                  myWebView.loadUrl("file:///android_asset/usb_atm.html");
+                              }
+                              connectToUsbMachine();
+                          } else if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(action)) {
+                              disconnectUsb();
                           }
-                      } else if (UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(action)) {
-                          myWebView.loadUrl("file:///android_asset/usb_atm.html");
-                          connectToUsbMachine();
-                      } else if (UsbManager.ACTION_USB_DEVICE_DETACHED.equals(action)) {
-                          disconnectUsb();
-                      }
+                      } catch (Throwable ignored) {}
                   }
               };
 
               @Override
               protected void onCreate(Bundle savedInstanceState) {
                   super.onCreate(savedInstanceState);
-                  getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-
-                  if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                      requestPermissions(new String[]{
-                              "android.permission.ACCESS_FINE_LOCATION",
-                              "android.permission.ACCESS_COARSE_LOCATION"
-                      }, 1);
-                  }
+                  try {
+                      getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+                  } catch (Throwable ignored) {}
 
                   usbManager = (UsbManager) getSystemService(Context.USB_SERVICE);
 
-                  IntentFilter filter = new IntentFilter();
-                  filter.addAction(ACTION_USB_PERMISSION);
-                  filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
-                  filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
-                  if (Build.VERSION.SDK_INT >= 33) {
-                      registerReceiver(usbReceiver, filter, Context.RECEIVER_NOT_EXPORTED);
-                  } else {
-                      registerReceiver(usbReceiver, filter);
-                  }
+                  try {
+                      IntentFilter filter = new IntentFilter();
+                      filter.addAction(ACTION_USB_PERMISSION);
+                      filter.addAction(UsbManager.ACTION_USB_DEVICE_ATTACHED);
+                      filter.addAction(UsbManager.ACTION_USB_DEVICE_DETACHED);
+                      if (Build.VERSION.SDK_INT >= 33) {
+                          registerReceiver(usbReceiver, filter, Context.RECEIVER_EXPORTED);
+                      } else {
+                          registerReceiver(usbReceiver, filter);
+                      }
+                  } catch (Throwable ignored) {}
 
                   myWebView = new WebView(this);
                   WebSettings webSettings = myWebView.getSettings();
@@ -630,16 +635,31 @@ jobs:
                   });
 
                   myWebView.addJavascriptInterface(new UsbBridge(), "UsbAtm");
+                  setContentView(myWebView);
 
-                  List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager);
-                  if (!drivers.isEmpty() || UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(getIntent().getAction())) {
-                      myWebView.loadUrl("file:///android_asset/usb_atm.html");
-                      connectToUsbMachine();
-                  } else {
+                  handleStartupIntent(getIntent());
+              }
+
+              @Override
+              protected void onNewIntent(Intent intent) {
+                  super.onNewIntent(intent);
+                  setIntent(intent);
+                  handleStartupIntent(intent);
+              }
+
+              private void handleStartupIntent(Intent intent) {
+                  try {
+                      boolean isUsbAttach = intent != null && UsbManager.ACTION_USB_DEVICE_ATTACHED.equals(intent.getAction());
+                      List<UsbSerialDriver> drivers = usbManager != null ? UsbSerialProber.getDefaultProber().findAllDrivers(usbManager) : null;
+                      if (isUsbAttach || (drivers != null && !drivers.isEmpty())) {
+                          myWebView.loadUrl("file:///android_asset/usb_atm.html");
+                          myWebView.postDelayed(this::connectToUsbMachine, 350);
+                      } else {
+                          myWebView.loadUrl(portalUrl);
+                      }
+                  } catch (Throwable t) {
                       myWebView.loadUrl(portalUrl);
                   }
-
-                  setContentView(myWebView);
               }
 
               public class UsbBridge {
@@ -652,7 +672,7 @@ jobs:
                   public void openUsbTerminal() {
                       runOnUiThread(() -> {
                           myWebView.loadUrl("file:///android_asset/usb_atm.html");
-                          connectToUsbMachine();
+                          myWebView.postDelayed(() -> connectToUsbMachine(), 300);
                       });
                   }
 
@@ -673,38 +693,54 @@ jobs:
               }
 
               private void connectToUsbMachine() {
-                  List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager);
-                  if (drivers.isEmpty()) {
+                  try {
+                      if (usbManager == null) return;
+                      List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager);
+                      if (drivers == null || drivers.isEmpty()) {
+                          usbConnected = false;
+                          usbDeviceLabel = "No USB Device";
+                          notifyWebUsbState();
+                          return;
+                      }
+                      UsbSerialDriver driver = drivers.get(0);
+                      UsbDevice device = driver.getDevice();
+                      if (!usbManager.hasPermission(device)) {
+                          Intent permIntent = new Intent(ACTION_USB_PERMISSION);
+                          permIntent.setPackage(getPackageName());
+                          int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0;
+                          PendingIntent pi = PendingIntent.getBroadcast(this, 0, permIntent, flags);
+                          usbManager.requestPermission(device, pi);
+                          usbDeviceLabel = "Waiting Permission...";
+                          notifyWebUsbState();
+                          return;
+                      }
+                      openUsbDriver();
+                  } catch (Throwable t) {
                       usbConnected = false;
-                      usbDeviceLabel = "No USB Device";
+                      usbDeviceLabel = "Connect Err: " + t.getMessage();
                       notifyWebUsbState();
-                      return;
                   }
-                  UsbSerialDriver driver = drivers.get(0);
-                  UsbDevice device = driver.getDevice();
-                  if (!usbManager.hasPermission(device)) {
-                      int flags = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0;
-                      PendingIntent pi = PendingIntent.getBroadcast(this, 0, new Intent(ACTION_USB_PERMISSION), flags);
-                      usbManager.requestPermission(device, pi);
-                      return;
-                  }
-                  openUsbDriver();
               }
 
               private void openUsbDriver() {
                   try {
                       disconnectUsb();
+                      if (usbManager == null) return;
                       List<UsbSerialDriver> drivers = UsbSerialProber.getDefaultProber().findAllDrivers(usbManager);
-                      if (drivers.isEmpty()) return;
+                      if (drivers == null || drivers.isEmpty()) return;
                       UsbSerialDriver driver = drivers.get(0);
                       UsbDeviceConnection connection = usbManager.openDevice(driver.getDevice());
-                      if (connection == null) return;
+                      if (connection == null) {
+                          usbDeviceLabel = "Open Failed";
+                          notifyWebUsbState();
+                          return;
+                      }
 
                       serialPort = driver.getPorts().get(0);
                       serialPort.open(connection);
                       serialPort.setParameters(115200, 8, UsbSerialPort.STOPBITS_1, UsbSerialPort.PARITY_NONE);
-                      serialPort.setDTR(true);
-                      serialPort.setRTS(true);
+                      try { serialPort.setDTR(true); } catch (Throwable ignored) {}
+                      try { serialPort.setRTS(true); } catch (Throwable ignored) {}
 
                       usbIoManager = new SerialInputOutputManager(serialPort, this);
                       Executors.newSingleThreadExecutor().submit(usbIoManager);
@@ -713,9 +749,9 @@ jobs:
                       usbDeviceLabel = driver.getDevice().getProductName() != null ? driver.getDevice().getProductName() : "ESP32 Water ATM";
                       notifyWebUsbState();
                       writeSerialLine("{\"cmd\":\"STATUS\"}");
-                  } catch (Exception e) {
+                  } catch (Throwable t) {
                       usbConnected = false;
-                      usbDeviceLabel = "Error: " + e.getMessage();
+                      usbDeviceLabel = "Driver Err: " + t.getMessage();
                       notifyWebUsbState();
                   }
               }
@@ -728,37 +764,45 @@ jobs:
                           usbIoManager.stop();
                           usbIoManager = null;
                       }
+                  } catch (Throwable ignored) {}
+                  try {
                       if (serialPort != null) {
                           serialPort.close();
                           serialPort = null;
                       }
-                  } catch (Exception ignored) {}
+                  } catch (Throwable ignored) {}
                   notifyWebUsbState();
               }
 
               private void writeSerialLine(String line) {
-                  if (serialPort == null || !usbConnected) return;
+                  if (serialPort == null || !usbConnected || line == null) return;
                   try {
                       byte[] data = (line.trim() + "\n").getBytes(StandardCharsets.UTF_8);
                       serialPort.write(data, 500);
-                  } catch (Exception ignored) {}
+                  } catch (Throwable ignored) {}
               }
 
               @Override
               public void onNewData(byte[] data) {
-                  String chunk = new String(data, StandardCharsets.UTF_8);
-                  synchronized (rxLineBuffer) {
-                      rxLineBuffer.append(chunk);
-                      int idx;
-                      while ((idx = rxLineBuffer.indexOf("\n")) >= 0) {
-                          String line = rxLineBuffer.substring(0, idx).trim();
-                          rxLineBuffer.delete(0, idx + 1);
-                          if (!line.isEmpty()) {
-                              final String b64 = Base64.encodeToString(line.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
-                              runOnUiThread(() -> myWebView.evaluateJavascript("if(window.onEsp32Message) window.onEsp32Message(decodeURIComponent(escape(atob('" + b64 + "'))));", null));
+                  try {
+                      String chunk = new String(data, StandardCharsets.UTF_8);
+                      synchronized (rxLineBuffer) {
+                          rxLineBuffer.append(chunk);
+                          int idx;
+                          while ((idx = rxLineBuffer.indexOf("\n")) >= 0) {
+                              String line = rxLineBuffer.substring(0, idx).trim();
+                              rxLineBuffer.delete(0, idx + 1);
+                              if (!line.isEmpty() && myWebView != null) {
+                                  final String b64 = Base64.encodeToString(line.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+                                  runOnUiThread(() -> {
+                                      try {
+                                          myWebView.evaluateJavascript("if(window.onEsp32Message) window.onEsp32Message(decodeURIComponent(escape(atob('" + b64 + "'))));", null);
+                                      } catch (Throwable ignored) {}
+                                  });
+                              }
                           }
                       }
-                  }
+                  } catch (Throwable ignored) {}
               }
 
               @Override
@@ -767,15 +811,22 @@ jobs:
               }
 
               private void notifyWebUsbState() {
-                  final String b64Label = Base64.encodeToString(usbDeviceLabel.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
-                  runOnUiThread(() -> myWebView.evaluateJavascript(
-                          "if(window.onUsbConnectionChanged) window.onUsbConnectionChanged(" + usbConnected + ", decodeURIComponent(escape(atob('" + b64Label + "'))));", null));
+                  try {
+                      if (myWebView == null) return;
+                      final String b64Label = Base64.encodeToString(usbDeviceLabel.getBytes(StandardCharsets.UTF_8), Base64.NO_WRAP);
+                      runOnUiThread(() -> {
+                          try {
+                              myWebView.evaluateJavascript(
+                                      "if(window.onUsbConnectionChanged) window.onUsbConnectionChanged(" + usbConnected + ", decodeURIComponent(escape(atob('" + b64Label + "'))));", null);
+                          } catch (Throwable ignored) {}
+                      });
+                  } catch (Throwable ignored) {}
               }
 
               @Override
               protected void onDestroy() {
                   disconnectUsb();
-                  try { unregisterReceiver(usbReceiver); } catch (Exception ignored) {}
+                  try { unregisterReceiver(usbReceiver); } catch (Throwable ignored) {}
                   super.onDestroy();
               }
 
@@ -790,7 +841,7 @@ jobs:
 
               @Override
               public void onBackPressed() {
-                  if (myWebView.canGoBack()) {
+                  if (myWebView != null && myWebView.canGoBack()) {
                       myWebView.goBack();
                   } else {
                       super.onBackPressed();
@@ -849,8 +900,8 @@ jobs:
       - name: Generate Gradle Files & Build AAB + APK
         run: |
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
-          V_CODE="${{ github.event.inputs.version_code || '10002' }}"
-          V_NAME="${{ github.event.inputs.version_name || '1.0.2' }}"
+          V_CODE="${{ github.event.inputs.version_code || '10003' }}"
+          V_NAME="${{ github.event.inputs.version_name || '1.0.3' }}"
           K_ALIAS="${{ secrets.KEY_ALIAS || 'afuma_water_alias' }}"
           K_STORE_PASS="${{ secrets.KEYSTORE_PASSWORD || 'AfumaWaterAtm123' }}"
           K_PASS="${{ secrets.KEY_PASSWORD || 'AfumaWaterAtm123' }}"
