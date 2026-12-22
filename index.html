@@ -5,56 +5,128 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Afuma Water - کسٹمر ایپ</title>
 <style>
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    background: linear-gradient(160deg, #023e8a 0%, #0077b6 55%, #0096c7 100%);
+    background: linear-gradient(160deg, #003566 0%, #006494 52%, #0096c7 100%);
     margin: 0;
-    padding: 12px 12px 76px 12px;
+    padding: 14px 12px 24px 12px;
     min-height: 100vh;
-    color: #1e293b;
+    color: #0f172a;
   }
+
   .app-container {
     max-width: 450px;
     margin: 0 auto;
     background: #ffffff;
-    border-radius: 22px;
+    border-radius: 24px;
     padding: 16px;
-    box-shadow: 0 14px 34px rgba(2, 62, 138, 0.35);
+    box-shadow: 0 18px 42px rgba(0, 29, 61, 0.45);
+    border: 2px solid rgba(255, 255, 255, 0.92);
+  }
+
+  button, .btn {
+    transition: transform 0.1s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.1s ease, filter 0.1s ease;
+  }
+  button:active, .btn:active {
+    transform: translateY(3px) scale(0.96) !important;
+    filter: brightness(0.88);
   }
 
   .top-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #f0f9ff;
-    border: 1px solid #bae6fd;
-    border-radius: 12px;
-    padding: 7px 12px;
-    font-size: 12.5px;
-    font-weight: 800;
-    color: #0369a1;
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+    border: 1.5px solid #38bdf8;
+    border-radius: 13px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    font-weight: 900;
+    color: #003566;
+    margin-bottom: 9px;
+    gap: 4px;
+  }
+  .time-box { text-align: right; direction: ltr; white-space: nowrap; }
+  .date-box { text-align: left; direction: ltr; white-space: nowrap; }
+  .btn-privacy-top {
+    background: linear-gradient(135deg, #0077b6 0%, #00509d 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 9px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 #003566;
+  }
+
+  .lang-switch-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .btn-lang {
+    flex: 1;
+    border: 2px solid #0077b6;
+    background: #e0f2fe;
+    color: #00509d;
+    border-radius: 11px;
+    padding: 7px 14px;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    font-family: inherit;
+    box-shadow: 0 3px 0 #90e0ef;
+  }
+  .btn-lang.active-lang {
+    background: linear-gradient(135deg, #0077b6 0%, #00509d 100%);
+    color: #ffffff;
+    border-color: #003566;
+    box-shadow: 0 3px 0 #003566, 0 5px 12px rgba(0, 119, 182, 0.35);
+  }
+
+  .brand-center {
+    text-align: center;
     margin-bottom: 12px;
   }
-  .time-box { text-align: right; direction: ltr; }
-  .date-box { text-align: left; direction: ltr; }
-  .brand-center { text-align: center; margin-bottom: 14px; }
   .logo-circle {
-    width: 84px;
-    height: 84px;
+    width: 82px;
+    height: 82px;
     border-radius: 50%;
     object-fit: cover;
-    border: 3px solid #0284c7;
-    box-shadow: 0 6px 16px rgba(2, 132, 199, 0.28);
+    border: 3.5px solid #0077b6;
+    box-shadow: 0 6px 16px rgba(0, 119, 182, 0.32);
     background: #e0f2fe;
     display: block;
     margin: 0 auto 8px auto;
   }
+  .brand-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6px;
+    direction: rtl;
+  }
+  .mini-title-logo {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #0077b6;
+    box-shadow: 0 2px 6px rgba(0, 53, 102, 0.3);
+    background: #ffffff;
+    flex-shrink: 0;
+  }
   .brand-name {
     margin: 0;
-    font-size: 24px;
+    font-size: 25px;
     font-weight: 900;
-    color: #023e8a;
+    color: #003566;
     letter-spacing: 0.4px;
   }
 
@@ -64,148 +136,298 @@
   .page-subtitle {
     text-align: center;
     font-size: 15px;
-    font-weight: 800;
-    color: #0f172a;
-    background: #f1f5f9;
-    padding: 8px;
-    border-radius: 10px;
+    font-weight: 900;
+    color: #ffffff;
+    background: linear-gradient(135deg, #00509d 0%, #0077b6 100%);
+    padding: 9px;
+    border-radius: 12px;
     margin-bottom: 12px;
+    box-shadow: 0 4px 10px rgba(0, 80, 157, 0.25);
   }
 
-  .input-group { margin-bottom: 9px; }
+  .privacy-box {
+    background: #f0f9ff;
+    border: 2px solid #7dd3fc;
+    border-radius: 14px;
+    padding: 13px;
+    font-size: 13px;
+    line-height: 1.75;
+    color: #0f172a;
+  }
+  .privacy-box h4 {
+    margin: 10px 0 4px 0;
+    font-size: 14px;
+    font-weight: 900;
+    color: #003566;
+  }
+  .privacy-box h4:first-child { margin-top: 0; }
+  .privacy-box p { margin: 0 0 8px 0; font-weight: 600; }
+
+  .input-group { margin-bottom: 9px; position: relative; }
   input, textarea {
     width: 100%;
-    padding: 11px 12px;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 11px;
-    font-size: 14.5px;
+    padding: 12px;
+    border: 2px solid #64748b;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 800;
     text-align: center;
-    background: #f8fafc;
+    background: #ffffff;
     color: #0f172a;
     font-family: inherit;
   }
   input:focus, textarea:focus {
     outline: none;
-    border-color: #0284c7;
+    border-color: #0077b6;
     background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(0, 119, 182, 0.24);
+  }
+  .eye-toggle-btn {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px;
+    color: #334155;
   }
 
   .btn {
     width: 100%;
-    padding: 12px;
+    padding: 12.5px;
     border: none;
-    border-radius: 12px;
+    border-radius: 13px;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 900;
     cursor: pointer;
     color: #ffffff;
-    margin-top: 6px;
-    transition: opacity 0.2s;
+    margin-top: 7px;
     font-family: inherit;
   }
   .btn:disabled { opacity: 0.72; cursor: not-allowed; }
-  .btn-primary { background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%); }
-  .btn-success { background: linear-gradient(135deg, #16a34a 0%, #15803d 100%); }
-  .btn-warning { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
-  .btn-locked {
-    background: linear-gradient(135deg, #475569 0%, #334155 100%);
-    font-size: 13.5px;
+  .btn-primary {
+    background: linear-gradient(135deg, #0077b6 0%, #00509d 100%);
+    box-shadow: 0 4px 0 #003566, 0 6px 14px rgba(0, 119, 182, 0.35);
+  }
+  .btn-success {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 4px 0 #14532d, 0 6px 14px rgba(22, 163, 74, 0.35);
+  }
+  .btn-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.35);
+  }
+  .btn-outline-reg {
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 4px 0 #14532d;
+    margin-top: 8px;
+  }
+  .btn-outline-login {
+    background: linear-gradient(135deg, #0077b6 0%, #00509d 100%);
+    box-shadow: 0 4px 0 #003566;
+    margin-top: 8px;
   }
   .btn-whatsapp {
-    background: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 4px 0 #14532d, 0 6px 14px rgba(22, 163, 74, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
     text-decoration: none;
   }
-  .btn-list { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%); }
-
-  .switch-link {
-    text-align: center;
-    margin-top: 12px;
-    font-size: 13.5px;
-    font-weight: 700;
-    color: #334155;
+  .btn-list {
+    background: linear-gradient(135deg, #003566 0%, #00509d 100%);
+    box-shadow: 0 4px 0 #001d3d, 0 6px 14px rgba(0, 53, 102, 0.35);
   }
-  .switch-link span {
-    color: #0284c7;
-    text-decoration: underline;
-    cursor: pointer;
-    font-weight: 800;
+
+  .auth-dual-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 8px;
+  }
+  .auth-dual-btns .btn {
+    margin-top: 0;
+    font-size: 14.5px;
+    padding: 12px 8px;
   }
 
   .msg-box {
     margin-top: 9px;
     text-align: center;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 13.5px;
+    font-weight: 800;
     min-height: 20px;
     line-height: 1.45;
   }
 
-  .customer-strip {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+  /* کسٹمر نام، سینٹر میں "مشین پر جائیں" بٹن، اور لاگ آؤٹ والی پٹی */
+  .home-user-bar {
+    background: linear-gradient(135deg, #00296b 0%, #00509d 100%);
     color: #ffffff;
-    border-radius: 15px;
-    padding: 13px 14px;
+    border-radius: 14px;
+    padding: 10px 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     margin-bottom: 12px;
-    box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
+    box-shadow: 0 6px 16px rgba(0, 41, 107, 0.32);
+    border: 1.5px solid #38bdf8;
   }
-  .cust-info { text-align: right; }
-  .cust-name {
-    font-size: 17px;
+  .home-user-details {
+    min-width: 0;
+    flex: 1;
+  }
+  .home-user-name {
+    font-size: 14.5px;
     font-weight: 900;
-    color: #fde68a;
-    margin-bottom: 3px;
+    color: #fde047;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .cust-phone {
-    font-size: 13px;
-    font-weight: 700;
+  .home-user-phone {
+    font-size: 12px;
+    font-weight: 800;
     color: #e0f2fe;
     direction: ltr;
     display: inline-block;
+    margin-top: 2px;
+  }
+  .btn-go-machine {
+    width: auto;
+    padding: 8px 11px;
+    margin: 0;
+    font-size: 12px;
+    font-weight: 900;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
+    box-shadow: 0 3px 0 #14532d;
+    color: #ffffff;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
   .btn-logout {
     width: auto;
-    padding: 8px 14px;
+    padding: 8px 11px;
     margin: 0;
-    font-size: 12.5px;
+    font-size: 12px;
+    font-weight: 900;
     border-radius: 10px;
-    background: #dc2626;
+    background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
+    box-shadow: 0 3px 0 #9b001c;
     color: #ffffff;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .balance-card {
-    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-    border: 2px solid #10b981;
-    border-radius: 15px;
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+    border: 2.5px solid #16a34a;
+    border-radius: 16px;
     padding: 14px;
     text-align: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 14px rgba(22, 163, 74, 0.18);
   }
   .balance-label {
-    font-size: 13px;
-    font-weight: 800;
-    color: #065f46;
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #14532d;
   }
   .balance-value {
-    font-size: 28px;
+    font-size: 30px;
     font-weight: 900;
-    color: #047857;
+    color: #15803d;
     margin-top: 3px;
     direction: ltr;
   }
 
+  .machine-live-card {
+    background: #e0f2fe;
+    border: 2px solid #0096c7;
+    border-radius: 14px;
+    padding: 10px 11px;
+    margin-bottom: 10px;
+    font-size: 12.5px;
+    font-weight: 900;
+    color: #003566;
+    line-height: 1.6;
+  }
+  .machine-live-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px 8px;
+  }
+
+  .admin-msg-strip {
+    grid-column: 1 / -1;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-top: 5px;
+    font-size: 13px;
+    font-weight: 900;
+    line-height: 1.6;
+    border: 2px solid #f59e0b;
+    animation: adminNoticeBlink 1.35s infinite ease-in-out;
+  }
+  @keyframes adminNoticeBlink {
+    0% {
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+      border-color: #f59e0b;
+      color: #78350f;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+      transform: scale(1);
+    }
+    50% {
+      background: linear-gradient(135deg, #ffedd5 0%, #fecaca 50%, #fef08a 100%);
+      border-color: #dc2626;
+      color: #7f1d1d;
+      box-shadow: 0 0 16px rgba(220, 38, 38, 0.45);
+      transform: scale(1.012);
+    }
+    100% {
+      background: linear-gradient(135deg, #fffbeb 0%, #fde68a 100%);
+      border-color: #f59e0b;
+      color: #78350f;
+      box-shadow: 0 0 6px rgba(245, 158, 11, 0.35);
+      transform: scale(1);
+    }
+  }
+  .admin-msg-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 900;
+    font-size: 12.5px;
+    margin-bottom: 3px;
+    color: #b91c1c;
+  }
+  .admin-msg-live-pill {
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 900;
+    padding: 2px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.3px;
+    animation: pillFlash 0.75s infinite alternate;
+  }
+  @keyframes pillFlash {
+    from { opacity: 1; background: #dc2626; }
+    to { opacity: 0.55; background: #d97706; }
+  }
+
   .payment-info-card {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-radius: 13px;
+    background: #f0f9ff;
+    border: 2px solid #7dd3fc;
+    border-radius: 14px;
     padding: 11px;
     margin-bottom: 10px;
     text-align: center;
@@ -214,30 +436,31 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: #e0f2fe;
-    border: 1.5px solid #38bdf8;
-    border-radius: 10px;
+    background: #ffffff;
+    border: 2px solid #0096c7;
+    border-radius: 11px;
     padding: 8px 10px;
     margin-top: 8px;
     gap: 8px;
   }
   .raast-num {
     font-family: monospace;
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 900;
-    color: #0369a1;
+    color: #003566;
     direction: ltr;
   }
   .btn-copy-small {
     width: auto;
     margin: 0;
-    padding: 7px 12px;
+    padding: 7px 13px;
     font-size: 12.5px;
-    background: #0284c7;
+    background: linear-gradient(135deg, #0077b6 0%, #00509d 100%);
+    box-shadow: 0 3px 0 #003566;
   }
   .upload-box {
-    border: 2px dashed #0284c7;
-    background: #f0f9ff;
+    border: 2px dashed #0077b6;
+    background: #e0f2fe;
     border-radius: 12px;
     padding: 10px;
     text-align: center;
@@ -246,8 +469,8 @@
   .upload-box label {
     display: block;
     font-size: 13.5px;
-    font-weight: 800;
-    color: #0369a1;
+    font-weight: 900;
+    color: #003566;
     margin-bottom: 6px;
     cursor: pointer;
   }
@@ -257,12 +480,12 @@
     border-radius: 8px;
     margin-top: 8px;
     display: none;
-    border: 1px solid #94a3b8;
+    border: 2px solid #0077b6;
   }
 
   .wait-card {
     background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
-    border: 2px solid #f59e0b;
+    border: 2.5px solid #f59e0b;
     border-radius: 16px;
     padding: 18px 14px;
     text-align: center;
@@ -282,52 +505,77 @@
     line-height: 1.65;
     margin-bottom: 12px;
   }
-
-  .pre-history-ad-box {
-    display: none;
-    margin-top: 12px;
-    background: #fffbeb;
-    border: 2px solid #f59e0b;
-    border-radius: 14px;
-    padding: 12px;
-    text-align: center;
-  }
-  .pre-history-ad-title {
-    font-size: 13px;
-    font-weight: 900;
+  .pending-amount-pill {
+    display: inline-block;
+    background: #fef3c7;
+    border: 2px solid #d97706;
     color: #92400e;
-    margin-bottom: 8px;
-  }
-  .ad-slot-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
-    border-radius: 10px;
-    padding: 8px;
-    min-height: 62px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
+    font-weight: 900;
+    font-size: 14px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 10px;
   }
 
-  .history-container { margin-top: 12px; display: none; }
+  .history-container { margin-top: 10px; display: none; }
   .history-strip {
-    background: #f8fafc;
-    border: 1.5px solid #cbd5e1;
-    border-right: 5px solid #0284c7;
+    background: #f0f9ff;
+    border: 1.5px solid #7dd3fc;
+    border-right: 5px solid #0077b6;
     border-radius: 12px;
     padding: 10px 12px;
     margin-bottom: 9px;
-    text-align: right;
     font-size: 13px;
     line-height: 1.6;
   }
+
+  .history-strip.latest-alert {
+    border: 2px solid #dc2626;
+    border-right: 6px solid #dc2626;
+    animation: latestHistoryBlink 1.1s infinite ease-in-out;
+  }
+
+  @keyframes latestHistoryBlink {
+    0% {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+      transform: scale(1);
+    }
+    50% {
+      background: linear-gradient(135deg, #fef9c3 0%, #fef08a 100%);
+      box-shadow: 0 0 14px 3px rgba(220, 38, 38, 0.45);
+      transform: scale(1.01);
+    }
+    100% {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55);
+      transform: scale(1);
+    }
+  }
+
+  .new-alert-badge {
+    background: #dc2626;
+    color: #ffffff;
+    font-size: 10.5px;
+    font-weight: 900;
+    padding: 2px 7px;
+    border-radius: 999px;
+    margin: 0 6px;
+    animation: badgePulse 0.8s infinite alternate;
+  }
+
+  @keyframes badgePulse {
+    from { opacity: 1; }
+    to { opacity: 0.45; }
+  }
+
   .strip-top {
     display: flex;
     justify-content: space-between;
+    align-items: center;
     font-weight: 900;
-    color: #023e8a;
-    border-bottom: 1px dashed #cbd5e1;
+    color: #003566;
+    border-bottom: 1px dashed #7dd3fc;
     padding-bottom: 4px;
     margin-bottom: 5px;
     font-size: 14px;
@@ -336,17 +584,9 @@
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 4px 8px;
-    color: #334155;
-    font-weight: 700;
+    color: #1e293b;
+    font-weight: 800;
     font-size: 12.5px;
-  }
-  .strip-full {
-    grid-column: 1 / -1;
-    color: #0f172a;
-    background: #e0f2fe;
-    padding: 4px 8px;
-    border-radius: 7px;
-    margin-top: 3px;
   }
   .back-row {
     display: flex;
@@ -357,26 +597,10 @@
   .btn-back-mini {
     width: auto;
     margin: 0;
-    padding: 7px 13px;
+    padding: 7px 14px;
     font-size: 12.5px;
-    background: #64748b;
-  }
-
-  .bottom-ad-nav {
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.97);
-    border-top: 1.5px solid #bae6fd;
-    box-shadow: 0 -4px 14px rgba(2, 62, 138, 0.16);
-    padding: 5px 8px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 60px;
-    z-index: 9999;
-    direction: ltr;
+    background: linear-gradient(135deg, #475569 0%, #334155 100%);
+    box-shadow: 0 3px 0 #1e293b;
   }
 </style>
 </head>
@@ -385,34 +609,48 @@
 <div class="app-container">
   <div class="top-bar">
     <div class="time-box" id="liveTime">--:--:--</div>
+    <button type="button" class="btn-privacy-top" id="btnPrivacyTop" onclick="openPrivacyPolicy()">🔒 پرائیویسی پالیسی</button>
     <div class="date-box" id="liveDate">--/--/----</div>
+  </div>
+
+  <div class="lang-switch-bar" style="direction: rtl;">
+    <button type="button" class="btn-lang active-lang" id="btnLangUr" onclick="setAppLanguage('ur')">اردو</button>
+    <button type="button" class="btn-lang" id="btnLangEn" onclick="setAppLanguage('en')">English</button>
   </div>
 
   <div class="brand-center">
     <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" alt="Afuma Water" class="logo-circle">
-    <h1 class="brand-name">Afuma Water</h1>
+    <div class="brand-title-row">
+      <img src="https://i.ibb.co/NdCZgBjM/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13867.jpg" alt="Natural1 Pure Life" title="Natural1 Pure Life" class="mini-title-logo">
+      <h1 class="brand-name">Afuma Water</h1>
+      <img src="https://i.ibb.co/0RNnDYdB/85c170a0-43a4-4e18-ba88-c6c39cdf8e3c-1-all-13501.jpg" alt="AAS PET BOTTLE" title="AAS PET BOTTLE" class="mini-title-logo">
+    </div>
   </div>
 
+  <!-- لاگ ان پیج -->
   <div id="loginSection" class="section active">
-    <div class="page-subtitle">کسٹمر لاگ ان (Login)</div>
+    <div class="page-subtitle" id="lblLoginSubtitle">کسٹمر لاگ ان (Login)</div>
     <div class="input-group">
       <input type="tel" id="loginPhone" placeholder="موبائل نمبر درج کریں (03001234567)">
     </div>
     <div class="input-group">
       <input type="password" id="loginPass" placeholder="پاسورڈ درج کریں">
+      <button type="button" class="eye-toggle-btn" onclick="toggleSecretField('loginPass')">👁</button>
     </div>
     <div class="input-group">
       <input type="password" id="loginPin" inputmode="numeric" placeholder="پن کوڈ (PIN) درج کریں">
+      <button type="button" class="eye-toggle-btn" onclick="toggleSecretField('loginPin')">👁</button>
     </div>
-    <button type="button" class="btn btn-primary" id="btnLogin" onclick="loginCustomer()">لاگ ان کریں</button>
+    <div class="auth-dual-btns">
+      <button type="button" class="btn btn-primary" id="btnLogin" onclick="loginCustomer()">🔓 لاگ ان کریں</button>
+      <button type="button" class="btn btn-outline-reg" id="btnGoRegister" onclick="showSection('registerSection')">📝 رجسٹریشن</button>
+    </div>
     <div class="msg-box" id="loginMsg"></div>
-    <div class="switch-link">
-      نیا اکاؤنٹ بنانا چاہتے ہیں؟ <span onclick="showSection('registerSection')">یہاں رجسٹر کریں</span>
-    </div>
   </div>
 
+  <!-- رجسٹریشن پیج -->
   <div id="registerSection" class="section">
-    <div class="page-subtitle">نیا کسٹمر رجسٹریشن</div>
+    <div class="page-subtitle" id="lblRegSubtitle">نیا کسٹمر رجسٹریشن</div>
     <div class="input-group">
       <input type="text" id="regName" placeholder="اپنا پورا نام لکھیں">
     </div>
@@ -421,39 +659,52 @@
     </div>
     <div class="input-group">
       <input type="password" id="regPass" placeholder="پاسورڈ لکھیں">
-    </div>
-    <div class="input-group">
-      <input type="password" id="regConfirmPass" placeholder="کنفرم پاسورڈ دوبارہ لکھیں">
+      <button type="button" class="eye-toggle-btn" onclick="toggleSecretField('regPass')">👁</button>
     </div>
     <div class="input-group">
       <input type="password" id="regPin" inputmode="numeric" placeholder="پن کوڈ (PIN) لکھیں">
+      <button type="button" class="eye-toggle-btn" onclick="toggleSecretField('regPin')">👁</button>
     </div>
-    <div class="input-group">
-      <input type="password" id="regConfirmPin" inputmode="numeric" placeholder="کنفرم پن کوڈ دوبارہ لکھیں">
+    <div class="auth-dual-btns">
+      <button type="button" class="btn btn-success" id="btnRegister" onclick="registerCustomer()">✅ رجسٹر کریں</button>
+      <button type="button" class="btn btn-outline-login" id="btnGoLogin" onclick="showSection('loginSection')">🔓 لاگ ان پیج</button>
     </div>
-    <button type="button" class="btn btn-success" id="btnRegister" onclick="registerCustomer()">رجسٹر کریں</button>
     <div class="msg-box" id="regMsg"></div>
-    <div class="switch-link">
-      پہلے سے اکاؤنٹ موجود ہے؟ <span onclick="showSection('loginSection')">لاگ ان پیج پر جائیں</span>
-    </div>
   </div>
 
+  <!-- ہوم پیج -->
   <div id="homeSection" class="section">
-    <div class="customer-strip">
-      <div class="cust-info">
-        <div class="cust-name" id="homeCustName">---</div>
-        <div class="cust-phone" id="homeCustPhone">---</div>
+    <div class="home-user-bar">
+      <div class="home-user-details">
+        <div class="home-user-name" id="homeCustName">---</div>
+        <div class="home-user-phone" id="homeCustPhone">---</div>
       </div>
-      <button type="button" class="btn btn-logout" onclick="logoutCustomer()">لاگ آؤٹ</button>
+      <button type="button" class="btn btn-go-machine" id="btnGoMachine" onclick="goBackToMachineScreen()">🚰 مشین پر جائیں</button>
+      <button type="button" class="btn btn-logout" id="btnLogoutHome" onclick="logoutCustomer()">لاگ آؤٹ</button>
     </div>
 
-    <div class="balance-card" id="homeBalanceBox" style="display:none;">
-      <div class="balance-label">آپ کا موجودہ بیلنس</div>
+    <div class="balance-card" id="homeBalanceBox">
+      <div class="balance-label" id="lblBalanceTitle">آپ کا موجودہ بیلنس</div>
       <div class="balance-value" id="homeBalanceAmount">Rs. 0.00</div>
     </div>
 
+    <div class="machine-live-card" id="machineLiveInfoCard">
+      <div class="machine-live-grid">
+        <div><span id="lblMachinePrefix">⚙️ مشین:</span> <span id="liveMachineId">Machine #1</span></div>
+        <div><span id="lblRatePrefix">💧 فی لیٹر ریٹ:</span> <span id="liveMachineRate">Rs. 10</span></div>
+        <div style="grid-column: 1 / -1;"><span id="lblPulsesPrefix">🔢 پلس/لیٹر:</span> <span id="liveMachinePulsesPerL">450</span></div>
+        <div class="admin-msg-strip" id="adminBroadcastBox">
+          <div class="admin-msg-title">
+            <span id="lblAdminMsgTitle">📢 ایڈمن کی طرف سے پیغام:</span>
+            <span class="admin-msg-live-pill" id="lblAdminNoticePill">اہم اطلاع</span>
+          </div>
+          <div id="liveAdminMessageText">Afuma Water میں خوش آمدید! صاف اور خالص پانی ہر وقت دستیاب ہے۔</div>
+        </div>
+      </div>
+    </div>
+
     <button type="button" class="btn btn-warning" id="btnBalanceAction" onclick="handleBalanceRequestClick()">
-      بیلنس ریکویسٹ
+      💳 بیلنس ریکویسٹ
     </button>
 
     <button type="button" class="btn btn-list" id="btnToggleHistory" onclick="onHistoryButtonClick()">
@@ -462,50 +713,41 @@
 
     <div class="msg-box" id="homeMsg"></div>
 
-    <div id="preHistoryAdBox" class="pre-history-ad-box">
-      <div class="pre-history-ad-title">📢 ایڈ — ہسٹری کھل رہی ہے</div>
-      <div id="historyAdSlot" class="ad-slot-card" style="direction:ltr;">
-        <span style="font-size:12px;color:#0369a1;font-weight:700;">ایڈ لوڈ ہو رہا ہے، براہِ کرم انتظار کریں...</span>
-      </div>
-      <button type="button" class="btn btn-primary" onclick="revealUsageHistoryNow()">📋 اب ہسٹری دیکھیں</button>
-    </div>
-
+    <!-- پانی کے استعمال کی ہسٹری -->
     <div class="history-container" id="historyContainer"></div>
   </div>
 
+  <!-- بیلنس ریکویسٹ فارم -->
   <div id="requestSection" class="section">
     <div class="back-row">
-      <strong style="color:#023e8a;font-size:16px;">بیلنس ریکویسٹ فارم</strong>
-      <button type="button" class="btn btn-back-mini" onclick="showSection('homeSection')">⬅ واپس</button>
+      <strong style="color:#003566;font-size:16px;" id="lblReqFormTitle">بیلنس ریکویسٹ فارم</strong>
+      <button type="button" class="btn btn-back-mini" id="btnBackReq" onclick="showSection('homeSection')">⬅ واپس</button>
     </div>
 
     <div class="payment-info-card">
-      <a class="btn btn-whatsapp" href="https://wa.me/923238833319?text=%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20Afuma%20Water%20%D8%A8%DB%8C%D9%84%D9%86%D8%B3%20%DA%A9%DB%92%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%D8%B3%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%94" target="_blank">
+      <a class="btn btn-whatsapp" id="btnAdminWaForm" href="https://wa.me/923238833319?text=%D8%A7%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%20Afuma%20Water%20%D8%A8%DB%8C%D9%84%D9%86%D8%B3%20%DA%A9%DB%92%20%D8%AD%D9%88%D8%A7%D9%84%DB%92%20%D8%B3%DB%92%20%D8%B1%D8%A7%D8%A8%D8%B7%DB%81%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%94" target="_blank">
         💬 ایڈمن واٹس ایپ (03238833319)
       </a>
 
       <div class="raast-row">
-        <div style="text-align:right;">
-          <div style="font-size:11.5px;font-weight:800;color:#0f172a;">راست آئی ڈی (Raast ID)</div>
+        <div id="raastLabelSide">
+          <div style="font-size:11.5px;font-weight:900;color:#0f172a;" id="lblRaastTitle">راست آئی ڈی (Raast ID)</div>
           <div class="raast-num" id="raastNumber">03238833319</div>
         </div>
-        <button type="button" class="btn btn-copy-small" onclick="copyRaastId()">📋 کاپی کریں</button>
+        <button type="button" class="btn btn-copy-small" id="btnCopyRaast" onclick="copyRaastId()">📋 کاپی کریں</button>
       </div>
-      <div id="copyRaastMsg" style="font-size:12px;font-weight:700;color:#15803d;margin-top:4px;"></div>
+      <div id="copyRaastMsg" style="font-size:12px;font-weight:800;color:#15803d;margin-top:4px;"></div>
     </div>
 
     <div class="input-group">
       <input type="number" id="reqAmount" placeholder="رقم لکھیں (مثلاً 100، 500، 1000)">
     </div>
     <div class="input-group">
-      <input type="text" id="reqTrxId" placeholder="ٹرانزیکشن آئی ڈی (Transaction ID) لکھیں">
-    </div>
-    <div class="input-group">
       <textarea id="reqDetails" rows="2" placeholder="تفصیل لکھیں"></textarea>
     </div>
 
     <div class="upload-box">
-      <label for="reqScreenshot">📸 ٹرانزیکشن اسکرین شاٹ اپلوڈ کریں</label>
+      <label for="reqScreenshot" id="lblUploadScreenshot">📸 گیلری سے ٹرانزیکشن اسکرین شاٹ اپلوڈ کریں</label>
       <input type="file" id="reqScreenshot" accept="image/*" onchange="previewSelectedImage(event)" style="border:none;background:transparent;padding:4px;">
       <img id="imgPreview" class="preview-img" alt="Screenshot Preview">
     </div>
@@ -516,60 +758,378 @@
     <div class="msg-box" id="reqMsg"></div>
   </div>
 
+  <!-- 24 گھنٹے انتظار پیج -->
   <div id="pending24Section" class="section">
     <div class="wait-card">
       <div class="wait-icon">⏳</div>
-      <h2 class="wait-title">24 گھنٹے میں بیلنس اپروو ہو جائے گا</h2>
-      <div class="wait-desc">
-        آپ کی بیلنس ریکویسٹ موصول ہو چکی ہے۔ ایڈمن کی طرف سے تصدیق اور اپروول آتے ہی آپ کا بیلنس والا پیج خودکار کھل جائے گا۔ اس سے پہلے نیا بیلنس پیج نہیں کھلے گا۔
+      <div class="pending-amount-pill" id="pendingAmountBadge">پینڈنگ ریکویسٹ جاری ہے</div>
+      <h2 class="wait-title" id="lblWaitTitle">24 گھنٹے میں بیلنس اپروو ہو جائے گا</h2>
+      <div class="wait-desc" id="lblWaitDesc">
+        آپ کی بیلنس ریکویسٹ موصول ہو چکی ہے۔ ایڈمن کی طرف سے تصدیق اور اپروول آتے ہی آپ کا نیا بیلنس اکاؤنٹ میں جمع ہو جائے گا۔ جب تک یہ ریکویسٹ اپروو نہیں ہوتی نئی ریکویسٹ نہیں بھیجی جا سکے گی۔
       </div>
       <a id="pendingWhatsappBtn" class="btn btn-whatsapp" href="https://wa.me/923238833319" target="_blank">
         💬 ایڈمن کو واٹس ایپ میسج کریں (03238833319)
       </a>
     </div>
-    <button type="button" class="btn btn-logout" style="width:100%;padding:11px;" onclick="logoutCustomer()">لاگ آؤٹ کریں</button>
+    <button type="button" class="btn btn-primary" id="btnBackToHomePending" style="width:100%;padding:12px;" onclick="backToHomeFromPending()">⬅ بیک ٹو ہوم پیج</button>
     <div class="msg-box" id="pendingMsg" style="color:#92400e;">ایڈمن اپروول کا انتظار جاری ہے...</div>
   </div>
-</div>
 
-<div class="bottom-ad-nav" id="bottomBannerAd">
-  <script>
-    atOptions = {
-      'key' : '839bf0da604d1d9afdeb333d6be34e07',
-      'format' : 'iframe',
-      'height' : 50,
-      'width' : 320,
-      'params' : {}
-    };
-  </script>
-  <script data-cfasync="false" src="https://bauval.org/22/839bf0da604d1d9afdeb333d6be34e07"></script>
+  <!-- پرائیویسی پالیسی پیج -->
+  <div id="privacySection" class="section">
+    <div class="back-row">
+      <strong style="color:#003566;font-size:16px;" id="lblPrivacyHeader">🔒 پرائیویسی پالیسی (Privacy Policy)</strong>
+      <button type="button" class="btn btn-back-mini" id="btnBackPrivacy" onclick="closePrivacyPolicy()">⬅ واپس</button>
+    </div>
+    <div class="privacy-box" id="privacyContentBox">
+      <h4>1. معلومات کا حصول</h4>
+      <p>Afuma Water ایپ صرف سروس فراہم کرنے کے لیے آپ کا نام، موبائل نمبر، پاسورڈ/پن کوڈ، بیلنس اور پانی کے استعمال کا ریکارڈ محفوظ رکھتی ہے۔</p>
+
+      <h4>2. ڈیٹا کا تحفظ اور استعمال</h4>
+      <p>آپ کا تمام ڈیٹا محفوظ سرور (Firebase) پر انکرپٹڈ طریقے سے محفوظ رہتا ہے اور صرف آپ کے اکاؤنٹ بیلنس، واٹر ATM مشین سے پانی حاصل کرنے اور استعمال کی ہسٹری دکھانے کے لیے استعمال ہوتا ہے۔</p>
+
+      <h4>3. ادائیگی اور اسکرین شاٹس</h4>
+      <p>بیلنس ریچارج ریکویسٹ کے دوران اپلوڈ کیے گئے ٹرانزیکشن اسکرین شاٹس صرف ایڈمن کی تصدیق کے لیے استعمال ہوتے ہیں اور کسی تیسرے فریق کو فراہم نہیں کیے جاتے۔</p>
+
+      <h4>4. رازداری اور سیکیورٹی</h4>
+      <p>اپنا پاسورڈ اور پن کوڈ کسی کے ساتھ شیئر نہ کریں۔ کسی بھی مدد یا شکایت کے لیے آپ ایڈمن سے واٹس ایپ نمبر <strong>03238833319</strong> پر رابطہ کر سکتے ہیں۔</p>
+    </div>
+  </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
 <script>
-  const firebaseConfig = {
-    apiKey: "AIzaSyBGRG9bq50l7iJScFE4GDJY_YLIiqrl9-s",
-    authDomain: "natural1-pure-life.firebaseapp.com",
-    projectId: "natural1-pure-life",
-    storageBucket: "natural1-pure-life.firebasestorage.app",
-    messagingSenderId: "854703482351",
-    appId: "1:854703482351:web:911cee6fee2d59e34e421a"
+  function toggleSecretField(inputId) {
+    const inp = document.getElementById(inputId);
+    if (!inp) return;
+    inp.type = inp.type === "password" ? "text" : "password";
+  }
+
+  function goBackToMachineScreen() {
+    if (window.UsbAtm && typeof window.UsbAtm.openUsbTerminal === "function") {
+      window.UsbAtm.openUsbTerminal();
+    } else {
+      const msgEl = document.getElementById("homeMsg");
+      if (msgEl) {
+        msgEl.style.color = "#d90429";
+        msgEl.innerText = currentLang === "en"
+          ? "Please open inside Afuma Water ATM USB App."
+          : "براہِ کرم Afuma Water ATM USB ایپ میں کھولیں۔";
+      }
+    }
+  }
+
+  const memoryFallbackStore = {};
+  const safeStorage = {
+    getItem(key) {
+      try { return window.localStorage.getItem(key); }
+      catch (e) {
+        try { return window.sessionStorage.getItem(key); }
+        catch (e2) { return Object.prototype.hasOwnProperty.call(memoryFallbackStore, key) ? memoryFallbackStore[key] : null; }
+      }
+    },
+    setItem(key, val) {
+      memoryFallbackStore[key] = String(val);
+      try { window.localStorage.setItem(key, String(val)); }
+      catch (e) { try { window.sessionStorage.setItem(key, String(val)); } catch (e2) {} }
+    },
+    removeItem(key) {
+      delete memoryFallbackStore[key];
+      try { window.localStorage.removeItem(key); }
+      catch (e) { try { window.sessionStorage.removeItem(key); } catch (e2) {} }
+    }
   };
 
-  firebase.initializeApp(firebaseConfig);
+  let currentLang = safeStorage.getItem("afuma_app_lang") || "ur";
+  let lastAdminMessageRaw = "";
+
+  const I18N = {
+    ur: {
+      pageTitle: "Afuma Water - کسٹمر ایپ",
+      privacyTop: "🔒 پرائیویسی پالیسی",
+      loginSubtitle: "کسٹمر لاگ ان (Login)",
+      loginPhonePh: "موبائل نمبر درج کریں (03001234567)",
+      loginPassPh: "پاسورڈ درج کریں",
+      loginPinPh: "پن کوڈ (PIN) درج کریں",
+      btnLogin: "🔓 لاگ ان کریں",
+      btnGoRegister: "📝 رجسٹریشن",
+      regSubtitle: "نیا کسٹمر رجسٹریشن",
+      regNamePh: "اپنا پورا نام لکھیں",
+      regPhonePh: "موبائل نمبر (03001234567)",
+      regPassPh: "پاسورڈ لکھیں",
+      regPinPh: "پن کوڈ (PIN) لکھیں",
+      btnRegister: "✅ رجسٹر کریں",
+      btnGoLogin: "🔓 لاگ ان پیج",
+      btnGoMachine: "🚰 مشین پر جائیں",
+      btnLogout: "لاگ آؤٹ",
+      btnBackToHome: "⬅ بیک ٹو ہوم پیج",
+      balanceTitle: "آپ کا موجودہ بیلنس",
+      machinePrefix: "⚙️ مشین:",
+      ratePrefix: "💧 فی لیٹر ریٹ:",
+      pulsesPrefix: "🔢 پلس/لیٹر:",
+      adminMsgTitle: "📢 ایڈمن کی طرف سے پیغام:",
+      adminNoticePill: "اہم اطلاع",
+      defaultAdminMsg: "Afuma Water میں خوش آمدید! صاف اور خالص پانی ہر وقت دستیاب ہے۔",
+      btnBalanceReq: "💳 بیلنس ریکویسٹ",
+      btnHistoryList: "📋 لسٹ (پانی کے استعمال کی تفصیل)",
+      reqFormTitle: "بیلنس ریکویسٹ فارم",
+      btnBack: "⬅ واپس",
+      btnAdminWaForm: "💬 ایڈمن واٹس ایپ (03238833319)",
+      raastTitle: "راست آئی ڈی (Raast ID)",
+      btnCopyRaast: "📋 کاپی کریں",
+      raastCopied: "✅ راست آئی ڈی (03238833319) کاپی ہو گئی!",
+      reqAmountPh: "رقم لکھیں (مثلاً 100، 500، 1000)",
+      reqDetailsPh: "تفصیل لکھیں",
+      uploadScreenshotLbl: "📸 گیلری سے ٹرانزیکشن اسکرین شاٹ اپلوڈ کریں",
+      btnSubmitReq: "✅ سبمٹ کریں",
+      waitTitle: "24 گھنٹے میں بیلنس اپروو ہو جائے گا",
+      waitDesc: "آپ کی بیلنس ریکویسٹ موصول ہو چکی ہے۔ ایڈمن کی طرف سے تصدیق اور اپروول آتے ہی آپ کا نیا بیلنس اکاؤنٹ میں جمع ہو جائے گا۔ جب تک یہ ریکویسٹ اپروو نہیں ہوتی نئی ریکویسٹ نہیں بھیجی جا سکے گی۔",
+      btnPendingWa: "💬 ایڈمن کو واٹس ایپ میسج کریں (03238833319)",
+      pendingWaitFooter: "ایڈمن اپروول کا انتظار جاری ہے...",
+      privacyHeader: "🔒 پرائیویسی پالیسی (Privacy Policy)",
+      privacyHtml: `
+        <h4>1. معلومات کا حصول</h4>
+        <p>Afuma Water ایپ صرف سروس فراہم کرنے کے لیے آپ کا نام، موبائل نمبر، پاسورڈ/پن کوڈ، بیلنس اور پانی کے استعمال کا ریکارڈ محفوظ رکھتی ہے۔</p>
+        <h4>2. ڈیٹا کا تحفظ اور استعمال</h4>
+        <p>آپ کا تمام ڈیٹا محفوظ سرور (Firebase) پر انکرپٹڈ طریقے سے محفوظ رہتا ہے اور صرف آپ کے اکاؤنٹ بیلنس، واٹر ATM مشین سے پانی حاصل کرنے اور استعمال کی ہسٹری دکھانے کے لیے استعمال ہوتا ہے۔</p>
+        <h4>3. ادائیگی اور اسکرین شاٹس</h4>
+        <p>بیلنس ریچارج ریکویسٹ کے دوران اپلوڈ کیے گئے ٹرانزیکشن اسکرین شاٹس صرف ایڈمن کی تصدیق کے لیے استعمال ہوتے ہیں اور کسی تیسرے فریق کو فراہم نہیں کیے جاتے۔</p>
+        <h4>4. رازداری اور سیکیورٹی</h4>
+        <p>اپنا پاسورڈ اور پن کوڈ کسی کے ساتھ شیئر نہ کریں۔ کسی بھی مدد یا شکایت کے لیے آپ ایڈمن سے واٹس ایپ نمبر <strong>03238833319</strong> پر رابطہ کر سکتے ہیں۔</p>
+      `,
+      errFillAll: "براہِ کرم تمام خانے مکمل پُر کریں!",
+      msgRegistering: "رجسٹریشن ہو رہی ہے، انتظار کریں...",
+      errAlreadyReg: "یہ موبائل نمبر پہلے سے رجسٹرڈ ہے! لاگ ان کریں۔",
+      regSuccessOffer: (amt) => `✅ رجسٹریشن مکمل ہو گئی! آپ کو Rs. ${amt} ویلکم بیلنس مل گیا ہے۔`,
+      regSuccessNoOffer: "✅ رجسٹریشن مکمل ہو گئی! اب لاگ ان کریں۔",
+      errRegPrefix: "رجسٹریشن میں مسئلہ آیا: ",
+      errLoginFields: "موبائل نمبر، پاسورڈ اور پن کوڈ درج کریں!",
+      msgLoggingIn: "لاگ ان ہو رہا ہے...",
+      errNotReg: "یہ موبائل نمبر رجسٹرڈ نہیں ہے!",
+      errWrongCreds: "پاسورڈ یا پن کوڈ غلط ہے!",
+      errLoginPrefix: "لاگ ان خرابی: ",
+      errReqFields: "براہِ کرم رقم، تفصیل اور گیلری سے اسکرین شاٹ لازمی دیں!",
+      errAlreadyPending: "⚠️ آپ کی ایک بیلنس ریکویسٹ پہلے سے ایڈمن اپروول کے لیے پینڈنگ ہے! جب تک وہ منظور نہیں ہوتی نئی ریکویسٹ نہیں بھیجی جا سکتی۔",
+      msgUploadingImg: "اسکرین شاٹ اپلوڈ ہو رہا ہے، براہِ کرم انتظار کریں...",
+      msgSavingReq: "بیلنس ریکویسٹ محفوظ کی جا رہی ہے...",
+      errPrefix: "خرابی: ",
+      histZeroBal: "آپ کا بیلنس ختم ہو چکا ہے، اس لیے پچھلی تمام ہسٹری کسٹمر ایپ سے ختم کر دی گئی ہے۔",
+      histLoading: "لسٹ لوڈ ہو رہی ہے...",
+      histEmpty: "موجودہ بیلنس کی ابھی کوئی استعمال ہسٹری موجود نہیں ہے۔",
+      histLoadErr: "لسٹ لوڈ کرنے میں خرابی: ",
+      pulsesWord: "پلس",
+      newAlertBadge: "🚨 نیا الرٹ",
+      timeLbl: "🕒 ٹائم:",
+      dateLbl: "📅 تاریخ:",
+      machineLbl: "⚙️ مشین نمبر:",
+      defaultCustName: "کسٹمر",
+      pendingBadgeDefault: "پینڈنگ ریکویسٹ جاری ہے",
+      pendingBadgeWithAmt: (amt) => `⏳ پینڈنگ ریکویسٹ: Rs. ${amt}`,
+      homePendingBanner: "⏳ آپ کی بیلنس ریکویسٹ پینڈنگ ہے، ایڈمن کو یاد دہانی کے لیے دوبارہ 'بیلنس ریکویسٹ' دبائیں۔"
+    },
+    en: {
+      pageTitle: "Afuma Water - Customer App",
+      privacyTop: "🔒 Privacy Policy",
+      loginSubtitle: "Customer Login",
+      loginPhonePh: "Enter Mobile Number (03001234567)",
+      loginPassPh: "Enter Password",
+      loginPinPh: "Enter PIN Code",
+      btnLogin: "🔓 Login",
+      btnGoRegister: "📝 Register",
+      regSubtitle: "New Customer Registration",
+      regNamePh: "Enter Your Full Name",
+      regPhonePh: "Mobile Number (03001234567)",
+      regPassPh: "Create Password",
+      regPinPh: "Create PIN Code",
+      btnRegister: "✅ Register Now",
+      btnGoLogin: "🔓 Login Page",
+      btnGoMachine: "🚰 Machine",
+      btnLogout: "Logout",
+      btnBackToHome: "⬅ Back to Home Page",
+      balanceTitle: "Your Current Balance",
+      machinePrefix: "⚙️ Machine:",
+      ratePrefix: "💧 Rate/Liter:",
+      pulsesPrefix: "🔢 Pulses/Liter:",
+      adminMsgTitle: "📢 Message from Admin:",
+      adminNoticePill: "Notice",
+      defaultAdminMsg: "Welcome to Afuma Water! Pure and clean drinking water is available 24/7.",
+      btnBalanceReq: "💳 Balance Request",
+      btnHistoryList: "📋 History (Water Usage Details)",
+      reqFormTitle: "Balance Request Form",
+      btnBack: "⬅ Back",
+      btnAdminWaForm: "💬 Admin WhatsApp (03238833319)",
+      raastTitle: "Raast ID",
+      btnCopyRaast: "📋 Copy",
+      raastCopied: "✅ Raast ID (03238833319) copied!",
+      reqAmountPh: "Enter Amount (e.g. 100, 500, 1000)",
+      reqDetailsPh: "Enter Details",
+      uploadScreenshotLbl: "📸 Upload Transaction Screenshot from Gallery",
+      btnSubmitReq: "✅ Submit Request",
+      waitTitle: "Balance Will Be Approved Within 24 Hours",
+      waitDesc: "Your balance request has been received. As soon as Admin verifies and approves it, the new balance will be added to your account. You cannot submit another request until this one is approved.",
+      btnPendingWa: "💬 Message Admin on WhatsApp (03238833319)",
+      pendingWaitFooter: "Waiting for Admin approval...",
+      privacyHeader: "🔒 Privacy Policy",
+      privacyHtml: `
+        <h4>1. Information Collection</h4>
+        <p>Afuma Water App stores your name, mobile number, password/PIN, balance, and water usage records solely to provide you with service.</p>
+        <h4>2. Data Protection & Usage</h4>
+        <p>All your data is securely stored on Firebase servers and used strictly for managing your account balance, dispensing water from Water ATM machines, and showing usage history.</p>
+        <h4>3. Payments & Screenshots</h4>
+        <p>Transaction screenshots uploaded during balance recharge requests are used only for Admin verification and are never shared with any third party.</p>
+        <h4>4. Privacy & Security</h4>
+        <p>Do not share your password or PIN with anyone. For any assistance or support, contact Admin on WhatsApp at <strong>03238833319</strong>.</p>
+      `,
+      errFillAll: "Please fill in all fields!",
+      msgRegistering: "Registering your account, please wait...",
+      errAlreadyReg: "This mobile number is already registered! Please login.",
+      regSuccessOffer: (amt) => `✅ Registration complete! You received Rs. ${amt} welcome balance.`,
+      regSuccessNoOffer: "✅ Registration complete! You can now login.",
+      errRegPrefix: "Registration error: ",
+      errLoginFields: "Please enter mobile number, password, and PIN!",
+      msgLoggingIn: "Logging in...",
+      errNotReg: "This mobile number is not registered!",
+      errWrongCreds: "Incorrect password or PIN!",
+      errLoginPrefix: "Login error: ",
+      errReqFields: "Please enter amount, details, and upload a screenshot from gallery!",
+      errAlreadyPending: "⚠️ You already have a pending balance request waiting for Admin approval! You cannot send another request until it is approved.",
+      msgUploadingImg: "Uploading screenshot, please wait...",
+      msgSavingReq: "Saving balance request...",
+      errPrefix: "Error: ",
+      histZeroBal: "Your balance is zero, so previous usage history has been cleared from the customer app.",
+      histLoading: "Loading history...",
+      histEmpty: "No water usage history found for your current balance yet.",
+      histLoadErr: "Error loading history: ",
+      pulsesWord: "Pulses",
+      newAlertBadge: "🚨 NEW",
+      timeLbl: "🕒 Time:",
+      dateLbl: "📅 Date:",
+      machineLbl: "⚙️ Machine ID:",
+      defaultCustName: "Customer",
+      pendingBadgeDefault: "Pending Request In Progress",
+      pendingBadgeWithAmt: (amt) => `⏳ Pending Request: Rs. ${amt}`,
+      homePendingBanner: "⏳ Your balance request is pending. Tap 'Balance Request' to message Admin on WhatsApp."
+    }
+  };
+
+  function t(key) {
+    return (I18N[currentLang] && I18N[currentLang][key]) || I18N.ur[key] || key;
+  }
+
+  function setAppLanguage(lang) {
+    currentLang = lang === "en" ? "en" : "ur";
+    safeStorage.setItem("afuma_app_lang", currentLang);
+
+    const isEn = currentLang === "en";
+    document.documentElement.lang = currentLang;
+    document.documentElement.dir = isEn ? "ltr" : "rtl";
+    document.title = t("pageTitle");
+
+    document.getElementById("btnLangUr").classList.toggle("active-lang", !isEn);
+    document.getElementById("btnLangEn").classList.toggle("active-lang", isEn);
+
+    document.getElementById("btnPrivacyTop").innerText = t("privacyTop");
+    document.getElementById("lblLoginSubtitle").innerText = t("loginSubtitle");
+    document.getElementById("loginPhone").placeholder = t("loginPhonePh");
+    document.getElementById("loginPass").placeholder = t("loginPassPh");
+    document.getElementById("loginPin").placeholder = t("loginPinPh");
+    document.getElementById("btnLogin").innerText = t("btnLogin");
+    document.getElementById("btnGoRegister").innerText = t("btnGoRegister");
+
+    document.getElementById("lblRegSubtitle").innerText = t("regSubtitle");
+    document.getElementById("regName").placeholder = t("regNamePh");
+    document.getElementById("regPhone").placeholder = t("regPhonePh");
+    document.getElementById("regPass").placeholder = t("regPassPh");
+    document.getElementById("regPin").placeholder = t("regPinPh");
+    document.getElementById("btnRegister").innerText = t("btnRegister");
+    document.getElementById("btnGoLogin").innerText = t("btnGoLogin");
+
+    document.getElementById("btnGoMachine").innerText = t("btnGoMachine");
+    document.getElementById("btnLogoutHome").innerText = t("btnLogout");
+    document.getElementById("lblBalanceTitle").innerText = t("balanceTitle");
+    document.getElementById("lblMachinePrefix").innerText = t("machinePrefix");
+    document.getElementById("lblRatePrefix").innerText = t("ratePrefix");
+    document.getElementById("lblPulsesPrefix").innerText = t("pulsesPrefix");
+    document.getElementById("lblAdminMsgTitle").innerText = t("adminMsgTitle");
+    document.getElementById("lblAdminNoticePill").innerText = t("adminNoticePill");
+    updateAdminBroadcastBanner(lastAdminMessageRaw);
+
+    document.getElementById("btnBalanceAction").innerText = t("btnBalanceReq");
+    document.getElementById("btnToggleHistory").innerText = t("btnHistoryList");
+
+    document.getElementById("lblReqFormTitle").innerText = t("reqFormTitle");
+    document.getElementById("btnBackReq").innerText = t("btnBack");
+    document.getElementById("btnAdminWaForm").innerText = t("btnAdminWaForm");
+    document.getElementById("lblRaastTitle").innerText = t("raastTitle");
+    document.getElementById("btnCopyRaast").innerText = t("btnCopyRaast");
+    document.getElementById("reqAmount").placeholder = t("reqAmountPh");
+    document.getElementById("reqDetails").placeholder = t("reqDetailsPh");
+    document.getElementById("lblUploadScreenshot").innerText = t("uploadScreenshotLbl");
+    document.getElementById("btnSubmitRequest").innerText = t("btnSubmitReq");
+
+    document.getElementById("lblWaitTitle").innerText = t("waitTitle");
+    document.getElementById("lblWaitDesc").innerText = t("waitDesc");
+    document.getElementById("pendingWhatsappBtn").innerText = t("btnPendingWa");
+    document.getElementById("btnBackToHomePending").innerText = t("btnBackToHome");
+    document.getElementById("pendingMsg").innerText = t("pendingWaitFooter");
+
+    document.getElementById("lblPrivacyHeader").innerText = t("privacyHeader");
+    document.getElementById("btnBackPrivacy").innerText = t("btnBack");
+    document.getElementById("privacyContentBox").innerHTML = t("privacyHtml");
+
+    document.getElementById("machineLiveInfoCard").style.textAlign = isEn ? "left" : "right";
+    document.getElementById("adminBroadcastBox").style.textAlign = isEn ? "left" : "right";
+    document.getElementById("privacyContentBox").style.textAlign = isEn ? "left" : "right";
+    document.getElementById("raastLabelSide").style.textAlign = isEn ? "left" : "right";
+    document.querySelector(".home-user-details").style.textAlign = isEn ? "left" : "right";
+
+    if (typeof activePendingRequestDoc !== "undefined" && activePendingRequestDoc && activePendingRequestDoc.amount) {
+      document.getElementById("pendingAmountBadge").innerText = t("pendingBadgeWithAmt")(activePendingRequestDoc.amount);
+    } else {
+      document.getElementById("pendingAmountBadge").innerText = t("pendingBadgeDefault");
+    }
+
+    if (typeof historyVisible !== "undefined" && historyVisible && typeof currentCustomer !== "undefined" && currentCustomer) {
+      lastRenderedHistorySig = "";
+      revealUsageHistoryNow(true);
+    }
+  }
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDp--gVk61VaLCK-4yygwN8Oj9CpDIp05E",
+    authDomain: "kist-65357.firebaseapp.com",
+    projectId: "kist-65357",
+    storageBucket: "kist-65357.firebasestorage.app",
+    messagingSenderId: "200844711272",
+    appId: "1:200844711272:web:d980a03c9fae8b8d7972dd",
+    measurementId: "G-LCZ8N3GKTE"
+  };
+
+  if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
   const db = firebase.firestore();
 
   const IMGBB_API_KEY = "e08b8ba508ad2bfe6d3c2a783a81b832";
   const ADMIN_WHATSAPP = "923238833319";
+  const DEFAULT_MACHINE_ID = "machine_01";
 
   let currentCustomer = null;
   let customerUnsubscribe = null;
+  let pendingReqUnsubscribe = null;
   let usageUnsubscribe = null;
+  let machineUnsubscribe = null;
+  let adminMsgUnsubscribe = null;
+  let activePendingRequestDoc = null;
+  let pendingCheckLoaded = false;
+  let isSubmittingRequest = false;
+  let userViewedHomeWhilePending = false;
   let historyVisible = false;
   let machinesCache = {};
-  let historyAutoTimer = null;
+  let allMachinesList = [];
+  let zeroWipeInProgress = false;
+  let lastRenderedHistorySig = "";
+  let previousSectionBeforePrivacy = "loginSection";
 
   function formatPKDateTime(dateObj) {
     const d = dateObj instanceof Date ? dateObj : new Date(dateObj);
@@ -601,8 +1161,43 @@
   updateClockAndDate();
 
   function showSection(sectionId) {
+    if (currentCustomer && hasActivePendingLock() && sectionId === 'requestSection') {
+      sectionId = 'pending24Section';
+    }
     document.querySelectorAll('.section').forEach(el => el.classList.remove('active'));
     document.getElementById(sectionId).classList.add('active');
+  }
+
+  function openPrivacyPolicy() {
+    const activeEl = document.querySelector('.section.active');
+    if (activeEl && activeEl.id !== 'privacySection') {
+      previousSectionBeforePrivacy = activeEl.id;
+    }
+    showSection('privacySection');
+  }
+
+  function closePrivacyPolicy() {
+    if (previousSectionBeforePrivacy && document.getElementById(previousSectionBeforePrivacy)) {
+      showSection(previousSectionBeforePrivacy);
+    } else if (currentCustomer) {
+      if (hasActivePendingLock() && !userViewedHomeWhilePending) {
+        showSection('pending24Section');
+      } else {
+        showSection('homeSection');
+      }
+    } else {
+      showSection('loginSection');
+    }
+  }
+
+  function backToHomeFromPending() {
+    if (!currentCustomer) {
+      showSection('loginSection');
+      return;
+    }
+    userViewedHomeWhilePending = true;
+    renderHomePage();
+    showSection('homeSection');
   }
 
   function normalizePhone(raw) {
@@ -640,7 +1235,24 @@
     return 0;
   }
 
-  function extractAmount(item, litersVal) {
+  function extractPulses(item, litersVal, pulsesPerLiterVal) {
+    const candidates = [
+      item.pulses,
+      item.pulseCount,
+      item.totalPulses,
+      item.pulsesUsed
+    ];
+    for (const c of candidates) {
+      const n = parseNumericValue(c);
+      if (!isNaN(n) && n >= 0) return Math.round(n);
+    }
+    if (litersVal > 0 && pulsesPerLiterVal > 0) {
+      return Math.round(litersVal * pulsesPerLiterVal);
+    }
+    return 0;
+  }
+
+  function extractAmount(item, litersVal, rateVal) {
     const candidates = [
       item.amount,
       item.deductedAmount,
@@ -655,22 +1267,8 @@
       if (!isNaN(n) && n > 0) return n;
     }
     if (litersVal > 0) {
-      const rate = parseNumericValue(item.ratePerLiter || item.rate || item.pricePerLiter) || 10;
+      const rate = parseNumericValue(item.ratePerLiter || item.rate || item.pricePerLiter) || rateVal || 10;
       return litersVal * rate;
-    }
-    return 0;
-  }
-
-  function getRecordTimeMs(item) {
-    if (item.timestampMs) return Number(item.timestampMs);
-    if (item.timestamp && typeof item.timestamp.toMillis === "function") return item.timestamp.toMillis();
-    if (item.timestamp && item.timestamp.seconds) return item.timestamp.seconds * 1000;
-    if (item.createdAt && typeof item.createdAt.toMillis === "function") return item.createdAt.toMillis();
-    if (item.createdAt && item.createdAt.seconds) return item.createdAt.seconds * 1000;
-    if (item.uptimeMs) return Number(item.uptimeMs);
-    if (item.dateTime) {
-      const parsed = Date.parse(String(item.dateTime).replace(/,/g, " "));
-      if (!isNaN(parsed)) return parsed;
     }
     return 0;
   }
@@ -692,23 +1290,41 @@
     return `${String(hr).padStart(2, "0")}:${min}:${sec} ${mer}`;
   }
 
-  function formatUsageDateTime(item) {
-    if (item.timestamp && typeof item.timestamp.toDate === "function") {
-      return formatPKDateTime(item.timestamp.toDate());
-    }
-    if (item.timestamp && item.timestamp.seconds) {
-      return formatPKDateTime(new Date(item.timestamp.seconds * 1000));
-    }
-    if (item.createdAt && typeof item.createdAt.toDate === "function") {
-      return formatPKDateTime(item.createdAt.toDate());
-    }
-    if (item.createdAt && item.createdAt.seconds) {
-      return formatPKDateTime(new Date(item.createdAt.seconds * 1000));
-    }
-    if (item.timestampMs) {
-      return formatPKDateTime(new Date(Number(item.timestampMs)));
+  function parseDateStringToMs(dateStr, timeStr) {
+    const dPart = String(dateStr || "").trim();
+    const tPart = String(timeStr || "").trim();
+
+    let day = 0, month = 0, year = 0;
+    const dmy = dPart.match(/(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})/);
+    if (dmy) {
+      day = parseInt(dmy[1], 10);
+      month = parseInt(dmy[2], 10) - 1;
+      year = parseInt(dmy[3], 10);
+      if (year < 100) year += 2000;
     }
 
+    let hh = 0, mm = 0, ss = 0;
+    const tMatch = tPart.match(/(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?/i);
+    if (tMatch) {
+      hh = parseInt(tMatch[1], 10);
+      mm = parseInt(tMatch[2], 10);
+      ss = parseInt(tMatch[3] || "0", 10);
+      const ap = (tMatch[4] || "").toUpperCase();
+      if (ap === "PM" && hh < 12) hh += 12;
+      if (ap === "AM" && hh === 12) hh = 0;
+    }
+
+    if (dmy && tMatch) {
+      return new Date(year, month, day, hh, mm, ss).getTime();
+    }
+    if (dmy) {
+      return new Date(year, month, day, 0, 0, 0).getTime();
+    }
+    const direct = Date.parse((dPart + " " + tPart).trim());
+    return isNaN(direct) ? 0 : direct;
+  }
+
+  function formatUsageDateTime(item) {
     let dateOut = item.date ? String(item.date).trim() : "";
     let timeOut = item.time ? parseTimeString12h(item.time) : "";
 
@@ -720,73 +1336,214 @@
       if (!timeOut && tMatch) timeOut = parseTimeString12h(tMatch[1]);
     }
 
+    if ((!dateOut || !timeOut) && item.timestamp) {
+      const dObj = typeof item.timestamp.toDate === "function"
+        ? item.timestamp.toDate()
+        : (item.timestamp.seconds ? new Date(item.timestamp.seconds * 1000) : null);
+      if (dObj) {
+        const pk = formatPKDateTime(dObj);
+        if (!dateOut) dateOut = pk.date;
+        if (!timeOut) timeOut = pk.time;
+      }
+    }
+
+    if ((!dateOut || !timeOut) && item.createdAt) {
+      const dObj = typeof item.createdAt.toDate === "function"
+        ? item.createdAt.toDate()
+        : (item.createdAt.seconds ? new Date(item.createdAt.seconds * 1000) : null);
+      if (dObj) {
+        const pk = formatPKDateTime(dObj);
+        if (!dateOut) dateOut = pk.date;
+        if (!timeOut) timeOut = pk.time;
+      }
+    }
+
+    if ((!dateOut || !timeOut) && item.timestampMs && Number(item.timestampMs) > 1000000000000) {
+      const pk = formatPKDateTime(new Date(Number(item.timestampMs)));
+      if (!dateOut) dateOut = pk.date;
+      if (!timeOut) timeOut = pk.time;
+    }
+
     return {
       date: dateOut || "--/--/----",
       time: timeOut || "--:--:--"
     };
   }
 
+  function getRecordTimeMs(item) {
+    if (!item) return 0;
+    if (item.timestampMs && Number(item.timestampMs) > 1000000000000) return Number(item.timestampMs);
+    if (item.timestamp && typeof item.timestamp.toMillis === "function") return item.timestamp.toMillis();
+    if (item.timestamp && item.timestamp.seconds) return item.timestamp.seconds * 1000;
+    if (item.createdAt && typeof item.createdAt.toMillis === "function") return item.createdAt.toMillis();
+    if (item.createdAt && item.createdAt.seconds) return item.createdAt.seconds * 1000;
+
+    const dt = formatUsageDateTime(item);
+    return parseDateStringToMs(dt.date, dt.time);
+  }
+
+  function updateAdminBroadcastBanner(textVal) {
+    lastAdminMessageRaw = String(textVal || "").trim();
+    const box = document.getElementById('adminBroadcastBox');
+    const txtEl = document.getElementById('liveAdminMessageText');
+    if (!box || !txtEl) return;
+    if (lastAdminMessageRaw) {
+      txtEl.innerText = lastAdminMessageRaw;
+      box.style.display = "block";
+    } else {
+      txtEl.innerText = t("defaultAdminMsg");
+      box.style.display = "block";
+    }
+  }
+
+  function subscribeAdminBroadcastMessage() {
+    if (adminMsgUnsubscribe) adminMsgUnsubscribe();
+    adminMsgUnsubscribe = db.collection("app_settings").doc("admin_message").onSnapshot((snap) => {
+      if (snap.exists) {
+        const d = snap.data() || {};
+        if (d.enabled === false) {
+          updateAdminBroadcastBanner("");
+        } else {
+          updateAdminBroadcastBanner(d.message || d.text || "");
+        }
+      }
+    }, () => {});
+  }
+  subscribeAdminBroadcastMessage();
+
+  function subscribeAllMachinesLiveInfo() {
+    if (machineUnsubscribe) machineUnsubscribe();
+    machineUnsubscribe = db.collection("machines").onSnapshot((snap) => {
+      const list = [];
+      snap.forEach(doc => {
+        const m = doc.data() || {};
+        const info = {
+          machineId: doc.id,
+          machineNumber: m.machineNumber || "1",
+          online: Boolean(m.online),
+          pricePerLiter: parseNumericValue(m.pricePerLiter) > 0 ? parseNumericValue(m.pricePerLiter) : 10,
+          pulsesPerLiter: parseNumericValue(m.pulsesPerLiter) > 0 ? parseNumericValue(m.pulsesPerLiter) : 450,
+          adminMessage: m.adminMessage
+        };
+        machinesCache[doc.id] = info;
+        list.push(info);
+      });
+      allMachinesList = list;
+
+      const primary = list.find(x => x.machineId.startsWith("MAC_") && x.online)
+                   || list.find(x => x.machineId.startsWith("MAC_"))
+                   || list[0];
+
+      if (primary) {
+        const idEl = document.getElementById('liveMachineId');
+        const rateEl = document.getElementById('liveMachineRate');
+        const pplEl = document.getElementById('liveMachinePulsesPerL');
+
+        if (idEl) idEl.innerText = `Machine #${primary.machineNumber}`;
+        if (rateEl) rateEl.innerText = "Rs. " + primary.pricePerLiter;
+        if (pplEl) pplEl.innerText = primary.pulsesPerLiter;
+      }
+    }, () => {});
+  }
+  subscribeAllMachinesLiveInfo();
+
+  async function notifyAllMachinesForceSync(nowMs) {
+    try {
+      const snap = await db.collection("machines").get();
+      const batch = db.batch();
+      if (!snap.empty) {
+        snap.forEach(doc => {
+          batch.set(db.collection("machines").doc(doc.id), { forceCustomerSyncMs: nowMs }, { merge: true });
+        });
+      } else {
+        batch.set(db.collection("machines").doc(DEFAULT_MACHINE_ID), { forceCustomerSyncMs: nowMs }, { merge: true });
+      }
+      await batch.commit();
+    } catch (e) {}
+  }
+
+  async function getRegistrationOfferAmountOnce() {
+    try {
+      const snap = await db.collection("app_settings").doc("registration_offer").get();
+      if (snap.exists) {
+        const d = snap.data() || {};
+        if (d.enabled === false) return 0;
+        return Number(d.amount) || 50;
+      }
+      return 50;
+    } catch (e) {
+      return 0;
+    }
+  }
+
   async function registerCustomer() {
     const name = document.getElementById('regName').value.trim();
     const phone = normalizePhone(document.getElementById('regPhone').value);
     const pass = document.getElementById('regPass').value.trim();
-    const confirmPass = document.getElementById('regConfirmPass').value.trim();
     const pin = document.getElementById('regPin').value.trim();
-    const confirmPin = document.getElementById('regConfirmPin').value.trim();
     const msgEl = document.getElementById('regMsg');
     const btn = document.getElementById('btnRegister');
 
-    if (!name || !phone || !pass || !confirmPass || !pin || !confirmPin) {
+    if (!name || !phone || !pass || !pin) {
       msgEl.style.color = "#dc2626";
-      msgEl.innerText = "براہِ کرم تمام خانے مکمل پُر کریں!";
-      return;
-    }
-    if (pass !== confirmPass) {
-      msgEl.style.color = "#dc2626";
-      msgEl.innerText = "پاسورڈ اور کنفرم پاسورڈ آپس میں نہیں ملتے!";
-      return;
-    }
-    if (pin !== confirmPin) {
-      msgEl.style.color = "#dc2626";
-      msgEl.innerText = "پن کوڈ اور کنفرم پن کوڈ آپس میں نہیں ملتے!";
+      msgEl.innerText = t("errFillAll");
       return;
     }
 
     btn.disabled = true;
     msgEl.style.color = "#0369a1";
-    msgEl.innerText = "رجسٹریشن ہو رہی ہے، انتظار کریں...";
+    msgEl.innerText = t("msgRegistering");
 
     try {
       const docRef = db.collection("customers").doc(phone);
       const existing = await docRef.get();
       if (existing.exists) {
         msgEl.style.color = "#dc2626";
-        msgEl.innerText = "یہ موبائل نمبر پہلے سے رجسٹرڈ ہے! لاگ ان کریں۔";
+        msgEl.innerText = t("errAlreadyReg");
         btn.disabled = false;
         return;
       }
+
+      const offerAmt = await getRegistrationOfferAmountOnce();
+      const nowMs = Date.now();
+      const pk = formatPKDateTime(new Date(nowMs));
+      const initialHistory = offerAmt > 0 ? [{
+        type: "credit",
+        amount: offerAmt,
+        note: "Welcome Free Balance (One Time)",
+        tid: "FREE-WELCOME",
+        date: pk.date,
+        time: pk.time,
+        timestampMs: nowMs
+      }] : [];
 
       await docRef.set({
         name: name,
         phone: phone,
         password: pass,
         pin: pin,
-        balance: 0,
+        balance: offerAmt,
+        welcomeBonusGiven: offerAmt,
+        welcomeBonusClaimed: true,
         pendingApproval: false,
-        appHistoryClearedAtMs: 0,
+        appHistoryClearedAtMs: offerAmt > 0 ? 0 : nowMs,
+        zeroHistoryWiped: offerAmt <= 0,
+        history: initialHistory,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
       });
 
+      await notifyAllMachinesForceSync(nowMs);
+
       msgEl.style.color = "#15803d";
-      msgEl.innerText = "✅ رجسٹریشن مکمل ہو گئی! اب لاگ ان کریں۔";
+      msgEl.innerText = offerAmt > 0
+        ? t("regSuccessOffer")(offerAmt)
+        : t("regSuccessNoOffer");
 
       document.getElementById('loginPhone').value = phone;
       document.getElementById('regName').value = "";
       document.getElementById('regPhone').value = "";
       document.getElementById('regPass').value = "";
-      document.getElementById('regConfirmPass').value = "";
       document.getElementById('regPin').value = "";
-      document.getElementById('regConfirmPin').value = "";
 
       setTimeout(() => {
         msgEl.innerText = "";
@@ -794,7 +1551,7 @@
       }, 1000);
     } catch (err) {
       msgEl.style.color = "#dc2626";
-      msgEl.innerText = "رجسٹریشن میں مسئلہ آیا: " + err.message;
+      msgEl.innerText = t("errRegPrefix") + err.message;
     } finally {
       btn.disabled = false;
     }
@@ -809,19 +1566,19 @@
 
     if (!phone || !pass || !pin) {
       msgEl.style.color = "#dc2626";
-      msgEl.innerText = "موبائل نمبر، پاسورڈ اور پن کوڈ درج کریں!";
+      msgEl.innerText = t("errLoginFields");
       return;
     }
 
     btn.disabled = true;
     msgEl.style.color = "#0369a1";
-    msgEl.innerText = "لاگ ان ہو رہا ہے...";
+    msgEl.innerText = t("msgLoggingIn");
 
     try {
       const snap = await db.collection("customers").doc(phone).get();
       if (!snap.exists) {
         msgEl.style.color = "#dc2626";
-        msgEl.innerText = "یہ موبائل نمبر رجسٹرڈ نہیں ہے!";
+        msgEl.innerText = t("errNotReg");
         btn.disabled = false;
         return;
       }
@@ -829,19 +1586,132 @@
       const data = snap.data();
       if (String(data.password || "") !== pass || String(data.pin || "") !== pin) {
         msgEl.style.color = "#dc2626";
-        msgEl.innerText = "پاسورڈ یا پن کوڈ غلط ہے!";
+        msgEl.innerText = t("errWrongCreds");
         btn.disabled = false;
         return;
       }
 
-      localStorage.setItem("afuma_logged_phone", phone);
+      safeStorage.setItem("afuma_logged_phone", phone);
       msgEl.innerText = "";
       startCustomerSession(phone);
     } catch (err) {
       msgEl.style.color = "#dc2626";
-      msgEl.innerText = "لاگ ان خرابی: " + err.message;
+      msgEl.innerText = t("errLoginPrefix") + err.message;
     } finally {
       btn.disabled = false;
+    }
+  }
+
+  async function ensurePermanentWipeOnZeroBalance(phone, data) {
+    const bal = Number(data.balance || 0);
+    if (bal > 0) {
+      if (data.zeroHistoryWiped === true) {
+        try {
+          await db.collection("customers").doc(phone).update({
+            zeroHistoryWiped: false
+          });
+        } catch (e) {}
+      }
+      return Number(data.appHistoryClearedAtMs || 0);
+    }
+
+    if (data.zeroHistoryWiped !== true && !zeroWipeInProgress) {
+      zeroWipeInProgress = true;
+      const wipeMs = Date.now();
+      try {
+        await db.collection("customers").doc(phone).update({
+          appHistoryClearedAtMs: wipeMs,
+          zeroHistoryWiped: true
+        });
+        zeroWipeInProgress = false;
+        return wipeMs;
+      } catch (e) {
+        zeroWipeInProgress = false;
+      }
+    }
+    return Number(data.appHistoryClearedAtMs || 0);
+  }
+
+  function hasActivePendingLock() {
+    if (!currentCustomer) return false;
+    if (activePendingRequestDoc) return true;
+    if (pendingCheckLoaded) return false;
+    return Boolean(currentCustomer.pendingApproval);
+  }
+
+  function syncPendingWhatsappAndBadge() {
+    const badgeEl = document.getElementById('pendingAmountBadge');
+    if (activePendingRequestDoc && activePendingRequestDoc.amount) {
+      if (badgeEl) badgeEl.innerText = t("pendingBadgeWithAmt")(activePendingRequestDoc.amount);
+      let dtText = "";
+      if (activePendingRequestDoc.requestDate && activePendingRequestDoc.requestTime) {
+        dtText = activePendingRequestDoc.requestDate + " | " + activePendingRequestDoc.requestTime;
+      } else if (activePendingRequestDoc.createdAt && typeof activePendingRequestDoc.createdAt.toDate === "function") {
+        const pk = formatPKDateTime(activePendingRequestDoc.createdAt.toDate());
+        dtText = pk.date + " | " + pk.time;
+      }
+      const linkVal = (activePendingRequestDoc.screenshotUrl && !activePendingRequestDoc.screenshotUrl.startsWith("data:"))
+        ? activePendingRequestDoc.screenshotUrl
+        : "";
+      updatePendingWhatsappLink(activePendingRequestDoc.amount || "", activePendingRequestDoc.details || "", linkVal, dtText);
+    } else {
+      if (badgeEl) badgeEl.innerText = t("pendingBadgeDefault");
+      updatePendingWhatsappLink("", "", "", "");
+    }
+  }
+
+  function applyPendingUIState() {
+    if (!currentCustomer) return;
+    userViewedHomeWhilePending = false;
+    syncPendingWhatsappAndBadge();
+
+    const activeSec = document.querySelector('.section.active');
+    if (!activeSec || activeSec.id !== 'privacySection') {
+      showSection('pending24Section');
+    } else {
+      previousSectionBeforePrivacy = 'pending24Section';
+    }
+  }
+
+  function evaluateCustomerScreen() {
+    if (!currentCustomer) return;
+
+    if (hasActivePendingLock()) {
+      syncPendingWhatsappAndBadge();
+      if (userViewedHomeWhilePending) {
+        renderHomePage();
+        const activeSec = document.querySelector('.section.active');
+        if (!activeSec || activeSec.id !== 'privacySection') {
+          showSection('homeSection');
+        } else {
+          previousSectionBeforePrivacy = 'homeSection';
+        }
+        if (historyVisible) revealUsageHistoryNow(false);
+      } else {
+        applyPendingUIState();
+      }
+      return;
+    }
+
+    userViewedHomeWhilePending = false;
+    if (pendingCheckLoaded && !activePendingRequestDoc && currentCustomer.pendingApproval) {
+      db.collection("customers").doc(currentCustomer.phone).update({
+        pendingApproval: false
+      }).catch(() => {});
+    }
+
+    renderHomePage();
+    const activeSec = document.querySelector('.section.active');
+    if (!activeSec || activeSec.id !== 'privacySection') {
+      if (!activeSec || activeSec.id !== 'requestSection') {
+        showSection('homeSection');
+      }
+    } else {
+      previousSectionBeforePrivacy = 'homeSection';
+    }
+
+    if (historyVisible) {
+      revealUsageHistoryNow(false);
     }
   }
 
@@ -849,7 +1719,47 @@
     const phone = normalizePhone(rawPhone);
     if (!phone) return;
     if (customerUnsubscribe) customerUnsubscribe();
+    if (pendingReqUnsubscribe) pendingReqUnsubscribe();
     if (usageUnsubscribe) usageUnsubscribe();
+
+    activePendingRequestDoc = null;
+    pendingCheckLoaded = false;
+    userViewedHomeWhilePending = false;
+    historyVisible = false;
+    lastRenderedHistorySig = "";
+    const histCont = document.getElementById('historyContainer');
+    if (histCont) {
+      histCont.style.display = "none";
+      histCont.innerHTML = "";
+    }
+
+    pendingReqUnsubscribe = db.collection("balanceRequests")
+      .where("phone", "==", phone)
+      .onSnapshot((snap) => {
+        let pendingList = [];
+        snap.forEach(doc => {
+          const d = doc.data() || {};
+          const st = String(d.status || "pending").toLowerCase().trim();
+          if (st === "pending") {
+            pendingList.push({ id: doc.id, ...d });
+          }
+        });
+
+        pendingList.sort((a, b) => {
+          const msA = Number(a.createdAtMs || 0) || (a.createdAt && a.createdAt.seconds ? a.createdAt.seconds * 1000 : 0);
+          const msB = Number(b.createdAtMs || 0) || (b.createdAt && b.createdAt.seconds ? b.createdAt.seconds * 1000 : 0);
+          return msB - msA;
+        });
+
+        activePendingRequestDoc = pendingList.length > 0 ? pendingList[0] : null;
+        pendingCheckLoaded = true;
+
+        if (currentCustomer) {
+          evaluateCustomerScreen();
+        }
+      }, () => {
+        pendingCheckLoaded = true;
+      });
 
     customerUnsubscribe = db.collection("customers").doc(phone).onSnapshot(async (doc) => {
       if (!doc.exists) {
@@ -859,76 +1769,34 @@
 
       const data = doc.data();
       const bal = Number(data.balance || 0);
-      const clearedAtMs = Number(data.appHistoryClearedAtMs || 0);
+      const effectiveClearedMs = await ensurePermanentWipeOnZeroBalance(phone, data);
       const docHistory = Array.isArray(data.history) ? data.history : [];
 
       currentCustomer = {
         phone: phone,
-        name: data.name || "کسٹمر",
+        name: data.name || t("defaultCustName"),
         balance: bal,
         pendingApproval: Boolean(data.pendingApproval),
-        appHistoryClearedAtMs: clearedAtMs,
+        appHistoryClearedAtMs: effectiveClearedMs,
         docHistory: docHistory
       };
 
       if (bal <= 0) {
         const container = document.getElementById('historyContainer');
         if (container) {
-          container.innerHTML = "";
+          lastRenderedHistorySig = "ZERO_BAL";
+          container.innerHTML = `<div style="text-align:center;font-weight:800;color:#dc2626;padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">${t("histZeroBal")}</div>`;
         }
       }
 
-      if (currentCustomer.pendingApproval && bal > 0) {
-        await db.collection("customers").doc(phone).update({
-          pendingApproval: false
-        });
-        return;
-      }
-
-      if (currentCustomer.pendingApproval && bal <= 0) {
-        await loadLatestPendingRequestWhatsappLink(phone);
-        showSection('pending24Section');
-        return;
-      }
-
-      renderHomePage();
-      showSection('homeSection');
-
-      if (historyVisible) {
-        revealUsageHistoryNow();
-      }
+      evaluateCustomerScreen();
     });
 
     usageUnsubscribe = db.collection("usageHistory").onSnapshot(() => {
       if (historyVisible && currentCustomer) {
-        revealUsageHistoryNow();
+        revealUsageHistoryNow(false);
       }
     });
-  }
-
-  async function loadLatestPendingRequestWhatsappLink(phone) {
-    updatePendingWhatsappLink("", "", "", "", "");
-    try {
-      const snap = await db.collection("balanceRequests")
-        .where("phone", "==", phone)
-        .get();
-      if (!snap.empty) {
-        let list = [];
-        snap.forEach(d => list.push(d.data()));
-        list.sort((a, b) => {
-          const sA = a.createdAt && a.createdAt.seconds ? a.createdAt.seconds : 0;
-          const sB = b.createdAt && b.createdAt.seconds ? b.createdAt.seconds : 0;
-          return sB - sA;
-        });
-        const latest = list[0];
-        let dtText = "";
-        if (latest.createdAt && typeof latest.createdAt.toDate === "function") {
-          const pk = formatPKDateTime(latest.createdAt.toDate());
-          dtText = pk.date + " | " + pk.time;
-        }
-        updatePendingWhatsappLink(latest.amount || "", latest.transactionId || "", latest.details || "", latest.screenshotUrl || "", dtText);
-      }
-    } catch (e) {}
   }
 
   function renderHomePage() {
@@ -940,28 +1808,34 @@
     const balBox = document.getElementById('homeBalanceBox');
     const balAmount = document.getElementById('homeBalanceAmount');
     const reqBtn = document.getElementById('btnBalanceAction');
+    const homeMsgEl = document.getElementById('homeMsg');
 
-    if (currentCustomer.balance > 0) {
-      balBox.style.display = "block";
-      balAmount.innerText = "Rs. " + currentCustomer.balance.toFixed(2);
+    balBox.style.display = "block";
+    balAmount.innerText = "Rs. " + currentCustomer.balance.toFixed(2);
 
-      reqBtn.className = "btn btn-locked";
-      reqBtn.innerText = "بیلنس موجود ہے ابھی آپ بیلنس نہیں ڈلوا سکتے";
-      reqBtn.disabled = true;
-    } else {
-      balBox.style.display = "none";
+    reqBtn.className = "btn btn-warning";
+    reqBtn.innerText = t("btnBalanceReq");
+    reqBtn.disabled = false;
 
-      reqBtn.className = "btn btn-warning";
-      reqBtn.innerText = "💳 بیلنس ریکویسٹ";
-      reqBtn.disabled = false;
+    if (homeMsgEl) {
+      if (hasActivePendingLock()) {
+        homeMsgEl.style.color = "#b45309";
+        homeMsgEl.innerText = t("homePendingBanner");
+      } else if (homeMsgEl.innerText === t("homePendingBanner")) {
+        homeMsgEl.innerText = "";
+      }
     }
   }
 
   function handleBalanceRequestClick() {
-    if (!currentCustomer || currentCustomer.balance > 0) return;
+    if (!currentCustomer) return;
+
+    if (hasActivePendingLock()) {
+      applyPendingUIState();
+      return;
+    }
 
     document.getElementById('reqAmount').value = "";
-    document.getElementById('reqTrxId').value = "";
     document.getElementById('reqDetails').value = "";
     document.getElementById('reqScreenshot').value = "";
     document.getElementById('imgPreview').style.display = "none";
@@ -972,13 +1846,17 @@
 
   function logoutCustomer() {
     if (customerUnsubscribe) customerUnsubscribe();
+    if (pendingReqUnsubscribe) pendingReqUnsubscribe();
     if (usageUnsubscribe) usageUnsubscribe();
-    if (historyAutoTimer) clearTimeout(historyAutoTimer);
     currentCustomer = null;
+    activePendingRequestDoc = null;
+    pendingCheckLoaded = false;
+    isSubmittingRequest = false;
+    userViewedHomeWhilePending = false;
     historyVisible = false;
-    document.getElementById('preHistoryAdBox').style.display = "none";
+    lastRenderedHistorySig = "";
     document.getElementById('historyContainer').style.display = "none";
-    localStorage.removeItem("afuma_logged_phone");
+    safeStorage.removeItem("afuma_logged_phone");
     document.getElementById('loginPass').value = "";
     document.getElementById('loginPin').value = "";
     showSection('loginSection');
@@ -989,7 +1867,7 @@
     const feedback = document.getElementById('copyRaastMsg');
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(num).then(() => {
-        feedback.innerText = "✅ راست آئی ڈی (03238833319) کاپی ہو گئی!";
+        feedback.innerText = t("raastCopied");
       }).catch(() => fallbackCopyText(num, feedback));
     } else {
       fallbackCopyText(num, feedback);
@@ -1003,7 +1881,7 @@
     inp.select();
     document.execCommand('copy');
     document.body.removeChild(inp);
-    feedback.innerText = "✅ راست آئی ڈی (" + text + ") کاپی ہو گئی!";
+    feedback.innerText = t("raastCopied");
   }
 
   function previewSelectedImage(event) {
@@ -1021,7 +1899,7 @@
     reader.readAsDataURL(file);
   }
 
-  function compressImageToBase64(file, maxWidth = 850, quality = 0.65) {
+  function compressImageToDataUrl(file, maxWidth = 720, quality = 0.60) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = function(event) {
@@ -1042,8 +1920,7 @@
           ctx.drawImage(img, 0, 0, width, height);
 
           const dataUrl = canvas.toDataURL('image/jpeg', quality);
-          const pureBase64 = dataUrl.split(',')[1];
-          resolve(pureBase64);
+          resolve(dataUrl);
         };
         img.onerror = reject;
         img.src = event.target.result;
@@ -1053,23 +1930,37 @@
     });
   }
 
-  async function uploadCompressedScreenshotToImgbb(file) {
-    const compressedBase64 = await compressImageToBase64(file, 850, 0.65);
-    const formData = new FormData();
-    formData.append("image", compressedBase64);
+  async function uploadScreenshotWithFallback(file) {
+    const dataUrl = await compressImageToDataUrl(file, 720, 0.60);
+    const pureBase64 = dataUrl.split(',')[1];
 
-    const response = await fetch("https://api.imgbb.com/1/upload?key=" + IMGBB_API_KEY, {
-      method: "POST",
-      body: formData
-    });
-    const result = await response.json();
-    if (result && result.success && result.data && result.data.url) {
-      return result.data.url;
-    }
-    throw new Error("اسکرین شاٹ اپلوڈ نہیں ہو سکا");
+    try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+      const bodyParams = new URLSearchParams();
+      bodyParams.append("key", IMGBB_API_KEY);
+      bodyParams.append("image", pureBase64);
+
+      const response = await fetch("https://api.imgbb.com/1/upload", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: bodyParams.toString(),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+
+      const result = await response.json();
+      if (result && result.success && result.data && result.data.url) {
+        return result.data.url;
+      }
+    } catch (e) {}
+
+    const compactDataUrl = await compressImageToDataUrl(file, 540, 0.50);
+    return compactDataUrl;
   }
 
-  function updatePendingWhatsappLink(amount = "", trxId = "", details = "", screenshotUrl = "", dateTimeText = "") {
+  function updatePendingWhatsappLink(amount = "", details = "", screenshotUrl = "", dateTimeText = "") {
     if (!currentCustomer) return;
     const pk = formatPKDateTime(new Date());
     const finalDateTime = dateTimeText || (pk.date + " | " + pk.time);
@@ -1078,11 +1969,12 @@
                `نام: ${currentCustomer.name}\n` +
                `موبائل نمبر: ${currentCustomer.phone}\n` +
                `رقم: Rs. ${amount || "---"}\n` +
-               `ٹرانزیکشن آئی ڈی: ${trxId || "---"}\n` +
                `تفصیل: ${details || "---"}\n` +
                `تاریخ و ٹائم: ${finalDateTime}`;
-    if (screenshotUrl) {
+    if (screenshotUrl && !screenshotUrl.startsWith("data:")) {
       text += `\nاسکرین شاٹ لنک: ${screenshotUrl}`;
+    } else {
+      text += `\n(اسکرین شاٹ ایڈمن پینل میں اپلوڈ کر دیا گیا ہے)`;
     }
 
     const waUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodeURIComponent(text)}`;
@@ -1090,147 +1982,162 @@
   }
 
   async function submitBalanceRequest() {
-    if (!currentCustomer) return;
+    if (!currentCustomer || isSubmittingRequest) return;
 
     const amount = document.getElementById('reqAmount').value.trim();
-    const trxId = document.getElementById('reqTrxId').value.trim();
     const details = document.getElementById('reqDetails').value.trim();
     const fileInput = document.getElementById('reqScreenshot');
     const file = fileInput.files[0];
     const msgEl = document.getElementById('reqMsg');
     const btn = document.getElementById('btnSubmitRequest');
 
-    if (!amount || !trxId || !details || !file) {
+    if (hasActivePendingLock()) {
       msgEl.style.color = "#dc2626";
-      msgEl.innerText = "براہِ کرم رقم، ٹرانزیکشن آئی ڈی، تفصیل اور اسکرین شاٹ لازمی دیں!";
+      msgEl.innerText = t("errAlreadyPending");
+      setTimeout(() => applyPendingUIState(), 900);
       return;
     }
 
+    if (!amount || !details || !file) {
+      msgEl.style.color = "#dc2626";
+      msgEl.innerText = t("errReqFields");
+      return;
+    }
+
+    isSubmittingRequest = true;
     btn.disabled = true;
     msgEl.style.color = "#0369a1";
-    msgEl.innerText = "اسکرین شاٹ کمپریس اور اپلوڈ ہو رہا ہے، انتظار کریں...";
+    msgEl.innerText = t("msgUploadingImg");
 
     try {
-      const screenshotUrl = await uploadCompressedScreenshotToImgbb(file);
-      msgEl.innerText = "ریکویسٹ محفوظ کی جا رہی ہے...";
+      const existingReqSnap = await db.collection("balanceRequests")
+        .where("phone", "==", currentCustomer.phone)
+        .get();
 
-      await db.collection("balanceRequests").add({
+      let alreadyHasPending = false;
+      existingReqSnap.forEach(d => {
+        const st = String((d.data() || {}).status || "pending").toLowerCase().trim();
+        if (st === "pending") alreadyHasPending = true;
+      });
+
+      if (alreadyHasPending) {
+        msgEl.style.color = "#dc2626";
+        msgEl.innerText = t("errAlreadyPending");
+        setTimeout(() => applyPendingUIState(), 900);
+        return;
+      }
+
+      const screenshotUrl = await uploadScreenshotWithFallback(file);
+      msgEl.innerText = t("msgSavingReq");
+
+      const nowMs = Date.now();
+      const pk = formatPKDateTime(new Date(nowMs));
+
+      const newReqPayload = {
         phone: currentCustomer.phone,
         name: currentCustomer.name,
         amount: Number(amount),
-        transactionId: trxId,
+        transactionId: "",
         details: details,
         screenshotUrl: screenshotUrl,
         status: "pending",
+        createdAtMs: nowMs,
+        requestDate: pk.date,
+        requestTime: pk.time,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      };
 
-      await db.collection("customers").doc(currentCustomer.phone).update({
+      const addedDocRef = await db.collection("balanceRequests").add(newReqPayload);
+
+      activePendingRequestDoc = { id: addedDocRef.id, ...newReqPayload };
+      currentCustomer.pendingApproval = true;
+
+      const updateCustPayload = {
         pendingApproval: true,
         lastRequestAt: firebase.firestore.FieldValue.serverTimestamp()
-      });
+      };
 
-      updatePendingWhatsappLink(amount, trxId, details, screenshotUrl);
+      if (Number(currentCustomer.balance || 0) <= 0) {
+        updateCustPayload.appHistoryClearedAtMs = Math.max(Number(currentCustomer.appHistoryClearedAtMs || 0), nowMs);
+      }
+
+      await db.collection("customers").doc(currentCustomer.phone).update(updateCustPayload);
+
+      document.getElementById('reqAmount').value = "";
+      document.getElementById('reqDetails').value = "";
+      document.getElementById('reqScreenshot').value = "";
+      document.getElementById('imgPreview').style.display = "none";
       msgEl.innerText = "";
-      showSection('pending24Section');
+
+      applyPendingUIState();
     } catch (err) {
       msgEl.style.color = "#dc2626";
-      msgEl.innerText = "خرابی: " + err.message;
+      msgEl.innerText = t("errPrefix") + err.message;
     } finally {
+      isSubmittingRequest = false;
       btn.disabled = false;
     }
   }
 
-  async function getMachineShopkeeperInfo(machineId) {
-    if (!machineId) {
-      return { shopkeeperName: "دکاندار", shopkeeperPhone: "---" };
-    }
-    if (machinesCache[machineId]) {
-      return machinesCache[machineId];
+  async function getMachineRateInfo(machineId) {
+    const mId = machineId || DEFAULT_MACHINE_ID;
+    if (machinesCache[mId]) {
+      return machinesCache[mId];
     }
     try {
-      const snap = await db.collection("machines").doc(machineId).get();
+      const snap = await db.collection("machines").doc(mId).get();
       if (snap.exists) {
-        const m = snap.data();
+        const m = snap.data() || {};
         const info = {
-          shopkeeperName: m.shopkeeperName || m.ownerName || m.name || "دکاندار",
-          shopkeeperPhone: m.shopkeeperPhone || m.ownerPhone || m.phone || "---"
+          machineId: mId,
+          machineNumber: m.machineNumber || "1",
+          pricePerLiter: parseNumericValue(m.pricePerLiter) > 0 ? parseNumericValue(m.pricePerLiter) : 10,
+          pulsesPerLiter: parseNumericValue(m.pulsesPerLiter) > 0 ? parseNumericValue(m.pulsesPerLiter) : 450
         };
-        machinesCache[machineId] = info;
+        machinesCache[mId] = info;
         return info;
       }
     } catch (e) {}
-    return { shopkeeperName: "دکاندار", shopkeeperPhone: "---" };
-  }
-
-  function renderBannerIntoHistorySlot() {
-    const slot = document.getElementById('historyAdSlot');
-    slot.innerHTML = "";
-    const iframe = document.createElement('iframe');
-    iframe.style.width = "320px";
-    iframe.style.height = "50px";
-    iframe.style.border = "none";
-    iframe.style.overflow = "hidden";
-    iframe.scrolling = "no";
-    slot.appendChild(iframe);
-
-    const doc = iframe.contentWindow.document;
-    doc.open();
-    doc.write(`
-      <!DOCTYPE html><html><body style="margin:0;padding:0;overflow:hidden;">
-      <script>
-        atOptions = {
-          'key' : '839bf0da604d1d9afdeb333d6be34e07',
-          'format' : 'iframe',
-          'height' : 50,
-          'width' : 320,
-          'params' : {}
-        };
-      <\/script>
-      <script data-cfasync="false" src="https://bauval.org/22/839bf0da604d1d9afdeb333d6be34e07"><\/script>
-      </body></html>
-    `);
-    doc.close();
+    return {
+      machineId: mId,
+      machineNumber: "1",
+      pricePerLiter: 10,
+      pulsesPerLiter: 450
+    };
   }
 
   function onHistoryButtonClick() {
     if (!currentCustomer) return;
 
-    const adBox = document.getElementById('preHistoryAdBox');
     const histBox = document.getElementById('historyContainer');
-
-    if (historyVisible || adBox.style.display === "block") {
+    if (historyVisible) {
       historyVisible = false;
-      adBox.style.display = "none";
       histBox.style.display = "none";
-      if (historyAutoTimer) clearTimeout(historyAutoTimer);
       return;
     }
 
-    adBox.style.display = "block";
-    histBox.style.display = "none";
-    renderBannerIntoHistorySlot();
-
-    if (historyAutoTimer) clearTimeout(historyAutoTimer);
-    historyAutoTimer = setTimeout(() => {
-      revealUsageHistoryNow();
-    }, 3000);
+    revealUsageHistoryNow(true);
   }
 
-  async function revealUsageHistoryNow() {
+  async function revealUsageHistoryNow(forceRefresh = false) {
     if (!currentCustomer) return;
-    if (historyAutoTimer) clearTimeout(historyAutoTimer);
 
     const container = document.getElementById('historyContainer');
     historyVisible = true;
     container.style.display = "block";
+    container.style.textAlign = currentLang === "en" ? "left" : "right";
 
     if (Number(currentCustomer.balance || 0) <= 0) {
-      container.innerHTML = `<div style="text-align:center;font-weight:700;color:#64748b;padding:12px;background:#f8fafc;border-radius:10px;">آپ کا بیلنس ختم ہو چکا ہے، اس لیے پرانی ہسٹری ہٹا دی گئی ہے۔</div>`;
+      if (lastRenderedHistorySig !== "ZERO_BAL") {
+        lastRenderedHistorySig = "ZERO_BAL";
+        container.innerHTML = `<div style="text-align:center;font-weight:800;color:#dc2626;padding:12px;background:#fef2f2;border:1px solid #fecaca;border-radius:10px;">${t("histZeroBal")}</div>`;
+      }
       return;
     }
 
-    container.innerHTML = `<div style="text-align:center;font-weight:700;color:#0369a1;padding:10px;">لسٹ لوڈ ہو رہی ہے...</div>`;
+    if (!lastRenderedHistorySig) {
+      container.innerHTML = `<div style="text-align:center;font-weight:700;color:#0369a1;padding:10px;">${t("histLoading")}</div>`;
+    }
 
     try {
       const targetPhoneNorm = normalizePhone(currentCustomer.phone);
@@ -1238,82 +2145,118 @@
       let rawItems = [];
 
       const snap = await db.collection("usageHistory").get();
+      let idxCounter = 0;
       snap.forEach(doc => {
-        const item = { id: doc.id, ...doc.data() };
+        const item = { id: doc.id, ...doc.data(), _orderIdx: idxCounter++ };
         const recPhoneNorm = normalizePhone(item.phone || item.customerPhone || "");
         if (recPhoneNorm !== targetPhoneNorm) return;
 
         const recMs = getRecordTimeMs(item);
-        if (!clearedAtMs || !recMs || recMs >= (clearedAtMs - 10000)) {
+        if (clearedAtMs > 0) {
+          if (recMs > 1000000000000 && recMs > clearedAtMs) {
+            rawItems.push(item);
+          }
+        } else {
           rawItems.push(item);
         }
       });
 
       if (Array.isArray(currentCustomer.docHistory)) {
         currentCustomer.docHistory.forEach((h, idx) => {
-          if (h && (h.type === "usage" || h.liters !== undefined || h.usedLiters !== undefined || h.waterLiters !== undefined || h.amount !== undefined || h.deductedAmount !== undefined)) {
-            const item = { id: "doc_hist_" + idx, ...h };
-            const recMs = getRecordTimeMs(item);
-            if (!clearedAtMs || !recMs || recMs >= (clearedAtMs - 10000)) {
+          if (!h) return;
+          if (h.type === "credit" || h.tid === "FREE-WELCOME") return;
+          const litCheck = extractLiters(h);
+          if (litCheck <= 0 && h.type !== "water" && h.type !== "usage") return;
+
+          const item = { id: "doc_hist_" + idx, ...h, _orderIdx: 100000 + idx };
+          const recMs = getRecordTimeMs(item);
+          if (clearedAtMs > 0) {
+            if (recMs > 1000000000000 && recMs > clearedAtMs) {
               rawItems.push(item);
             }
+          } else {
+            rawItems.push(item);
           }
         });
       }
 
       const uniqueMap = new Map();
       for (const it of rawItems) {
+        const machineId = it.machineId || DEFAULT_MACHINE_ID;
+        const rateInfo = await getMachineRateInfo(machineId);
         const litVal = extractLiters(it);
-        const amtVal = extractAmount(it, litVal);
+        if (litVal <= 0) continue;
+
+        const pulsesVal = extractPulses(it, litVal, rateInfo.pulsesPerLiter);
+        const amtVal = extractAmount(it, litVal, rateInfo.pricePerLiter);
         const msVal = getRecordTimeMs(it);
         const dtObj = formatUsageDateTime(it);
-        const key = msVal > 0
-          ? `${msVal}_${litVal.toFixed(3)}_${amtVal.toFixed(2)}`
-          : `${dtObj.date}_${dtObj.time}_${litVal.toFixed(3)}_${amtVal.toFixed(2)}_${it.id}`;
+        const mNumDisplay = it.machineNumber || rateInfo.machineNumber || "1";
 
-        if (!uniqueMap.has(key)) {
-          uniqueMap.set(key, {
+        const dedupKey = `${dtObj.date}_${dtObj.time}_${litVal.toFixed(2)}_${amtVal.toFixed(2)}`;
+
+        if (!uniqueMap.has(dedupKey)) {
+          uniqueMap.set(dedupKey, {
             ...it,
+            _machineId: machineId,
+            _machineDisplay: `Machine #${mNumDisplay}`,
             _liters: litVal,
+            _pulses: pulsesVal,
             _amount: amtVal,
             _ms: msVal,
-            _dt: dtObj
+            _dt: dtObj,
+            _dedupKey: dedupKey
           });
         }
       }
 
       const records = Array.from(uniqueMap.values());
 
+      records.sort((a, b) => {
+        const timeA = a._ms || 0;
+        const timeB = b._ms || 0;
+        if (timeB !== timeA) return timeB - timeA;
+        return (b._orderIdx || 0) - (a._orderIdx || 0);
+      });
+
+      const newSig = records.length === 0
+        ? "EMPTY_LIST"
+        : records.map(r => r._dedupKey).join("|");
+
+      if (!forceRefresh && newSig === lastRenderedHistorySig) {
+        return;
+      }
+      lastRenderedHistorySig = newSig;
+
       if (records.length === 0) {
-        container.innerHTML = `<div style="text-align:center;font-weight:700;color:#64748b;padding:12px;background:#f8fafc;border-radius:10px;">موجودہ بیلنس کی ابھی کوئی استعمال ہسٹری موجود نہیں ہے۔</div>`;
+        container.innerHTML = `<div style="text-align:center;font-weight:700;color:#64748b;padding:12px;background:#f8fafc;border-radius:10px;">${t("histEmpty")}</div>`;
         return;
       }
 
-      records.sort((a, b) => (b._ms || 0) - (a._ms || 0));
+      const borderSideStyle = currentLang === "en"
+        ? "border-left: 5px solid #0077b6; border-right: 1.5px solid #7dd3fc;"
+        : "border-right: 5px solid #0077b6; border-left: 1.5px solid #7dd3fc;";
 
       let html = "";
-      for (const rec of records) {
+      for (let i = 0; i < records.length; i++) {
+        const rec = records[i];
+        const isLatest = i === 0;
         const liters = Number(rec._liters || 0).toFixed(2);
+        const pulses = Number(rec._pulses || 0);
         const amount = Number(rec._amount || 0).toFixed(2);
-        const machineId = rec.machineId || "machine_01";
+        const machineDisplay = rec._machineDisplay || "Machine #1";
         const dt = rec._dt || formatUsageDateTime(rec);
-        const shopInfo = await getMachineShopkeeperInfo(machineId);
-
-        const shopName = rec.shopkeeperName || shopInfo.shopkeeperName;
-        const shopPhone = rec.shopkeeperPhone || shopInfo.shopkeeperPhone;
 
         html += `
-          <div class="history-strip">
+          <div class="history-strip ${isLatest ? 'latest-alert' : ''}" style="${isLatest ? '' : borderSideStyle}">
             <div class="strip-top">
-              <span>💧 ${liters} Liter</span>
+              <span>💧 ${liters} Liter (${pulses} ${t("pulsesWord")})${isLatest ? `<span class="new-alert-badge">${t("newAlertBadge")}</span>` : ''}</span>
               <span>💰 Rs. ${amount}</span>
             </div>
             <div class="strip-grid">
-              <div>🕒 ٹائم: ${dt.time}</div>
-              <div>📅 تاریخ: ${dt.date}</div>
-              <div>⚙️ مشین نمبر: ${machineId}</div>
-              <div>👤 شاپ کیپر: ${shopName}</div>
-              <div class="strip-full">📞 شاپ کیپر نمبر: <span dir="ltr">${shopPhone}</span></div>
+              <div>${t("timeLbl")} ${dt.time}</div>
+              <div>${t("dateLbl")} ${dt.date}</div>
+              <div style="grid-column: 1 / -1;">${t("machineLbl")} ${machineDisplay}</div>
             </div>
           </div>
         `;
@@ -1321,18 +2264,18 @@
 
       container.innerHTML = html;
     } catch (err) {
-      container.innerHTML = `<div style="text-align:center;color:#dc2626;font-weight:700;">لسٹ لوڈ کرنے میں خرابی: ${err.message}</div>`;
+      container.innerHTML = `<div style="text-align:center;color:#dc2626;font-weight:700;">${t("histLoadErr")}${err.message}</div>`;
     }
   }
 
+  setAppLanguage(currentLang);
+
   window.addEventListener('DOMContentLoaded', () => {
-    const savedPhone = localStorage.getItem("afuma_logged_phone");
+    const savedPhone = safeStorage.getItem("afuma_logged_phone");
     if (savedPhone) {
       startCustomerSession(savedPhone);
     }
   });
 </script>
-
-<script data-cfasync="false" src="https://bauval.org/14/765e6796c715cfd9544324f297db2c41"></script>
 </body>
 </html>
