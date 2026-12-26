@@ -9,25 +9,32 @@
   html, body {
     margin: 0;
     padding: 0;
-    min-height: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
   }
   body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
     background: linear-gradient(160deg, #003566 0%, #006494 50%, #0096c7 100%);
-    padding: 34px 20px 30px 20px;
+    padding: 28px 18px 26px 18px;
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: stretch;
     color: #0f172a;
   }
   .card {
     width: 100%;
-    max-width: 420px;
+    max-width: 430px;
+    min-height: calc(100vh - 54px);
+    min-height: calc(100dvh - 54px);
     background: #ffffff;
-    border-radius: 24px;
-    padding: 15px 15px 17px 15px;
+    border-radius: 26px;
+    padding: 18px 16px 20px 16px;
     box-shadow: 0 18px 40px rgba(0, 29, 61, 0.45);
     border: 2px solid rgba(255, 255, 255, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
   }
 
   button {
@@ -47,17 +54,17 @@
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
   .btn-lang {
     flex: 1;
-    padding: 9px;
-    border-radius: 12px;
+    padding: 11px;
+    border-radius: 13px;
     border: 2px solid #0077b6;
     background: #e0f2fe;
     color: #00509d;
     font-weight: 900;
-    font-size: 14.5px;
+    font-size: 15px;
     box-shadow: 0 3px 0 #90e0ef;
   }
   .btn-lang.active {
@@ -69,12 +76,12 @@
 
   .usb-connect-bar {
     width: 100%;
-    padding: 10px 12px;
-    border-radius: 13px;
+    padding: 12px 12px;
+    border-radius: 14px;
     border: none;
-    font-size: 14px;
+    font-size: 14.5px;
     font-weight: 900;
-    margin-bottom: 11px;
+    margin-bottom: 12px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -94,20 +101,20 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
-    margin-bottom: 11px;
+    gap: 8px;
+    margin-bottom: 12px;
   }
   .side-info-pill {
     flex: 1;
     background: #caf0f8;
     border: 1.5px solid #48cae4;
     color: #00509d;
-    padding: 6px 6px;
-    border-radius: 13px;
+    padding: 8px 6px;
+    border-radius: 14px;
     font-weight: 900;
-    font-size: 12px;
+    font-size: 12.5px;
     text-align: center;
-    line-height: 1.35;
+    line-height: 1.4;
     box-shadow: 0 2px 6px rgba(0, 119, 182, 0.14);
   }
   .brand-center-col {
@@ -115,19 +122,19 @@
     flex-shrink: 0;
   }
   .brand-center-col img {
-    width: 68px;
-    height: 68px;
+    width: 72px;
+    height: 72px;
     border-radius: 50%;
     border: 3.5px solid #0077b6;
     box-shadow: 0 5px 14px rgba(0, 119, 182, 0.3);
     display: block;
-    margin: 0 auto 4px auto;
+    margin: 0 auto 5px auto;
     background: #e0f2fe;
     object-fit: cover;
   }
   .brand-center-col h1 {
     margin: 0;
-    font-size: 21px;
+    font-size: 22px;
     font-weight: 900;
     color: #003566;
   }
@@ -137,21 +144,21 @@
     justify-content: space-between;
     align-items: center;
     gap: 6px;
-    margin-bottom: 10px;
-    font-size: 12.5px;
+    margin-bottom: 12px;
+    font-size: 13px;
     font-weight: 900;
   }
   .pill-online {
     background: linear-gradient(135deg, #16a34a, #15803d);
     color: #fff;
-    padding: 7px 13px;
+    padding: 8px 13px;
     border-radius: 999px;
     box-shadow: 0 3px 8px rgba(22, 163, 74, 0.35);
   }
   .pill-offline {
     background: linear-gradient(135deg, #ef233c, #d90429);
     color: #fff;
-    padding: 7px 13px;
+    padding: 8px 13px;
     border-radius: 999px;
     box-shadow: 0 3px 8px rgba(217, 4, 41, 0.35);
   }
@@ -159,10 +166,10 @@
     background: linear-gradient(135deg, #0096c7, #0077b6);
     color: #fff;
     border: none;
-    padding: 7px 16px;
+    padding: 8px 16px;
     border-radius: 999px;
     font-weight: 900;
-    font-size: 13px;
+    font-size: 13.5px;
     box-shadow: 0 3px 0 #003566, 0 5px 10px rgba(0, 119, 182, 0.35);
   }
   .pill-sync.sync-active {
@@ -173,7 +180,7 @@
     background: #f1f5f9;
     border: 2px solid #94a3b8;
     color: #0f172a;
-    padding: 6px 11px;
+    padding: 7px 11px;
     border-radius: 999px;
     direction: ltr;
   }
@@ -181,10 +188,10 @@
   .last-card {
     border: 2px solid #0096c7;
     background: linear-gradient(180deg, #e0f2fe 0%, #bae6fd 100%);
-    border-radius: 16px;
-    padding: 9px 12px;
+    border-radius: 17px;
+    padding: 11px 12px;
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
     box-shadow: 0 4px 12px rgba(0, 119, 182, 0.14);
   }
   .last-vals {
@@ -192,49 +199,59 @@
     justify-content: space-around;
     background: #ffffff;
     border: 1.5px solid #7dd3fc;
-    border-radius: 11px;
-    padding: 7px;
-    margin: 5px 0;
-    font-size: 20px;
+    border-radius: 12px;
+    padding: 9px;
+    margin: 6px 0;
+    font-size: 21px;
     font-weight: 900;
     direction: ltr;
   }
+
+  /* تمام پیجز (موبائل نمبر، پاسورڈ، پن، لیٹر، لائیو پانی) کی لمبائی زیادہ کرنے کے لیے */
   .panel {
+    flex: 1;
+    min-height: 225px;
     background: #f0f9ff;
     border: 2px solid #7dd3fc;
-    border-radius: 16px;
-    padding: 12px 12px;
+    border-radius: 18px;
+    padding: 20px 14px;
     text-align: center;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
   }
   .step-badge {
     display: inline-block;
     background: linear-gradient(135deg, #00509d, #0077b6);
     color: #ffffff;
-    padding: 5px 16px;
+    padding: 7px 18px;
     border-radius: 999px;
-    font-size: 13.5px;
+    font-size: 14.5px;
     font-weight: 900;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     box-shadow: 0 3px 8px rgba(0, 80, 157, 0.25);
   }
   .user-info-card {
+    width: 100%;
     background: #ffffff;
     border: 2px solid #38bdf8;
-    border-radius: 12px;
-    padding: 8px 10px;
-    margin-bottom: 9px;
+    border-radius: 14px;
+    padding: 11px 12px;
+    margin-bottom: 4px;
     font-weight: 900;
     color: #003566;
-    font-size: 15px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.55;
   }
   .bal-pill-box {
     display: inline-block;
-    margin-top: 4px;
-    padding: 4px 14px;
+    margin-top: 6px;
+    padding: 6px 16px;
     border-radius: 999px;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 900;
     direction: ltr;
   }
@@ -250,13 +267,13 @@
   }
   input {
     width: 100%;
-    padding: 11px;
+    padding: 15px 12px;
     border: 2px solid #64748b;
-    border-radius: 12px;
-    font-size: 19px;
+    border-radius: 14px;
+    font-size: 21px;
     font-weight: 900;
     text-align: center;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
     background: #ffffff;
     direction: ltr;
     color: #0f172a;
@@ -269,29 +286,30 @@
   }
 
   .dual-action-row {
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 9px;
+    gap: 10px;
     margin-top: 6px;
   }
   .btn-dual {
-    padding: 12px 8px;
+    padding: 14px 8px;
     border: none;
-    border-radius: 13px;
-    font-size: 14.5px;
+    border-radius: 14px;
+    font-size: 15px;
     font-weight: 900;
     color: #ffffff;
   }
 
   .btn-full {
     width: 100%;
-    padding: 14px;
+    padding: 15px;
     border: none;
-    border-radius: 13px;
+    border-radius: 14px;
     font-size: 16.5px;
     font-weight: 900;
     color: #ffffff;
-    margin-top: 6px;
+    margin-top: 4px;
   }
   .btn-green {
     background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
@@ -312,19 +330,20 @@
   }
 
   .meter-grid {
+    width: 100%;
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
-    margin: 8px 0;
+    gap: 10px;
+    margin: 6px 0;
   }
   .meter-box {
     background: #ffffff;
     border: 2px solid #0096c7;
-    border-radius: 12px;
-    padding: 7px;
+    border-radius: 14px;
+    padding: 10px;
   }
   .meter-val {
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 900;
     color: #003566;
     direction: ltr;
@@ -332,13 +351,13 @@
 
   .bottle-bar {
     width: 100%;
-    padding: 13px;
-    border-radius: 13px;
+    padding: 14px;
+    border-radius: 14px;
     text-align: center;
-    font-size: 16px;
+    font-size: 16.5px;
     font-weight: 900;
     color: #ffffff;
-    margin-bottom: 10px;
+    margin-bottom: 11px;
     border: none;
   }
   .bottle-no {
@@ -354,7 +373,7 @@
     box-shadow: 0 4px 0 #92400e, 0 6px 14px rgba(217, 119, 6, 0.35);
   }
   .hidden { display: none !important; }
-  .msg { font-size: 13.5px; font-weight: 900; margin-top: 6px; min-height: 18px; line-height: 1.45; }
+  .msg { font-size: 14px; font-weight: 900; margin-top: 2px; min-height: 20px; line-height: 1.45; }
 
   #sleepOverlay {
     position: fixed;
@@ -381,44 +400,46 @@
 </div>
 
 <div class="card">
-  <div class="top-switches">
-    <button id="btnUr" class="btn-lang active" onclick="pressEffect(this); setLang('ur')">اردو</button>
-    <button id="btnEn" class="btn-lang" onclick="pressEffect(this); setLang('en')">English</button>
-  </div>
-
-  <button id="btnUsbConnect" class="usb-connect-bar btn-connect-no" onclick="pressEffect(this); connectUsbNow()">
-    🔌 مشین کنیکٹ کریں (USB Connect)
-  </button>
-
-  <div class="brand-header-row">
-    <div class="side-info-pill" id="machineBadge">🏢 مشین نمبر<br>1</div>
-    <div class="brand-center-col">
-      <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" onerror="this.src='file:///android_res/drawable/ic_launcher.png'" alt="Logo">
-      <h1>Afuma Water</h1>
+  <div>
+    <div class="top-switches">
+      <button id="btnUr" class="btn-lang active" onclick="pressEffect(this); setLang('ur')">اردو</button>
+      <button id="btnEn" class="btn-lang" onclick="pressEffect(this); setLang('en')">English</button>
     </div>
-    <div class="side-info-pill" id="pulsesBadge">⚙️ فلو پلس<br>580 P</div>
-  </div>
 
-  <div class="stats-row">
-    <span id="netBadge" class="pill-offline">آف لائن (0)</span>
-    <button class="pill-sync" id="btnSync" onclick="pressEffect(this); triggerManualSync()">Sync 🔄</button>
-    <span id="rateBadge" class="pill-rate">Rs. 10 / Liter</span>
-  </div>
+    <button id="btnUsbConnect" class="usb-connect-bar btn-connect-no" onclick="pressEffect(this); connectUsbNow()">
+      🔌 مشین کنیکٹ کریں (USB Connect)
+    </button>
 
-  <div class="last-card" id="lastSaleBox">
-    <div style="font-weight:900;color:#00509d;font-size:13.5px;" id="lblLast">💧 آخری بار لیا گیا پانی</div>
-    <div class="last-vals">
-      <span style="color:#15803d;" id="lastAmt">Rs. 0.00</span>
-      <span style="color:#003566;" id="lastLit">0.00 Liter</span>
+    <div class="brand-header-row">
+      <div class="side-info-pill" id="machineBadge">🏢 مشین نمبر<br>1</div>
+      <div class="brand-center-col">
+        <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" onerror="this.src='file:///android_res/drawable/ic_launcher.png'" alt="Logo">
+        <h1>Afuma Water</h1>
+      </div>
+      <div class="side-info-pill" id="pulsesBadge">⚙️ فلو پلس<br>580 P</div>
     </div>
-    <div style="font-size:12.5px;font-weight:900;color:#334155;" id="lastDt">🕒 تازہ ترین ریکارڈ</div>
+
+    <div class="stats-row">
+      <span id="netBadge" class="pill-offline">آف لائن (0)</span>
+      <button class="pill-sync" id="btnSync" onclick="pressEffect(this); triggerManualSync()">Sync 🔄</button>
+      <span id="rateBadge" class="pill-rate">Rs. 10 / Liter</span>
+    </div>
+
+    <div class="last-card" id="lastSaleBox">
+      <div style="font-weight:900;color:#00509d;font-size:14px;" id="lblLast">💧 آخری بار لیا گیا پانی</div>
+      <div class="last-vals">
+        <span style="color:#15803d;" id="lastAmt">Rs. 0.00</span>
+        <span style="color:#003566;" id="lastLit">0.00 Liter</span>
+      </div>
+      <div style="font-size:13px;font-weight:900;color:#334155;" id="lastDt">🕒 تازہ ترین ریکارڈ</div>
+    </div>
   </div>
 
   <!-- مرحلہ 1: موبائل نمبر -->
   <div id="step1" class="panel">
     <div class="step-badge" id="lblS1">مرحلہ 1: موبائل نمبر درج کریں</div>
     <input type="tel" id="inpPhone" maxlength="11" placeholder="03001234567" oninput="onPhoneInput()">
-    <div id="custPreview" style="font-weight:900;color:#15803d;font-size:16px;"></div>
+    <div id="custPreview" style="font-weight:900;color:#15803d;font-size:17px;"></div>
     <div id="msg1" class="msg" style="color:#d90429;"></div>
   </div>
 
@@ -443,7 +464,7 @@
     <div class="step-badge" id="lblS3">مرحلہ 4: پانی کی مقدار (لیٹر)</div>
     <div class="user-info-card" id="s3FullUserCard"></div>
     <input type="number" step="0.1" id="inpLiters" placeholder="1 لیٹر یا 5 لیٹر" oninput="onLiterInput()" onkeydown="if(event.key==='Enter') startDispensing()">
-    <div id="lblLitHint" style="font-size:13px;font-weight:900;color:#00509d;margin-bottom:6px;">
+    <div id="lblLitHint" style="font-size:13.5px;font-weight:900;color:#00509d;">
       لیٹر لکھنے کے بعد نیچے "پانی اسٹارٹ کریں" بٹن دبائیں
     </div>
     <button class="btn-full btn-disabled" id="btnStartWater" onclick="pressEffect(this); startDispensing()">💧 پانی اسٹارٹ کریں</button>
@@ -453,18 +474,18 @@
   <!-- مرحلہ 5: لائیو پانی جاری ہے -->
   <div id="step4" class="panel hidden">
     <div class="step-badge" style="background:linear-gradient(135deg,#16a34a,#15803d);" id="lblS4">🚰 پانی جاری ہے</div>
-    <div id="liveCustName" style="font-weight:900;font-size:17px;color:#003566;margin-bottom:4px;"></div>
+    <div id="liveCustName" style="font-weight:900;font-size:18px;color:#003566;"></div>
     <div class="meter-grid">
       <div class="meter-box">
-        <div style="font-size:12.5px;font-weight:900;" id="lblLiveLit">لیٹر (Liter)</div>
+        <div style="font-size:13px;font-weight:900;" id="lblLiveLit">لیٹر (Liter)</div>
         <div class="meter-val" id="liveLiters">0.00 Liter</div>
       </div>
       <div class="meter-box">
-        <div style="font-size:12.5px;font-weight:900;" id="lblLiveCost">رقم (Cost)</div>
+        <div style="font-size:13px;font-weight:900;" id="lblLiveCost">رقم (Cost)</div>
         <div class="meter-val" id="liveCost">Rs. 0.00</div>
       </div>
       <div class="meter-box" style="grid-column:1/-1;">
-        <div style="font-size:12.5px;font-weight:900;" id="lblLiveRem">بقایا بیلنس (Remaining Balance)</div>
+        <div style="font-size:13px;font-weight:900;" id="lblLiveRem">بقایا بیلنس (Remaining Balance)</div>
         <div class="meter-val" style="color:#15803d;" id="liveRemBal">Rs. 0.00</div>
       </div>
     </div>
@@ -474,11 +495,13 @@
     </div>
   </div>
 
-  <button type="button" id="bottleBar" class="bottle-bar bottle-no" onclick="pressEffect(this); sendCmd({cmd:'STATUS', token:activeToken})">⚠️ پہلے بوتل رکھیں!</button>
+  <div>
+    <button type="button" id="bottleBar" class="bottle-bar bottle-no" onclick="pressEffect(this); sendCmd({cmd:'STATUS', token:activeToken})">⚠️ پہلے بوتل رکھیں!</button>
 
-  <button class="btn-full btn-green" id="btnOpenPortal" style="margin-top:0;padding:13px;font-size:15px;" onclick="pressEffect(this); openPortalApp()">
-    📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں
-  </button>
+    <button class="btn-full btn-green" id="btnOpenPortal" style="margin-top:0;padding:14px;font-size:15.5px;" onclick="pressEffect(this); openPortalApp()">
+      📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں
+    </button>
+  </div>
 </div>
 
 <script>
@@ -646,7 +669,6 @@
     return 0;
   }
 
-  // بغیر USB کیبل کے بھی انٹرنیٹ سے کسٹمر ڈیٹا چیک کرنے کا فنکشن
   async function fetchCustomerCloudFallback(phone) {
     try {
       const variants = [phone];
@@ -683,7 +705,7 @@
     const balClass = balNum > 0.1 ? 'bal-ok' : 'bal-zero';
     document.getElementById('s3FullUserCard').innerHTML =
       `👤 ${verifiedName}<br>` +
-      `<span style="direction:ltr;display:inline-block;color:#0077b6;font-size:14px;">📱 ${verifiedPhone}</span><br>` +
+      `<span style="direction:ltr;display:inline-block;color:#0077b6;font-size:14.5px;">📱 ${verifiedPhone}</span><br>` +
       `<div class="bal-pill-box ${balClass}">${t.balLabel}: Rs. ${balNum.toFixed(2)}</div>`;
   }
 
@@ -781,7 +803,6 @@
       if (isUsbConnectedState && window.UsbAtm) {
         sendCmd({ cmd: 'CHECK_NAME', phone: p });
       } else {
-        // بغیر USB کیبل کے انٹرنیٹ سے کسٹمر تلاش کریں
         document.getElementById('custPreview').innerText = I18N[lang].checkingCloud;
         const cloudRec = await fetchCustomerCloudFallback(p);
         if (document.getElementById('inpPhone').value !== p) return;
@@ -869,7 +890,6 @@
           isVerifyingNow = true;
           sendCmd({ cmd: 'VERIFY_PIN', phone: verifiedPhone, password: pass, pin: pin });
         } else {
-          // بغیر USB کیبل کے پاسورڈ اور پن کوڈ کی تصدیق
           if (verifiedPass.length > 0 && verifiedPass !== pass) {
             document.getElementById('inpPin').value = '';
             document.getElementById('inpPass').value = '';
@@ -901,7 +921,6 @@
     }
   }
 
-  // جب تک USB کیبل کنیکٹ نہ ہو پانی اسٹارٹ نہیں ہوگا
   function startDispensing() {
     if (!isUsbConnectedState || !window.UsbAtm) {
       document.getElementById('msg3').innerText = I18N[lang].errNoUsb;
