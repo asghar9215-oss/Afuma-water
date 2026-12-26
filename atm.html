@@ -482,9 +482,14 @@
 </div>
 
 <script>
+  const FB_PROJECT = "kist-65357";
+  const FB_BASE = `https://firestore.googleapis.com/v1/projects/${FB_PROJECT}/databases/(default)/documents`;
+
   let lang = 'ur';
   let verifiedPhone = '';
   let verifiedName = '';
+  let verifiedPass = '';
+  let verifiedPin = '';
   let verifiedBal = 0;
   let currentRate = 10;
   let currentPulses = 580;
@@ -574,11 +579,13 @@
       bottleNo: '⚠️ پہلے بوتل رکھیں!',
       bottlePaused: '⏸ مشین رکی ہوئی ہے! دوبارہ چلائیں دبائیں',
       portalBtn: '📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں',
+      checkingCloud: '⏳ ڈیٹا چیک ہو رہا ہے...',
       errNotFound: '❌ یہ موبائل نمبر رجسٹرڈ نہیں ہے',
       errWrongPass: '❌ پاسورڈ غلط ہے! دوبارہ درج کریں',
       errWrongPin: '❌ پن کوڈ (PIN) غلط ہے!',
       errZeroBal: '⚠️ آپ کا بیلنس Rs. 0.00 ہے! نیچے سبز بٹن دبا کر بیلنس ریچارج کریں۔',
       errEnterLit: '⚠️ براہِ کرم پہلے لیٹر لکھیں (مثلاً 1 یا 5)',
+      errNoUsb: '⚠️ مشین کی USB کیبل کنیکٹ نہیں ہے! پہلے اوپر لال بٹن دبا کر USB جوڑیں پھر اسٹارٹ کریں۔',
       errStart: 'پہلے بیلنس یا کنکشن چیک کریں'
     },
     en: {
@@ -614,14 +621,57 @@
       bottleNo: '⚠️ Place Bottle First!',
       bottlePaused: '⏸ Paused! Press Resume to continue',
       portalBtn: '📱 Check Balance & Create Account',
+      checkingCloud: '⏳ Checking customer record...',
       errNotFound: '❌ Mobile number not registered',
       errWrongPass: '❌ Incorrect Password! Try again',
       errWrongPin: '❌ Incorrect PIN Code!',
       errZeroBal: '⚠️ Your balance is Rs. 0.00! Please recharge your balance first.',
       errEnterLit: '⚠️ Please enter Liters first (e.g. 1 or 5)',
+      errNoUsb: '⚠️ USB Cable not connected! Please connect USB cable first to start water.',
       errStart: 'Please check balance or connection'
     }
   };
+
+  function getFbStr(f, key) {
+    if (!f || !f[key]) return '';
+    if (f[key].stringValue !== undefined) return String(f[key].stringValue);
+    if (f[key].integerValue !== undefined) return String(f[key].integerValue);
+    return '';
+  }
+
+  function getFbNum(f, key) {
+    if (!f || !f[key]) return 0;
+    if (f[key].doubleValue !== undefined) return Number(f[key].doubleValue) || 0;
+    if (f[key].integerValue !== undefined) return Number(f[key].integerValue) || 0;
+    return 0;
+  }
+
+  // بغیر USB کیبل کے بھی انٹرنیٹ سے کسٹمر ڈیٹا چیک کرنے کا فنکشن
+  async function fetchCustomerCloudFallback(phone) {
+    try {
+      const variants = [phone];
+      if (phone.startsWith('03') && phone.length === 11) {
+        variants.push('92' + phone.substring(1));
+        variants.push('+92' + phone.substring(1));
+      }
+      for (const ph of variants) {
+        const res = await fetch(`${FB_BASE}/customers/${encodeURIComponent(ph)}`);
+        if (res.ok) {
+          const data = await res.json();
+          const f = data.fields || {};
+          if (f.deleted && f.deleted.booleanValue) return null;
+          return {
+            phone: getFbStr(f, 'phone') || ph,
+            name: getFbStr(f, 'name') || 'Customer',
+            password: getFbStr(f, 'password').trim(),
+            pin: getFbStr(f, 'pin').trim(),
+            balance: getFbNum(f, 'balance')
+          };
+        }
+      }
+    } catch (e) {}
+    return null;
+  }
 
   function renderUserHeaderBoxes() {
     const t = I18N[lang];
@@ -722,15 +772,40 @@
     if (window.UsbAtm) window.UsbAtm.sendCommand(JSON.stringify(obj));
   }
 
-  function onPhoneInput() {
+  async function onPhoneInput() {
     const p = document.getElementById('inpPhone').value.replace(/\D/g, '');
     document.getElementById('inpPhone').value = p;
     document.getElementById('msg1').innerText = '';
     if (p.length >= 11) {
       verifiedPhone = p;
-      sendCmd({ cmd: 'CHECK_NAME', phone: p });
+      if (isUsbConnectedState && window.UsbAtm) {
+        sendCmd({ cmd: 'CHECK_NAME', phone: p });
+      } else {
+        // بغیر USB کیبل کے انٹرنیٹ سے کسٹمر تلاش کریں
+        document.getElementById('custPreview').innerText = I18N[lang].checkingCloud;
+        const cloudRec = await fetchCustomerCloudFallback(p);
+        if (document.getElementById('inpPhone').value !== p) return;
+        if (cloudRec) {
+          verifiedName = cloudRec.name;
+          verifiedPass = cloudRec.password;
+          verifiedPin = cloudRec.pin;
+          verifiedBal = cloudRec.balance;
+          document.getElementById('custPreview').innerText = '👤 ' + cloudRec.name;
+          setTimeout(() => {
+            if (!document.getElementById('step1').classList.contains('hidden')) {
+              moveToStep2PassAuto();
+            }
+          }, 250);
+        } else {
+          verifiedName = '';
+          document.getElementById('custPreview').innerText = '';
+          document.getElementById('msg1').innerText = I18N[lang].errNotFound;
+        }
+      }
     } else {
       verifiedName = '';
+      verifiedPass = '';
+      verifiedPin = '';
       document.getElementById('custPreview').innerText = '';
     }
   }
@@ -766,6 +841,21 @@
     resetSleepAndStepTimers();
   }
 
+  function openStep3LitersPage() {
+    renderUserHeaderBoxes();
+    document.getElementById('step2Pass').classList.add('hidden');
+    document.getElementById('step2Pin').classList.add('hidden');
+    document.getElementById('step3').classList.remove('hidden');
+    document.getElementById('btnStartWater').className = 'btn-full btn-disabled';
+    if (verifiedBal <= 0.1) {
+      document.getElementById('msg3').innerText = I18N[lang].errZeroBal;
+    } else {
+      document.getElementById('msg3').innerText = '';
+      document.getElementById('inpLiters').focus();
+    }
+    resetSleepAndStepTimers();
+  }
+
   function onPinInput() {
     const pass = document.getElementById('inpPass').value.trim();
     const pin = document.getElementById('inpPin').value.replace(/\D/g, '');
@@ -775,13 +865,30 @@
     if (autoVerifyTimer) clearTimeout(autoVerifyTimer);
     if (pin.length >= 4 && !isVerifyingNow) {
       autoVerifyTimer = setTimeout(() => {
-        isVerifyingNow = true;
-        sendCmd({ cmd: 'VERIFY_PIN', phone: verifiedPhone, password: pass, pin: pin });
+        if (isUsbConnectedState && window.UsbAtm) {
+          isVerifyingNow = true;
+          sendCmd({ cmd: 'VERIFY_PIN', phone: verifiedPhone, password: pass, pin: pin });
+        } else {
+          // بغیر USB کیبل کے پاسورڈ اور پن کوڈ کی تصدیق
+          if (verifiedPass.length > 0 && verifiedPass !== pass) {
+            document.getElementById('inpPin').value = '';
+            document.getElementById('inpPass').value = '';
+            document.getElementById('step2Pin').classList.add('hidden');
+            document.getElementById('step2Pass').classList.remove('hidden');
+            document.getElementById('msg2Pass').innerText = I18N[lang].errWrongPass;
+            document.getElementById('inpPass').focus();
+          } else if (verifiedPin !== pin) {
+            document.getElementById('inpPin').value = '';
+            document.getElementById('msg2Pin').innerText = I18N[lang].errWrongPin;
+            document.getElementById('inpPin').focus();
+          } else {
+            openStep3LitersPage();
+          }
+        }
       }, 200);
     }
   }
 
-  // لیٹر لکھتے ہی اسٹارٹ بٹن روشن ہو جائے گا (خود بخود آگے نہیں جائے گا)
   function onLiterInput() {
     const valStr = document.getElementById('inpLiters').value.trim();
     document.getElementById('msg3').innerText = '';
@@ -794,7 +901,12 @@
     }
   }
 
+  // جب تک USB کیبل کنیکٹ نہ ہو پانی اسٹارٹ نہیں ہوگا
   function startDispensing() {
+    if (!isUsbConnectedState || !window.UsbAtm) {
+      document.getElementById('msg3').innerText = I18N[lang].errNoUsb;
+      return;
+    }
     if (Number(verifiedBal || 0) <= 0.1) {
       document.getElementById('msg3').innerText = I18N[lang].errZeroBal;
       return;
@@ -823,6 +935,8 @@
     if (autoVerifyTimer) clearTimeout(autoVerifyTimer);
     verifiedPhone = '';
     verifiedName = '';
+    verifiedPass = '';
+    verifiedPin = '';
     verifiedBal = 0;
     isVerifyingNow = false;
     isSessionActiveState = false;
@@ -861,7 +975,12 @@
     const btn = document.getElementById('btnUsbConnect');
     btn.className = 'usb-connect-bar ' + (connected ? 'btn-connect-ok' : 'btn-connect-no');
     btn.innerText = connected ? I18N[lang].usbConn : I18N[lang].usbDisc;
-    if (connected) sendCmd({ cmd: 'STATUS' });
+    if (connected) {
+      if (document.getElementById('msg3').innerText === I18N[lang].errNoUsb) {
+        document.getElementById('msg3').innerText = '';
+      }
+      sendCmd({ cmd: 'STATUS' });
+    }
   };
 
   window.onEsp32Message = function(rawLine) {
@@ -887,18 +1006,7 @@
         if (d.success) {
           verifiedName = d.name;
           verifiedBal = Number(d.balance || 0);
-          renderUserHeaderBoxes();
-          document.getElementById('step2Pass').classList.add('hidden');
-          document.getElementById('step2Pin').classList.add('hidden');
-          document.getElementById('step3').classList.remove('hidden');
-          document.getElementById('btnStartWater').className = 'btn-full btn-disabled';
-          if (verifiedBal <= 0.1) {
-            document.getElementById('msg3').innerText = I18N[lang].errZeroBal;
-          } else {
-            document.getElementById('msg3').innerText = '';
-            document.getElementById('inpLiters').focus();
-          }
-          resetSleepAndStepTimers();
+          openStep3LitersPage();
         } else {
           if (d.code === 'WRONG_PASSWORD') {
             document.getElementById('inpPin').value = '';
