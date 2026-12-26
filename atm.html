@@ -14,7 +14,8 @@
   body {
     font-family: 'Segoe UI', Tahoma, sans-serif;
     background: linear-gradient(160deg, #003566 0%, #006494 50%, #0096c7 100%);
-    padding: 28px 12px 24px 12px;
+    /* چاروں طرف سے 2-2 سوتر (Safe Frame Margin) باڈی فٹنگ کے لیے */
+    padding: 34px 20px 30px 20px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -22,7 +23,7 @@
   }
   .card {
     width: 100%;
-    max-width: 430px;
+    max-width: 420px;
     background: #ffffff;
     border-radius: 24px;
     padding: 15px 15px 17px 15px;
@@ -253,10 +254,10 @@
     padding: 11px;
     border: 2px solid #64748b;
     border-radius: 12px;
-    font-size: 18px;
+    font-size: 19px;
     font-weight: 900;
     text-align: center;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     background: #ffffff;
     direction: ltr;
     color: #0f172a;
@@ -305,10 +306,6 @@
     background: linear-gradient(135deg, #ef233c 0%, #d90429 100%);
     box-shadow: 0 4px 0 #9b001c, 0 6px 14px rgba(217, 4, 41, 0.35);
   }
-  .btn-slate {
-    background: linear-gradient(135deg, #475569 0%, #334155 100%);
-    box-shadow: 0 4px 0 #1e293b, 0 5px 12px rgba(51, 65, 85, 0.32);
-  }
 
   .meter-grid {
     display: grid;
@@ -354,9 +351,33 @@
   }
   .hidden { display: none !important; }
   .msg { font-size: 13.5px; font-weight: 900; margin-top: 6px; min-height: 18px; line-height: 1.45; }
+
+  /* 5 منٹ غیر فعالیت پر اسمارٹ سلیپ اسکرین */
+  #sleepOverlay {
+    position: fixed;
+    inset: 0;
+    background: #000000;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #334155;
+    font-size: 16px;
+    font-weight: 900;
+    text-align: center;
+    padding: 20px;
+  }
 </style>
 </head>
 <body>
+
+<!-- 5 منٹ بعد اسکرین آف (ٹچ کرنے سے فوراً آن) -->
+<div id="sleepOverlay" class="hidden" onclick="wakeUpScreen()" ontouchstart="wakeUpScreen()">
+  <div style="font-size:40px;margin-bottom:10px;opacity:0.35;">💧</div>
+  <div style="opacity:0.45;">Afuma Water ATM<br>اسکرین آن کرنے کے لیے ٹچ کریں</div>
+</div>
+
 <div class="card">
   <div class="top-switches">
     <button id="btnUr" class="btn-lang active" onclick="pressEffect(this); setLang('ur')">اردو</button>
@@ -373,7 +394,7 @@
       <img src="https://i.ibb.co/Qj77DTbD/136711.jpg" onerror="this.src='file:///android_res/drawable/ic_launcher.png'" alt="Logo">
       <h1>Afuma Water</h1>
     </div>
-    <div class="side-info-pill" id="pulsesBadge">⚙️ فلو پلس<br>450 P</div>
+    <div class="side-info-pill" id="pulsesBadge">⚙️ فلو پلس<br>580 P</div>
   </div>
 
   <div class="stats-row">
@@ -399,21 +420,19 @@
     <div id="msg1" class="msg" style="color:#d90429;"></div>
   </div>
 
-  <!-- مرحلہ 2: پاسورڈ -->
+  <!-- مرحلہ 2: پاسورڈ (بغیر واپس جائیں بٹن کے) -->
   <div id="step2Pass" class="panel hidden">
     <div class="step-badge" id="lblS2Pass">مرحلہ 2: پاسورڈ درج کریں</div>
     <div class="user-info-card" id="s2PassUserBox"></div>
-    <input type="password" id="inpPass" placeholder="پاسورڈ درج کریں" oninput="onPassInput()">
-    <button class="btn-full btn-slate" id="btnBackS2Pass" onclick="pressEffect(this); resetToStep1()">⬅ واپس جائیں</button>
+    <input type="password" id="inpPass" placeholder="4 ہندسوں کا پاسورڈ" oninput="onPassInput()" onkeydown="if(event.key==='Enter') moveToStep2PinAuto()">
     <div id="msg2Pass" class="msg" style="color:#d90429;"></div>
   </div>
 
-  <!-- مرحلہ 3: پن کوڈ -->
+  <!-- مرحلہ 3: پن کوڈ (بغیر واپس جائیں بٹن کے) -->
   <div id="step2Pin" class="panel hidden">
     <div class="step-badge" id="lblS2Pin">مرحلہ 3: پن کوڈ (PIN) درج کریں</div>
     <div class="user-info-card" id="s2PinUserBox"></div>
     <input type="password" id="inpPin" inputmode="numeric" maxlength="4" placeholder="4 ہندسوں کا PIN" oninput="onPinInput()">
-    <button class="btn-full btn-slate" id="btnBackS2Pin" onclick="pressEffect(this); backToPassStep()">⬅ واپس جائیں</button>
     <div id="msg2Pin" class="msg" style="color:#d90429;"></div>
   </div>
 
@@ -425,10 +444,7 @@
     <div id="lblLitHint" style="font-size:12.5px;font-weight:900;color:#334155;margin-bottom:6px;">
       لیٹر لکھتے ہی اگلے پیج پر مشین چلنے کے لیے تیار ہو جائے گی
     </div>
-    <div class="dual-action-row">
-      <button class="btn-dual btn-green" id="btnStartWater" onclick="pressEffect(this); startDispensing()">💧 پانی اسٹارٹ کریں</button>
-      <button class="btn-dual btn-slate" id="btnCancelStep3" onclick="pressEffect(this); resetToStep1()">⬅ منسوخ کریں</button>
-    </div>
+    <button class="btn-full btn-green" id="btnStartWater" onclick="pressEffect(this); startDispensing()">💧 پانی اسٹارٹ کریں</button>
     <div id="msg3" class="msg" style="color:#d90429;"></div>
   </div>
 
@@ -452,7 +468,7 @@
     </div>
     <div class="dual-action-row">
       <button class="btn-dual btn-amber" id="btnTogglePause" onclick="pressEffect(this); togglePauseResume()">⏸ وقفہ (Stop)</button>
-      <button class="btn-dual btn-red" id="btnHomeCancel" onclick="pressEffect(this); finishToHomePage()">🏠 ہوم پیج (Cancel)</button>
+      <button class="btn-dual btn-red" id="btnHomeCancel" onclick="pressEffect(this); finishToHomePage()">🏠 ہوم پیج (Finish)</button>
     </div>
   </div>
 
@@ -469,10 +485,12 @@
   let verifiedName = '';
   let verifiedBal = 0;
   let currentRate = 10;
-  let currentPulses = 450;
+  let currentPulses = 580;
   let activeToken = '';
   let autoVerifyTimer = null;
   let autoLiterTimer = null;
+  let stepIdleResetTimer = null;
+  let screenSleepTimer = null;
   let isVerifyingNow = false;
   let isUsbConnectedState = false;
   let isBottlePlacedState = false;
@@ -488,6 +506,39 @@
     el.classList.add('is-pressed');
     setTimeout(() => el.classList.remove('is-pressed'), 160);
   }
+
+  // 5 منٹ غیر فعالیت پر اسکرین آف (Sleep) اور ٹچ کرنے پر دوبارہ آن
+  function resetSleepAndStepTimers() {
+    if (screenSleepTimer) clearTimeout(screenSleepTimer);
+    screenSleepTimer = setTimeout(() => {
+      if (!isSessionActiveState) {
+        resetToStep1();
+        document.getElementById('sleepOverlay').classList.remove('hidden');
+      }
+    }, 5 * 60 * 1000); // 5 منٹ
+
+    if (stepIdleResetTimer) clearTimeout(stepIdleResetTimer);
+    if (!isSessionActiveState && document.getElementById('step1').classList.contains('hidden')) {
+      stepIdleResetTimer = setTimeout(() => {
+        if (!isSessionActiveState) resetToStep1();
+      }, 45 * 1000); // 45 سیکنڈ میں ادھورا فارم خود ری سیٹ ہو جائے گا
+    }
+  }
+
+  function wakeUpScreen() {
+    document.getElementById('sleepOverlay').classList.add('hidden');
+    resetSleepAndStepTimers();
+  }
+
+  ['touchstart', 'click', 'keydown', 'input'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      if (!document.getElementById('sleepOverlay').classList.contains('hidden')) {
+        wakeUpScreen();
+      } else {
+        resetSleepAndStepTimers();
+      }
+    }, { passive: true });
+  });
 
   const I18N = {
     ur: {
@@ -505,28 +556,26 @@
       s1: 'مرحلہ 1: موبائل نمبر درج کریں',
       s2Pass: 'مرحلہ 2: پاسورڈ درج کریں',
       s2Pin: 'مرحلہ 3: پن کوڈ (PIN) درج کریں',
-      passPh: 'پاسورڈ درج کریں',
+      passPh: '4 ہندسوں کا پاسورڈ',
       pinPh: '4 ہندسوں کا PIN',
-      backBtn: '⬅ واپس جائیں',
       s3: 'مرحلہ 4: پانی کی مقدار (لیٹر)',
       balLabel: 'موجودہ بیلنس',
       litPh: '1 لیٹر یا 5 لیٹر',
       litHint: 'لیٹر لکھتے ہی اگلے پیج پر مشین چلنے کے لیے تیار ہو جائے گی',
       startBtn: '💧 پانی اسٹارٹ کریں',
-      cancelBtn: '⬅ منسوخ کریں',
       s4: '🚰 پانی جاری ہے',
       liveLit: 'لیٹر (Liter)',
       liveCost: 'رقم (Cost)',
       liveRem: 'بقایا بیلنس (Remaining Balance)',
       pauseBtn: '⏸ وقفہ (Stop)',
       resumeBtn: '▶ دوبارہ چلائیں',
-      homeBtn: '🏠 ہوم پیج (Cancel)',
+      homeBtn: '🏠 ہوم پیج (Finish)',
       bottleYes: '✅ بوتل رکھی ہوئی ہے (Ready)',
       bottleNo: '⚠️ پہلے بوتل رکھیں!',
       bottlePaused: '⏸ مشین رکی ہوئی ہے! دوبارہ چلائیں دبائیں',
       portalBtn: '📱 اپنا بیلنس دیکھیں اور نیا اکاؤنٹ بنائیں',
       errNotFound: '❌ یہ موبائل نمبر رجسٹرڈ نہیں ہے',
-      errWrongPass: '❌ پاسورڈ غلط ہے! دوبارہ چیک کریں',
+      errWrongPass: '❌ پاسورڈ غلط ہے! دوبارہ درج کریں',
       errWrongPin: '❌ پن کوڈ (PIN) غلط ہے!',
       errZeroBal: '⚠️ آپ کا بیلنس Rs. 0.00 ہے! نیچے سبز بٹن دبا کر بیلنس ریچارج کریں۔',
       errStart: 'پہلے بیلنس یا کنکشن چیک کریں'
@@ -546,28 +595,26 @@
       s1: 'Step 1: Enter Mobile Number',
       s2Pass: 'Step 2: Enter Password',
       s2Pin: 'Step 3: Enter 4-Digit PIN',
-      passPh: 'Enter Password',
+      passPh: 'Enter 4-Digit Password',
       pinPh: 'Enter 4-Digit PIN',
-      backBtn: '⬅ Go Back',
       s3: 'Step 4: Water Quantity (Liter)',
       balLabel: 'Current Balance',
       litPh: '1 Liter or 5 Liter',
       litHint: 'Enter Liters to automatically proceed to dispensing',
       startBtn: '💧 Start Water',
-      cancelBtn: '⬅ Cancel',
       s4: '🚰 Dispensing Water',
       liveLit: 'Liter',
       liveCost: 'Cost',
       liveRem: 'Remaining Balance',
       pauseBtn: '⏸ Stop',
       resumeBtn: '▶ Resume',
-      homeBtn: '🏠 Home Page (Cancel)',
+      homeBtn: '🏠 Home Page (Finish)',
       bottleYes: '✅ Bottle Placed (Ready)',
       bottleNo: '⚠️ Place Bottle First!',
       bottlePaused: '⏸ Paused! Press Resume to continue',
       portalBtn: '📱 Check Balance & Create Account',
       errNotFound: '❌ Mobile number not registered',
-      errWrongPass: '❌ Incorrect Password!',
+      errWrongPass: '❌ Incorrect Password! Try again',
       errWrongPin: '❌ Incorrect PIN Code!',
       errZeroBal: '⚠️ Your balance is Rs. 0.00! Please recharge your balance first.',
       errStart: 'Please check balance or connection'
@@ -622,14 +669,11 @@
     document.getElementById('lblS2Pin').innerText = t.s2Pin;
     document.getElementById('inpPass').placeholder = t.passPh;
     document.getElementById('inpPin').placeholder = t.pinPh;
-    document.getElementById('btnBackS2Pass').innerText = t.backBtn;
-    document.getElementById('btnBackS2Pin').innerText = t.backBtn;
     document.getElementById('lblS3').innerText = t.s3;
     if (verifiedName) renderUserHeaderBoxes();
     document.getElementById('inpLiters').placeholder = t.litPh;
     document.getElementById('lblLitHint').innerText = t.litHint;
     document.getElementById('btnStartWater').innerText = t.startBtn;
-    document.getElementById('btnCancelStep3').innerText = t.cancelBtn;
     document.getElementById('lblS4').innerText = t.s4;
     document.getElementById('lblLiveLit').innerText = t.liveLit;
     document.getElementById('lblLiveCost').innerText = t.liveCost;
@@ -694,32 +738,31 @@
     document.getElementById('step1').classList.add('hidden');
     document.getElementById('step2Pass').classList.remove('hidden');
     document.getElementById('inpPass').focus();
+    resetSleepAndStepTimers();
   }
 
+  // پاسورڈ کے 4 ہندسے لکھتے ہی فوراً اگلے صفحے (PIN) پر منتقل
   function onPassInput() {
     const pass = document.getElementById('inpPass').value.trim();
     document.getElementById('msg2Pass').innerText = '';
     if (autoVerifyTimer) clearTimeout(autoVerifyTimer);
-    if (pass.length >= 1) {
+    if (pass.length >= 4) {
       autoVerifyTimer = setTimeout(() => {
-        sendCmd({ cmd: 'VERIFY_PASS', phone: verifiedPhone, password: pass });
-      }, 450);
+        if (!document.getElementById('step2Pass').classList.contains('hidden')) {
+          moveToStep2PinAuto();
+        }
+      }, 220);
     }
   }
 
   function moveToStep2PinAuto() {
+    const pass = document.getElementById('inpPass').value.trim();
+    if (!pass) return;
     renderUserHeaderBoxes();
     document.getElementById('step2Pass').classList.add('hidden');
     document.getElementById('step2Pin').classList.remove('hidden');
     document.getElementById('inpPin').focus();
-  }
-
-  function backToPassStep() {
-    document.getElementById('inpPin').value = '';
-    document.getElementById('msg2Pin').innerText = '';
-    document.getElementById('step2Pin').classList.add('hidden');
-    document.getElementById('step2Pass').classList.remove('hidden');
-    document.getElementById('inpPass').focus();
+    resetSleepAndStepTimers();
   }
 
   function onPinInput() {
@@ -832,14 +875,6 @@
           document.getElementById('custPreview').innerText = '';
           document.getElementById('msg1').innerText = I18N[lang].errNotFound;
         }
-      } else if (d.type === 'verify_pass') {
-        if (d.success) {
-          if (!document.getElementById('step2Pass').classList.contains('hidden')) {
-            moveToStep2PinAuto();
-          }
-        } else {
-          document.getElementById('msg2Pass').innerText = I18N[lang].errWrongPass;
-        }
       } else if (d.type === 'verify_pin') {
         isVerifyingNow = false;
         if (d.success) {
@@ -855,17 +890,27 @@
             document.getElementById('msg3').innerText = '';
             document.getElementById('inpLiters').focus();
           }
+          resetSleepAndStepTimers();
         } else {
+          // اگر پاسورڈ غلط ہو تو خود بخود واپس پاسورڈ والے خانے پر لے جائے
           if (d.code === 'WRONG_PASSWORD') {
-            document.getElementById('msg2Pin').innerText = I18N[lang].errWrongPass;
+            document.getElementById('inpPin').value = '';
+            document.getElementById('inpPass').value = '';
+            document.getElementById('step2Pin').classList.add('hidden');
+            document.getElementById('step2Pass').classList.remove('hidden');
+            document.getElementById('msg2Pass').innerText = I18N[lang].errWrongPass;
+            document.getElementById('inpPass').focus();
           } else {
+            document.getElementById('inpPin').value = '';
             document.getElementById('msg2Pin').innerText = I18N[lang].errWrongPin;
+            document.getElementById('inpPin').focus();
           }
         }
       } else if (d.type === 'login') {
         if (d.success) {
           activeToken = d.token || '';
           isSessionActiveState = true;
+          document.getElementById('sleepOverlay').classList.add('hidden');
           document.getElementById('step3').classList.add('hidden');
           document.getElementById('lastSaleBox').classList.add('hidden');
           document.getElementById('btnOpenPortal').classList.add('hidden');
@@ -880,7 +925,7 @@
         }
       } else if (d.type === 'status') {
         currentRate = d.rate || 10;
-        currentPulses = d.pulses || 450;
+        currentPulses = d.pulses || 580;
         currentMachineNum = d.machineNumber || '1';
         isOnlineState = !!d.online;
         currentCustCount = d.custCount || 0;
@@ -902,6 +947,7 @@
         updateBottleAndPauseUI();
 
         if (d.active) {
+          document.getElementById('sleepOverlay').classList.add('hidden');
           document.getElementById('step1').classList.add('hidden');
           document.getElementById('step2Pass').classList.add('hidden');
           document.getElementById('step2Pin').classList.add('hidden');
@@ -921,6 +967,7 @@
   };
 
   applyLanguageTexts();
+  resetSleepAndStepTimers();
   setInterval(() => sendCmd({ cmd: 'STATUS', token: activeToken }), 900);
 </script>
 </body>
