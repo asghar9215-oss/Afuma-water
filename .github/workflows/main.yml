@@ -18,11 +18,11 @@ on:
       version_code:
         description: 'ورژن کوڈ لکھیں'
         required: true
-        default: '13004'
+        default: '13015'
       version_name:
         description: 'ورژن کا نام لکھیں'
         required: true
-        default: '2.14.0'
+        default: '2.15.0'
       live_url:
         description: 'کسٹمر پورٹل کا لائیو لنک'
         required: false
@@ -506,7 +506,7 @@ jobs:
           sed -i "s|__TARGET_URL__|$TARGET_URL|g" "app/src/main/java/$PKG_PATH/MainActivity.java"
           sed -i "s|__TARGET_ATM_URL__|$TARGET_ATM_URL|g" "app/src/main/java/$PKG_PATH/MainActivity.java"
 
-      - name: Generate Manifest & Keystore
+      - name: Generate Manifest & Fresh Keystore
         run: |
           APP_NAME="${{ github.event.inputs.app_name || 'Afuma Water Atm' }}"
           cat << EOF > app/src/main/AndroidManifest.xml
@@ -557,23 +557,22 @@ jobs:
           </manifest>
           EOF
 
-          K_ALIAS="${{ secrets.KEY_ALIAS || 'afuma_water_alias' }}"
-          K_STORE_PASS="${{ secrets.KEYSTORE_PASSWORD || 'AfumaWaterAtm123' }}"
-          K_PASS="${{ secrets.KEY_PASSWORD || 'AfumaWaterAtm123' }}"
+          K_ALIAS="afuma_water_alias"
+          K_STORE_PASS="AfumaWaterAtm123"
+          K_PASS="AfumaWaterAtm123"
 
-          if [ ! -f "app/afumawater_master.keystore" ]; then
-            keytool -genkey -v -keystore app/afumawater_master.keystore -alias "$K_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -storepass "$K_STORE_PASS" -keypass "$K_PASS" -dname "CN=Afuma Water Atm, OU=App, O=AfumaWater, L=Lahore, S=Punjab, C=PK"
-          fi
+          rm -f app/afumawater_master.keystore app/upload_certificate.pem
+          keytool -genkey -v -keystore app/afumawater_master.keystore -alias "$K_ALIAS" -keyalg RSA -keysize 2048 -validity 10000 -storepass "$K_STORE_PASS" -keypass "$K_PASS" -dname "CN=Afuma Water Atm, OU=App, O=AfumaWater, L=Lahore, S=Punjab, C=PK"
           keytool -export -rfc -keystore app/afumawater_master.keystore -alias "$K_ALIAS" -file app/upload_certificate.pem -storepass "$K_STORE_PASS"
 
       - name: Generate Gradle Files & Build AAB + APK
         run: |
           PKG_NAME="${{ github.event.inputs.package_name || 'com.afumawater.atm' }}"
-          V_CODE="${{ github.event.inputs.version_code || '13003' }}"
-          V_NAME="${{ github.event.inputs.version_name || '2.13.0' }}"
-          K_ALIAS="${{ secrets.KEY_ALIAS || 'afuma_water_alias' }}"
-          K_STORE_PASS="${{ secrets.KEYSTORE_PASSWORD || 'AfumaWaterAtm123' }}"
-          K_PASS="${{ secrets.KEY_PASSWORD || 'AfumaWaterAtm123' }}"
+          V_CODE="${{ github.event.inputs.version_code || '13015' }}"
+          V_NAME="${{ github.event.inputs.version_name || '2.15.0' }}"
+          K_ALIAS="afuma_water_alias"
+          K_STORE_PASS="AfumaWaterAtm123"
+          K_PASS="AfumaWaterAtm123"
 
           cat << 'EOF' > settings.gradle
           pluginManagement { repositories { google(); mavenCentral(); gradlePluginPortal() } }
@@ -633,4 +632,3 @@ jobs:
             app/build/outputs/bundle/release/app-release.aab
             app/build/outputs/apk/release/app-release.apk
             app/upload_certificate.pem
-            app/afumawater_master.keystore
