@@ -18,11 +18,11 @@ on:
       version_code:
         description: 'ورژن کوڈ لکھیں'
         required: true
-        default: '13015'
+        default: '13017'
       version_name:
         description: 'ورژن کا نام لکھیں'
         required: true
-        default: '2.15.0'
+        default: '2.17.0'
       live_url:
         description: 'کسٹمر پورٹل کا لائیو لنک'
         required: false
